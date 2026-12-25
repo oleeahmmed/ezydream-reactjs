@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/mona-sans/wdth.css";
+import "@fontsource-variable/ibm-plex-sans";
 import "./styles.css";
 import { App } from "./App";
 

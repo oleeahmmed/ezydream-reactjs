@@ -1,12 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject } from "react";
-import { EnvelopeSimpleIcon } from "@phosphor-icons/react/EnvelopeSimple";
-import { ListIcon } from "@phosphor-icons/react/List";
-import { PauseIcon } from "@phosphor-icons/react/Pause";
-import { PhoneIcon } from "@phosphor-icons/react/Phone";
-import { PlayIcon } from "@phosphor-icons/react/Play";
-import { WhatsappLogoIcon } from "@phosphor-icons/react/WhatsappLogo";
-import { XIcon } from "@phosphor-icons/react/X";
-import { APPS, CALL, CLIENTS, CONTACT, HELPERS, LEADERS, LOOKS, PARTS, QUESTIONS, SITES, STEPS, TEAM, WALL } from "./content";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
+import { APPS, CALL, CLIENTS, CONTACT, HELPERS, LEADERS, ORDER, PARTS, QUESTIONS, SERVICES, SITES, STEPS, TEAM, WALL } from "./content";
+import { Icon } from "./icons";
 import type { Scene } from "./scene";
 import { voice } from "./voice";
 
@@ -14,6 +8,7 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const erp = (n: string) => ({ src: `erp/${n}-1200.webp`, srcSet: `erp/${n}-640.webp 640w, erp/${n}-1200.webp 1200w, erp/${n}-2400.webp 2400w` });
 const chat = (text?: string) => `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, "")}`;
+type Show = (tab?: string) => void;
 
 /** Tells whether something is on the screen, so that moving things rest when nobody sees them. */
 function useSeen<E extends Element>(ref: RefObject<E | null>, margin = "0px") {
@@ -22,16 +17,51 @@ function useSeen<E extends Element>(ref: RefObject<E | null>, margin = "0px") {
   return seen;
 }
 
-const LINKS = [["software", "Software"], ["agents", "AI agents"], ["websites", "Websites"], ["clients", "Clients"], ["company", "Company"]] as const;
-function Header() {
-  const [open, set] = useState(false);
-  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === "Escape" && set(false); addEventListener("keydown", k); document.body.style.overflow = "hidden"; return () => { removeEventListener("keydown", k); document.body.style.overflow = ""; }; }, [open]);
+const Logo = ({ go }: { go?: () => void }) => <a className="logo" href="#start" aria-label="EzyDream Limited, to the top" onClick={go}><img src="mark.webp" alt="" width="192" height="127" /><span>EzyDream<small> Limited</small></span></a>;
+
+const LINKS = [["software", "Software", "stack"], ["agents", "AI agents", "headset"], ["websites", "Websites", "globe"], ["clients", "Our clients", "handshake"], ["company", "About us", "buildings"]] as const;
+/** Which part of the page is on the screen now. */
+function useHere() {
+  const [here, set] = useState("");
+  useEffect(() => {
+    const o = new IntersectionObserver((es) => es.forEach((e) => { const id = (e.target as HTMLElement).dataset.nav!; if (e.isIntersecting) set(id); }), { rootMargin: "-45% 0px -54% 0px" });
+    document.querySelectorAll("[data-nav]").forEach((e) => o.observe(e)); return () => o.disconnect();
+  }, []);
+  return here;
+}
+
+function Header({ show }: { show: Show }) {
+  const [open, set] = useState(false), [drop, setDrop] = useState(false), box = useRef<HTMLDivElement>(null), here = useHere();
+  const shut = () => { set(false); setDrop(false); };
+  useEffect(() => {
+    if (!open && !drop) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && shut(), out = (e: globalThis.PointerEvent) => { if (!box.current?.contains(e.target as Node)) setDrop(false); };
+    addEventListener("keydown", key); addEventListener("pointerdown", out); if (open) document.body.style.overflow = "hidden";
+    return () => { removeEventListener("keydown", key); removeEventListener("pointerdown", out); document.body.style.overflow = ""; };
+  }, [open, drop]);
   return (
     <header className={open ? "top open" : "top"}>
-      <a className="logo" href="#start" aria-label="EzyDream Limited, to the top" onClick={() => set(false)}><img src="mark.webp" alt="" width="192" height="127" /><img src="word.webp" alt="EzyDream Limited" width="420" height="104" /></a>
-      <nav id="menu" aria-label="Main">{LINKS.map(([id, name]) => <a key={id} href={`#${id}`} onClick={() => set(false)}>{name}</a>)}</nav>
-      <a className="btn small" href="#contact" onClick={() => set(false)}>Book a demo</a>
-      <button className="burger" aria-label={open ? "Close the menu" : "Open the menu"} aria-expanded={open} aria-controls="menu" onClick={() => set(!open)}>{open ? <XIcon size={24} /> : <ListIcon size={24} />}</button>
+      <div className="wrap">
+        <Logo go={shut} />
+        <nav className="bar" aria-label="Main">
+          <div ref={box}>
+            <button className={here === "software" ? "on" : ""} aria-expanded={drop} aria-controls="drop" onClick={() => setDrop(!drop)}>Software<Icon name="down" size={12} weight="bold" /></button>
+            <div className="drop" id="drop" hidden={!drop}>
+              <div className="cols">{APPS.map((g) => <div key={g.group}><b>{g.group}</b>{g.list.map(([icon, name, , tab]) => <a key={name} href={tab ? "#software" : "#apps"} onClick={() => { shut(); show(tab); }}><Icon name={icon} />{name}</a>)}</div>)}</div>
+              <p><span>Take only what you need. Add more later.</span><a href="#contact" onClick={shut}>Ask us which one you need<Icon name="right" size={14} /></a></p>
+            </div>
+          </div>
+          {LINKS.slice(1).map(([id, name]) => <a key={id} href={`#${id}`} className={here === id ? "on" : ""}>{name}</a>)}
+        </nav>
+        <a className="call-us" href={tel(CONTACT.phones[0])}><Icon name="phone" size={16} />{CONTACT.phones[0]}</a>
+        <a className="btn main" href="#contact" onClick={shut}>Book a demo</a>
+        <button className="burger" aria-label={open ? "Close the menu" : "Open the menu"} aria-expanded={open} aria-controls="menu" onClick={() => set(!open)}><Icon name={open ? "x" : "list"} size={22} /></button>
+      </div>
+      <nav id="menu" className="sheet" aria-label="Menu" hidden={!open}>
+        <div className="rows">{LINKS.map(([id, name, icon]) => <a key={id} href={`#${id}`} onClick={shut}><Icon name={icon} size={20} />{name}<Icon name="right" size={16} /></a>)}</div>
+        <div className="rows"><a href={tel(CONTACT.phones[0])}><Icon name="phone" size={20} />{CONTACT.phones[0]}</a><a href={chat()} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={20} />WhatsApp</a></div>
+        <a className="btn main big" href="#contact" onClick={shut}>Book a demo</a>
+      </nav>
     </header>
   );
 }
@@ -60,94 +90,94 @@ function Floor() {
 function Hero() {
   return (
     <section className="hero" id="start">
-      <Floor />
       <div className="wrap">
-        <h1>One system that runs your whole business</h1>
-        <p>We build ERP, point of sale, accounting and HR software, and AI agents that answer your calls.</p>
-        <div className="row"><a className="btn" href="#contact">Book a demo</a><a className="btn quiet" href="#software">See the software</a></div>
+        <div className="words">
+          <h1>Easy software to run your business</h1>
+          <p>Sales, stock, accounts, staff and salary in one place. And AI that picks up your phone and does the typing.</p>
+          <div className="row"><a className="btn main big" href="#contact">Book a demo</a><a className="btn big" href="#software">See how it looks</a></div>
+        </div>
+        <Floor />
       </div>
+      <div className="wrap"><ul className="ruled services">{SERVICES.map((s) => <li key={s.name}><a href={`#${s.to}`}><Icon name={s.icon} size={22} /><b>{s.name}</b><span>{s.text}</span></a></li>)}</ul></div>
     </section>
   );
 }
 
-/** Leans a little towards the mouse. */
-const lean = (e: PointerEvent<HTMLElement>) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", String((e.clientX - r.left) / r.width - 0.5)); e.currentTarget.style.setProperty("--y", String((e.clientY - r.top) / r.height - 0.5)); };
-const rest = (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.setProperty("--x", "0"); e.currentTarget.style.setProperty("--y", "0"); };
+const Head = ({ title, text, children }: { title: string; text?: string; children?: React.ReactNode }) => <div className="head"><div><h2>{title}</h2>{text && <p>{text}</p>}</div>{children}</div>;
 const Dots = () => <span className="dots" aria-hidden><i /><i /><i /></span>;
 
-function Software() {
-  const [at, set] = useState(0), part = PARTS[at]!;
-  const key = (e: React.KeyboardEvent) => { const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); const n = (at + d + PARTS.length) % PARTS.length; set(n); document.getElementById(`tab-${PARTS[n]!.key}`)?.focus(); };
+function Software({ tab, show }: { tab: string; show: Show }) {
+  const at = Math.max(0, PARTS.findIndex((p) => p.key === tab)), part = PARTS[at]!;
+  const key = (e: React.KeyboardEvent) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); const n = PARTS[(at + d + PARTS.length) % PARTS.length]!.key; show(n); document.getElementById(`tab-${n}`)?.focus(); };
   return (
-    <section className="software" id="software">
-      <div className="wrap head"><h2>Every department works from the same numbers</h2><p>A sale at the counter lowers the stock, goes into the books and shows on the owner's phone. Nobody types it twice.</p></div>
-      <div className="stage">
+    <section className="software pale" id="software" data-nav="software">
+      <div className="wrap">
+        <Head title="One software for the whole company" text="You sell one item in the shop. The stock goes down, the accounts are updated, and you see it on your phone." />
         <div className="tabs" role="tablist" aria-label="Parts of the software" onKeyDown={key}>
-          {PARTS.map((p, i) => (
-            <button key={p.key} id={`tab-${p.key}`} role="tab" aria-selected={i === at} aria-controls="screen" tabIndex={i === at ? 0 : -1} onClick={() => set(i)}><b>{p.name}</b></button>
-          ))}
+          {PARTS.map((p, i) => <button key={p.key} id={`tab-${p.key}`} role="tab" aria-selected={i === at} aria-controls="screen" tabIndex={i === at ? 0 : -1} onClick={() => show(p.key)}><Icon name={p.icon} />{p.name}</button>)}
         </div>
-        <div className="view" id="screen" role="tabpanel" aria-labelledby={`tab-${part.key}`} onPointerMove={lean} onPointerLeave={rest}>
-          <p className="about" key={part.key}>{part.text}</p>
-          <div className="lean">
-            <div className="frame"><Dots />{PARTS.map((p, i) => <img key={p.key} {...erp(p.shot)} sizes="(max-width: 900px) 96vw, 62vw" width="1440" height="900" alt={p.alt} loading="lazy" decoding="async" hidden={i !== at} />)}</div>
-            {part.cards.map((c) => <img key={part.key + c.src} className={`card at-${c.at}`} src={`cut/${c.src}.webp`} alt={c.alt} style={{ "--w": c.w } as CSSProperties} decoding="async" loading="lazy" />)}
+        <div id="screen" role="tabpanel" aria-labelledby={`tab-${part.key}`}>
+          <div className="view">
+            <div className="frame"><Dots />{PARTS.map((p, i) => <img key={p.key} {...erp(p.shot)} sizes="(max-width: 1240px) 94vw, 1160px" width="1440" height="900" alt={p.alt} loading="lazy" decoding="async" hidden={i !== at} />)}</div>
+            {part.cards.map((c) => <img key={part.key + c.src} className={`lift at-${c.at}`} src={`cut/${c.src}.webp`} alt={c.alt} style={{ "--w": c.w } as CSSProperties} decoding="async" loading="lazy" />)}
           </div>
+          <div className="ruled points" key={part.key}><p className="about">{part.text}</p>{part.points.map(([a, b]) => <div key={a}><b>{a}</b><span>{b}</span></div>)}</div>
         </div>
+        <p className="note">Shapla Foods is a sample company. The numbers are not real.</p>
       </div>
-      <p className="wrap note">The screens show a sample company, Shapla Foods, with made-up figures.</p>
     </section>
   );
 }
 
-function Wall() {
+function Apps({ show }: { show: Show }) {
   return (
-    <section className="wall" aria-labelledby="wall-h">
-      <div className="slope" aria-hidden>{WALL.map((col, i) => <div key={i} className="col">{col.map((n) => <img key={n} src={`erp/${n}-1200.webp`} srcSet={`erp/${n}-640.webp 640w, erp/${n}-1200.webp 1200w`} sizes="(max-width: 900px) 70vw, 40vw" width="1440" height="900" alt="" loading="lazy" decoding="async" />)}</div>)}</div>
-      <div className="wrap"><h2 id="wall-h">Take the parts you need. Add the rest later.</h2><ul className="apps">{APPS.map((a) => <li key={a}>{a}</li>)}</ul></div>
+    <section className="apps" id="apps" data-nav="software">
+      <div className="slope" aria-hidden><div>{WALL.map((col, i) => <div key={i} className="col">{col.map((n) => <img key={n} src={`erp/${n}-1200.webp`} srcSet={`erp/${n}-640.webp 640w, erp/${n}-1200.webp 1200w`} sizes="(max-width: 900px) 70vw, 34vw" width="1440" height="900" alt="" loading="lazy" decoding="async" />)}</div>)}</div></div>
+      <div className="wrap">
+        <Head title="Take only what you need" text="Start with one or two. Add the others when your business grows." />
+        <div className="groups">{APPS.map((g) => (
+          <div className="card" key={g.group}><h3>{g.group}</h3><ul>{g.list.map(([icon, name, text, tab]) => {
+            const inside = <><Icon name={icon} size={20} /><span><b>{name}</b>{text}</span></>;
+            return <li key={name}>{tab ? <a href="#software" onClick={() => show(tab)}>{inside}<Icon name="right" size={14} /></a> : <div>{inside}</div>}</li>;
+          })}</ul></div>
+        ))}</div>
+      </div>
     </section>
   );
 }
 
 function Agent() {
-  const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), ball = useRef<ReturnType<typeof voice> | null>(null), seen = useSeen(box, "-25% 0px");
+  const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), lines = useRef<HTMLOListElement>(null), ball = useRef<ReturnType<typeof voice> | null>(null), seen = useSeen(box, "-25% 0px");
   const [at, set] = useState(0), [on, setOn] = useState(true), end = at >= CALL.length, still = useRef(false);
   useEffect(() => { still.current = calm(); ball.current = voice(canvas.current!, still.current); if (still.current) { set(CALL.length); setOn(false); } }, []);
   useEffect(() => { ball.current?.play(seen); }, [seen]);
   useEffect(() => {
+    lines.current?.scrollTo({ top: 9999, behavior: still.current ? "auto" : "smooth" });
     ball.current?.speaks(!end && on ? CALL[at]!.who : "quiet"); if (!seen || !on || end) return;
     const t = setTimeout(() => set(at + 1), CALL[at]!.ms); return () => clearTimeout(t);
   }, [at, on, seen, end]);
-  const shown = CALL.slice(0, at + 1);
+  const shown = CALL.slice(0, at + 1), full = Math.max(0, ...shown.map((l) => l.fills ?? 0)), saved = full > ORDER.length;
   return (
-    <section className="agent" id="agents">
+    <section className="agent pale" id="agents" data-nav="agents">
       <div className="wrap">
-        <div className="say">
-          <h2>An agent that picks up every call</h2>
-          <p>Our voice agent talks with your customer, looks at your stock and writes the order into the ERP. When someone asks for a person, it hands the call over.</p>
-          <dl>
-            <div><dt>Your own number</dt><dd>Customers call the number they already know.</dd></div>
-            <div><dt>Your prices and rules</dt><dd>It says what you allow it to say.</dd></div>
-            <div><dt>Every call on paper</dt><dd>Read what was said and what was ordered.</dd></div>
-          </dl>
+        <Head title="AI that picks up your phone" text="Your customer calls. The AI talks, looks at your stock and writes the order. If the customer wants a person, it passes the call to you." />
+        <div className="duo" ref={box}>
+          <div className="card call">
+            <h3><Icon name="phone" />Phone call<span className={end ? "badge" : "badge blue"}>{end ? "Ended" : "Talking"}</span></h3>
+            <canvas ref={canvas} aria-hidden />
+            <ol className="lines" ref={lines} aria-label="Sample call">{shown.map((l, i) => <li key={i} className={l.who}>{l.who === "system" ? <Icon name="tick" size={14} /> : <span>{l.who === "agent" ? "AI" : "Customer"}</span>}{l.text}</li>)}</ol>
+            <div className="foot"><button className="btn" onClick={() => { if (end) { set(0); setOn(true); } else setOn(!on); }}><Icon name={on && !end ? "pause" : "play"} size={16} />{end ? "Play again" : on ? "Pause" : "Play"}</button><span>A sample call, without sound</span></div>
+          </div>
+          <div className="card order">
+            <h3><Icon name="receipt" />Sales order<span className={saved ? "badge green" : "badge"}>{saved ? "Saved" : "Writing"}</span></h3>
+            <dl>{ORDER.map(([k, v], i) => <div key={k}><dt>{k}</dt><dd className={i < full ? "in" : ""}>{i < full ? v : ""}</dd></div>)}</dl>
+            <p className="foot">Nobody typed this. The AI wrote it during the call.</p>
+          </div>
         </div>
-        <div className="call" ref={box}>
-          <canvas ref={canvas} aria-hidden />
-          <ol className="lines" aria-label="Sample call">{shown.map((l, i) => <li key={i} className={l.who}>{l.who !== "system" && <span>{l.who === "agent" ? "Agent" : "Customer"}</span>}{l.text}</li>)}</ol>
-          <div className="bar"><button onClick={() => { if (end) { set(0); setOn(true); } else setOn(!on); }}>{on && !end ? <PauseIcon size={18} weight="fill" /> : <PlayIcon size={18} weight="fill" />}{end ? "Play again" : on ? "Pause" : "Play"}</button><span>Sample call, without sound</span></div>
+        <div className="card table" role="table" aria-label="Work that AI can do for you">
+          <div role="row" className="th"><span role="columnheader">More work AI can do for you</span><span role="columnheader">What it does</span><span role="columnheader">What you do</span></div>
+          {HELPERS.map((h) => <div role="row" key={h.job}><b role="cell"><Icon name={h.icon} size={20} />{h.job}</b><span role="cell">{h.does}</span><em role="cell">{h.you}</em></div>)}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Helpers() {
-  return (
-    <section className="helpers wrap">
-      <h2>AI for the work that eats your day</h2>
-      <div className="table" role="table" aria-label="Jobs that an agent takes over">
-        <div role="row" className="th"><span role="columnheader">The job</span><span role="columnheader">What the agent does</span><span role="columnheader">What is left for you</span></div>
-        {HELPERS.map((h) => <div role="row" key={h.job}><b role="cell">{h.job}</b><span role="cell">{h.does}</span><em role="cell">{h.you}</em></div>)}
       </div>
     </section>
   );
@@ -155,37 +185,32 @@ function Helpers() {
 
 function Phones() {
   return (
-    <section className="phones">
+    <section className="phones" data-nav="software">
       <div className="wrap">
-        <div><h2>The phone has its own screens</h2><p>Not the desktop page made small. Big buttons, one thumb, and the same data a second later. Approve leave from the road, or sell from a stall.</p></div>
-        <div className="fan">{([["opp", "Sales opportunities on a phone"], ["own", "Owner dashboard on a phone"], ["pos", "Sales counter on a phone"]] as const).map(([n, alt]) => <img key={n} src={`phone/${n}-840.webp`} srcSet={`phone/${n}-420.webp 420w, phone/${n}-840.webp 840w`} sizes="(max-width: 900px) 44vw, 300px" width="420" height="909" alt={alt} loading="lazy" decoding="async" />)}</div>
+        <div className="words">
+          <h2>Your business on your phone</h2>
+          <p>Big buttons and simple pages, made for one hand.</p>
+          <ul>{["See today's sales from home", "Say yes or no to a leave request", "Sell from the phone at a fair or a market", "Call a customer with one tap"].map((x) => <li key={x}><Icon name="tick" size={16} weight="bold" />{x}</li>)}</ul>
+        </div>
+        <div className="three">{([["opp", "Sales on a phone"], ["own", "Dashboard on a phone"], ["pos", "Shop counter on a phone"]] as const).map(([n, alt]) => <img key={n} src={`phone/${n}-840.webp`} srcSet={`phone/${n}-420.webp 420w, phone/${n}-840.webp 840w`} sizes="(max-width: 900px) 44vw, 250px" width="420" height="909" alt={alt} loading="lazy" decoding="async" />)}</div>
       </div>
-    </section>
-  );
-}
-
-function Looks() {
-  const [at, set] = useState(1);
-  return (
-    <section className="looks wrap" style={{ "--c": LOOKS[at]!.color } as CSSProperties}>
-      <div className="head"><h2>Your colours, your logo</h2><div className="swatches" role="group" aria-label="Colour of the software">{LOOKS.map((l, i) => <button key={l.key} aria-pressed={i === at} onClick={() => set(i)}><i style={{ background: l.color }} />{l.name}</button>)}</div></div>
-      <div className="frame"><Dots />{LOOKS.map((l, i) => <img key={l.key} {...erp(l.key)} sizes="(max-width: 1240px) 94vw, 1200px" width="1440" height="900" alt={`Owner dashboard in ${l.name.toLowerCase()}`} loading="lazy" decoding="async" hidden={i !== at} />)}</div>
     </section>
   );
 }
 
 function Sites() {
   return (
-    <section className="sites" id="websites">
-      <div className="wrap head"><h2>Websites and online shops</h2><p>Some that we built and that are online today.</p></div>
-      <div className="shelf wrap">
-        {SITES.map((s) => (
-          <a key={s.key} href={s.url} target="_blank" rel="noreferrer" className={`site ${s.key}`}>
-            <div className="frame"><Dots /><div className="pan"><img src={`sites/${s.key}-1080.webp`} srcSet={`sites/${s.key}-640.webp 640w, sites/${s.key}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 45vw" alt={`Home page of ${s.name}`} loading="lazy" decoding="async" /></div></div>
-            <img className="mob" src={`sites/${s.key}-m.webp`} width="420" height="909" alt={`${s.name} on a phone`} loading="lazy" decoding="async" />
-            <h3>{s.name}</h3><p>{s.text}</p>
-          </a>
-        ))}
+    <section className="sites" id="websites" data-nav="websites">
+      <div className="wrap">
+        <Head title="Websites we made" text="All of them are online now. Click one to open it." />
+        <div className="shelf">
+          {SITES.map((s) => (
+            <a key={s.key} href={s.url} target="_blank" rel="noreferrer" className="card site">
+              <div className="pan"><img src={`sites/${s.key}-1080.webp`} srcSet={`sites/${s.key}-640.webp 640w, sites/${s.key}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 380px" alt={`Home page of ${s.name}`} loading="lazy" decoding="async" /><img className="mob" src={`sites/${s.key}-m.webp`} width="420" height="909" alt="" loading="lazy" decoding="async" /></div>
+              <div className="foot"><span><b>{s.name}</b>{s.text}</span><Icon name="out" size={18} /></div>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -193,73 +218,93 @@ function Sites() {
 
 function Clients() {
   return (
-    <section className="clients wrap" id="clients">
-      <h2>Who we have built for since 2015</h2>
-      <ul>{CLIENTS.map((c) => <li key={c.name}><span className="pic"><img src={`clients/${c.logo}.webp`} alt="" className={c.tall ? "tall" : ""} loading="lazy" decoding="async" /></span><b>{c.name}</b><span>{c.work}{c.year && `, ${c.year}`}</span></li>)}</ul>
+    <section className="clients pale" id="clients" data-nav="clients">
+      <div className="wrap">
+        <Head title="Companies that work with us" text="We started in 2015. These are some of the companies we made software for." />
+        <ul>{CLIENTS.map((c) => <li key={c.name}><span className="pic"><img src={`clients/${c.logo}.webp`} alt="" className={c.tall ? "tall" : ""} loading="lazy" decoding="async" /></span><b>{c.name}</b><span>{c.work}{c.place && `, ${c.place}`}</span></li>)}</ul>
+      </div>
     </section>
   );
 }
 
 function Steps() {
-  return <section className="steps wrap"><h2>From the first visit to daily use</h2><ol>{STEPS.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol></section>;
+  return <section className="steps"><div className="wrap"><Head title="How we work with you" text="Four simple steps. We do the hard part." /><ol className="ruled">{STEPS.map((s, i) => <li key={s.name}><i>{i + 1}</i><b>{s.name}</b><span>{s.text}</span></li>)}</ol></div></section>;
 }
 
+const letters = (n: string) => { const w = n.replace(/^Md\. /, "").replace(/ FCA$/, "").split(" "); return (w[0]![0]! + (w.length > 1 ? w[w.length - 1]![0]! : "")).toUpperCase(); };
+const Person = ({ name, role }: { name: string; role: string }) => <li><i className="face" aria-hidden>{letters(name)}</i><span><b>{name}</b>{role}</span></li>;
 function Company() {
   return (
-    <section className="company" id="company">
+    <section className="company pale" id="company" data-nav="company">
       <div className="wrap">
-        <h2>The people you will talk to</h2>
-        <p className="lead">EzyDream started in 2015. We work from Mirpur, Dhaka, for companies in Bangladesh and abroad.</p>
-        <ul className="leaders">{LEADERS.map((p) => <li key={p.name}><b>{p.name}</b><span>{p.role}</span></li>)}</ul>
-        <div className="teams">{TEAM.map((t) => <div key={t.group}><h3>{t.group}</h3><ul>{t.people.map(([n, r]) => <li key={n}><b>{n}</b><span>{r}</span></li>)}</ul></div>)}</div>
+        <Head title="The people behind EzyDream" text="We are a team in Mirpur, Dhaka. We work for companies in Bangladesh and in other countries." />
+        <div className="groups">
+          <div className="card"><h3>Leaders</h3><ul>{LEADERS.map((p) => <Person key={p.name} {...p} />)}</ul></div>
+          {TEAM.map((t) => <div className="card" key={t.group}><h3>{t.group}</h3><ul>{t.people.map(([name, role]) => <Person key={name} name={name!} role={role!} />)}</ul></div>)}
+        </div>
       </div>
     </section>
   );
 }
 
 function Questions() {
-  return <section className="questions wrap"><h2>Before you ask</h2><div>{QUESTIONS.map((q) => <details key={q.q}><summary>{q.q}</summary><p>{q.a}</p></details>)}</div></section>;
+  return <section className="questions"><div className="wrap"><Head title="Questions people ask" /><div className="card">{QUESTIONS.map((q) => <details key={q.q}><summary>{q.q}<Icon name="down" size={16} /></summary><p>{q.a}</p></details>)}</div></div></section>;
 }
 
 function Contact() {
   const form = useRef<HTMLFormElement>(null);
-  const text = () => { const f = new FormData(form.current!), v = (k: string) => String(f.get(k) ?? "").trim(); return [`Hello EzyDream, I am ${v("name")}${v("company") && ` from ${v("company")}`}.`, `I am interested in: ${v("need")}.`, v("more"), v("phone") && `My phone number: ${v("phone")}`].filter(Boolean).join("\n"); };
+  const text = () => { const f = new FormData(form.current!), v = (k: string) => String(f.get(k) ?? "").trim(); return [`Hello EzyDream, I am ${v("name")}${v("company") && ` from ${v("company")}`}.`, `I need: ${v("need")}.`, v("more"), v("phone") && `My phone number: ${v("phone")}`].filter(Boolean).join("\n"); };
   const send = (e: FormEvent) => { e.preventDefault(); open(chat(text()), "_blank", "noopener"); };
-  const mail = () => { if (form.current!.reportValidity()) location.href = `mailto:${CONTACT.mail}?subject=${encodeURIComponent("Demo of the software")}&body=${encodeURIComponent(text())}`; };
+  const mail = () => { if (form.current!.reportValidity()) location.href = `mailto:${CONTACT.mail}?subject=${encodeURIComponent("I want to see a demo")}&body=${encodeURIComponent(text())}`; };
   return (
-    <section className="contact" id="contact">
+    <section className="contact pale" id="contact" data-nav="contact">
       <div className="wrap">
-        <div className="where">
-          <h2>Tell us how your business runs</h2>
-          <ul className="lines2">{CONTACT.phones.map((p) => <li key={p}><PhoneIcon size={22} /><a href={tel(p)}>{p}</a></li>)}<li><WhatsappLogoIcon size={22} /><a href={chat()} target="_blank" rel="noreferrer">WhatsApp</a></li><li><EnvelopeSimpleIcon size={22} /><a href={`mailto:${CONTACT.mail}`}>{CONTACT.mail}</a></li></ul>
-          <address>{CONTACT.street}<br />{CONTACT.area}<br /><a href={CONTACT.map} target="_blank" rel="noreferrer">Open in Google Maps</a></address>
-          <dl>{CONTACT.hours.map(([d, h]) => <div key={d}><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
+        <Head title="Talk to us" text="Tell us about your business. We will show you the software with your own products in it." />
+        <div className="duo">
+          <form className="card" ref={form} onSubmit={send}>
+            <h3>Book a demo</h3>
+            <div className="fields">
+              <label>Your name<input name="name" required autoComplete="name" /></label>
+              <label>Phone number<input name="phone" type="tel" inputMode="tel" autoComplete="tel" /></label>
+              <label>Company name<input name="company" autoComplete="organization" /></label>
+              <label>What do you need?<select name="need" defaultValue="ERP software">{["ERP software", "Shop counter (POS)", "Accounts and VAT", "Staff and salary", "AI that answers calls", "Other AI work", "Website or online shop", "Custom software"].map((o) => <option key={o}>{o}</option>)}</select></label>
+              <label className="wide">About your business<textarea name="more" rows={4} placeholder="Example: I have three shops and a small factory. Now we use Excel." /></label>
+            </div>
+            <div className="foot"><button className="btn main" type="submit"><Icon name="whatsapp" size={18} />Send on WhatsApp</button><button className="btn" type="button" onClick={mail}><Icon name="mail" />Send by email</button><span>WhatsApp or email will open with your message. Then press send.</span></div>
+          </form>
+          <div className="card reach">
+            <h3>Call or visit</h3>
+            <ul>
+              {CONTACT.phones.map((p) => <li key={p}><Icon name="phone" size={20} /><a href={tel(p)}>{p}</a></li>)}
+              <li><Icon name="whatsapp" size={20} /><a href={chat()} target="_blank" rel="noreferrer">WhatsApp</a></li>
+              <li><Icon name="mail" size={20} /><a href={`mailto:${CONTACT.mail}`}>{CONTACT.mail}</a></li>
+              <li><Icon name="pin" size={20} /><address>{CONTACT.street}<br />{CONTACT.area}<br /><a href={CONTACT.map} target="_blank" rel="noreferrer">Open the map</a></address></li>
+              <li><Icon name="clock" size={20} /><dl>{CONTACT.hours.map(([d, h]) => <div key={d}><dt>{d}</dt><dd>{h}</dd></div>)}</dl></li>
+            </ul>
+          </div>
         </div>
-        <form ref={form} onSubmit={send}>
-          <label>Your name<input name="name" required autoComplete="name" /></label>
-          <label>Company<input name="company" autoComplete="organization" /></label>
-          <label>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" /></label>
-          <label>What do you need?<select name="need" defaultValue="ERP for the whole company">{["ERP for the whole company", "Point of sale", "Accounting and VAT", "HR and payroll", "AI voice agent", "Another AI agent", "Website or online shop", "Custom software"].map((o) => <option key={o}>{o}</option>)}</select></label>
-          <label className="wide">Something about your business<textarea name="more" rows={4} placeholder="For example: three shops and a small factory, now on Excel" /></label>
-          <div className="wide row"><button className="btn ink" type="submit"><WhatsappLogoIcon size={20} weight="fill" />Send on WhatsApp</button><button className="btn line" type="button" onClick={mail}>Send by email</button></div>
-          <p className="wide small-print">This opens WhatsApp or your email program with your message. You press send there.</p>
-        </form>
       </div>
     </section>
   );
 }
 
-function Footer() {
+function Footer({ show }: { show: Show }) {
   return (
-    <footer className="foot wrap">
-      <div><a className="logo" href="#start"><img src="mark.webp" alt="" width="192" height="127" loading="lazy" /><img src="word.webp" alt="EzyDream Limited" width="420" height="104" loading="lazy" /></a><p>Your demand is our satisfaction.</p></div>
-      <nav aria-label="Pages">{LINKS.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}<a href="#contact">Contact</a></nav>
-      <nav aria-label="Help"><a href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a><a href={tel(CONTACT.phones[0])}>{CONTACT.phones[0]}</a></nav>
-      <p className="right">© {new Date().getFullYear()} EzyDream Limited</p>
+    <footer className="cover">
+      <div className="wrap">
+        <div className="columns">
+          <div className="who"><Logo /><p>Easy software, AI and websites for your business. Since 2015.</p><address>{CONTACT.street}<br />{CONTACT.area}</address></div>
+          <nav aria-label="Software"><b>Software</b>{PARTS.map((p) => <a key={p.key} href="#software" onClick={() => show(p.key)}>{p.name}</a>)}<a href="#apps">See all</a></nav>
+          <nav aria-label="Company"><b>Company</b>{LINKS.slice(1).map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}<a href="#contact">Book a demo</a></nav>
+          <nav aria-label="Contact"><b>Contact</b>{CONTACT.phones.map((p) => <a key={p} href={tel(p)}>{p}</a>)}<a href={chat()} target="_blank" rel="noreferrer">WhatsApp</a><a href={`mailto:${CONTACT.mail}`}>{CONTACT.mail}</a><a href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a></nav>
+        </div>
+        <div className="last"><span>© {new Date().getFullYear()} EzyDream Limited</span><a href="#start">Back to top</a></div>
+      </div>
     </footer>
   );
 }
 
 export function App() {
-  return <><a className="skip" href="#software">Skip to the content</a><Header /><main><Hero /><Software /><Wall /><Agent /><Helpers /><Phones /><Looks /><Sites /><Clients /><Steps /><Company /><Questions /><Contact /></main><Footer /></>;
+  const [tab, setTab] = useState("owner"), show: Show = (t) => t && setTab(t);
+  return <><a className="skip" href="#software">Skip to the content</a><Header show={show} /><main><Hero /><Software tab={tab} show={show} /><Apps show={show} /><Agent /><Phones /><Clients /><Sites /><Company /><Steps /><Contact /><Questions /></main><Footer show={show} /></>;
 }
