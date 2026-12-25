@@ -32,7 +32,7 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 - `src/theatre.tsx`, `src/motion.ts`: what moves while you scroll. It all stands still for people who asked their device for less motion.
 - `src/styles.css`: the look. Colours, sizes and corners are the same as in the ERP (theme "Daylight").
 - `pages.mjs`: runs after the build and writes the pages, the sitemap and `404.html`.
-- `public/sys`: screens of the ERP with a made-up company, Shapla Foods. `crm-1` to `crm-4` are the four pictures of CRM, `crm-m` is the phone.
+- `public/sys`: screens of the ERP with the demo, where EzyDream itself is the company. `crm-1` to `crm-4` are the four pictures of CRM, `crm-m` is the phone.
 - `public/sites`, `public/clients`: client websites and logos.
 - `public/art`: the 3D pictures without background. `public/share`: what Facebook and WhatsApp show for a link. `social/`: posts of 1080 x 1350 for Facebook and Instagram, not part of the website.
 

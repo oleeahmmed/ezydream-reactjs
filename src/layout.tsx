@@ -3,7 +3,8 @@ import { BUYERS, buyerOf } from "./buyers";
 import { CONTACT } from "./content";
 import { Icon } from "./icons";
 import { isBn, other, t, to, type W } from "./lang";
-import { nameOf, NAMES } from "./names";
+import { demoLink, nameOf, NAMES } from "./names";
+import { Back, Launcher } from "./phone";
 import { chat, hello, tel, WhatsApp } from "./shared";
 
 const Logo = () => <a className="logo" href={to()} aria-label={t("EzyDream Limited, first page", "EzyDream Limited, প্রথম পাতা")}><img src="/mark.webp" alt="" width="192" height="127" /><span>EzyDream<small> Limited</small></span></a>;
@@ -20,8 +21,9 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
   }, [open, drop, set]);
   const menu = (id: string, name: string, on: boolean) => <button className={on ? "on" : ""} aria-expanded={drop === id} aria-controls={id} onClick={() => setDrop(drop === id ? "" : id)}>{name}<Icon name="down" size={12} weight="bold" /></button>;
   return (
-    <header className={open ? "top open" : "top"}>
+    <header className={(open ? "top open" : "top") + (at ? " deep" : "")}>
       <div className="wrap">
+        {at && <Back at={at} />}
         <Logo />
         <nav className="bar" aria-label={t("Main", "মেনু")}>
           <div ref={box}>
@@ -40,27 +42,42 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
         <a className="btn main" href={to("contact")}>{t("Contact us", "যোগাযোগ")}</a>
         <button className="burger" aria-label={open ? t("Close the menu", "মেনু বন্ধ করুন") : t("Open the menu", "মেনু খুলুন")} aria-expanded={open} aria-controls="menu" onClick={() => set(!open)}><Icon name={open ? "x" : "list"} size={22} /></button>
       </div>
-      <nav id="menu" className="sheet" aria-label={t("Menu", "মেনু")} hidden={!open}>
-        <h2>{t("Your business", "আপনার ব্যবসা")}</h2>
-        <div className="rows two">{BUYERS.map((b) => <a key={b.key} href={to(`for-${b.key}`)}><Icon name={b.icon} size={20} />{t(b.name)}</a>)}</div>
-        <h2>{t("Software", "সফটওয়্যার")}</h2>
-        <div className="rows two">{NAMES.map((s) => <a key={s.key} href={to(s.key)}><Icon name={s.icon} size={20} />{t(s.name)}</a>)}</div>
-        <div className="rows">{LINKS.map(([k, name, icon]) => <a key={k} href={to(k)}><Icon name={icon} size={20} />{t(name)}<Icon name="right" size={16} /></a>)}</div>
-        <p><a href={to("terms")}>{t("Terms and conditions", "শর্তাবলি")}</a><a href={to("privacy")}>{t("Privacy", "গোপনীয়তা")}</a></p>
+      <nav id="menu" className="sheet" aria-label={t("Menu", "মেনু")} hidden={!open} onClick={(e) => e.target === e.currentTarget && set(false)}>
+        <div>
+          <p className="grip only-m"><b>{t("Menu", "মেনু")}</b><button onClick={() => set(false)} aria-label={t("Close the menu", "মেনু বন্ধ করুন")}><Icon name="x" size={20} /></button></p>
+          <h2>{t("Your business", "আপনার ব্যবসা")}</h2>
+          <div className="rows two">{BUYERS.map((b) => <a key={b.key} href={to(`for-${b.key}`)} aria-current={at === `for-${b.key}` ? "page" : undefined}><Icon name={b.icon} size={20} />{t(b.name)}</a>)}</div>
+          <h2>{t("Software", "সফটওয়্যার")}</h2>
+          <Launcher at={at} />
+          <h2>EzyDream</h2>
+          <div className="rows">{[...LINKS.filter(([k]) => k !== "ai-agents" && k !== "websites"), ["contact", ["Contact us", "যোগাযোগ"], "chat"] as [string, W, string]].map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={at === k ? "page" : undefined}><Icon name={icon} size={20} />{t(name)}<Icon name="right" size={16} /></a>)}</div>
+          <p><a href={to("terms")}>{t("Terms and conditions", "শর্তাবলি")}</a><a href={to("privacy")}>{t("Privacy", "গোপনীয়তা")}</a><Lang at={at} /></p>
+        </div>
       </nav>
     </header>
   );
 }
 
-/** The bar at the bottom of a phone, as in an app. */
-const Tabs = ({ at, open, set }: { at: string; open: boolean; set: (v: boolean) => void }) => (
-  <nav className="tabbar" aria-label={t("Shortcuts", "শর্টকাট")}>
-    {([["", t("Home", "হোম"), "home"], ["demo", t("Demo", "ডেমো"), "monitor"]] as const).map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={!open && k === at ? "page" : undefined}><Icon name={icon} size={23} />{name}</a>)}
-    <a className="wa-tab" href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={25} />WhatsApp</a>
-    <a href={tel(CONTACT.phones[0]!)}><Icon name="phone" size={23} />{t("Call", "ফোন")}</a>
-    <button aria-expanded={open} aria-controls="menu" onClick={() => set(!open)}><Icon name={open ? "x" : "list"} size={23} />{t("Menu", "মেনু")}</button>
-  </nav>
-);
+/** The bar at the bottom of a phone. On the page of a product or a business it holds the next step: the demo, WhatsApp or a call. */
+function Tabs({ at, open, set }: { at: string; open: boolean; set: (v: boolean) => void }) {
+  const demo = nameOf(at)?.key ?? buyerOf(at)?.use[0];
+  if (demo && !open) return (
+    <nav className="act" aria-label={t("Next step", "পরের ধাপ")}>
+      <a href={tel(CONTACT.phones[0]!)}><Icon name="phone" size={24} />{t("Call", "ফোন")}</a>
+      <a className="wa-tab" href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={24} />WhatsApp</a>
+      <a className="btn gold" href={demoLink(demo)} target="_blank" rel="noreferrer"><Icon name="play" size={18} weight="bold" />{t("Free demo", "ফ্রি ডেমো দেখুন")}</a>
+      <button aria-expanded={open} aria-controls="menu" onClick={() => set(true)}><Icon name="list" size={24} />{t("Menu", "মেনু")}</button>
+    </nav>
+  );
+  return (
+    <nav className="tabbar" aria-label={t("Shortcuts", "শর্টকাট")}>
+      {([["", t("Home", "হোম"), "home"], ["demo", t("Demo", "ডেমো"), "monitor"]] as const).map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={!open && k === at ? "page" : undefined}><i><Icon name={icon} size={23} weight={!open && k === at ? "fill" : "regular"} /></i>{name}</a>)}
+      <a className="wa-tab" href={chat(hello(at))} target="_blank" rel="noreferrer"><i><Icon name="whatsapp" size={24} /></i>WhatsApp</a>
+      <a href={tel(CONTACT.phones[0]!)}><i><Icon name="phone" size={23} /></i>{t("Call", "ফোন")}</a>
+      <button aria-expanded={open} aria-controls="menu" onClick={() => set(!open)}><i><Icon name={open ? "x" : "list"} size={23} /></i>{t("Menu", "মেনু")}</button>
+    </nav>
+  );
+}
 
 function Footer({ at }: { at: string }) {
   const s = nameOf(at), who = buyerOf(at), bare = ["contact", "terms", "privacy"].includes(at);
@@ -87,3 +104,4 @@ export function Layout({ at, children }: { at: string; children: ReactNode }) {
   const [open, set] = useState(false);
   return <><a className="skip" href="#main">{t("Skip to the content", "মূল লেখায় যান")}</a><Header at={at} open={open} set={set} /><main id="main">{children}</main><Footer at={at} /><a className="float" href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={26} weight="bold" /><span>{t("Ask us", "প্রশ্ন করুন")}</span></a><Tabs at={at} open={open} set={set} /></>;
 }
+

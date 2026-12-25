@@ -19,7 +19,7 @@ export function Theatre() {
   }, []);
   const jump = (i: number) => { const e = box.current!; scrollTo({ top: e.offsetTop + ((e.offsetHeight - innerHeight) * i) / (STORY.length - 1), behavior: calm() ? "auto" : "smooth" }); };
   return (
-    <section className="theatre" ref={box}>
+    <section className="theatre only-d" ref={box}>
       <div className="still">
         <div className="wrap">
           <div className="tell"><h2>{t("Sell one thing, and the whole company knows", "একটা বিক্রি হলেই পুরো কোম্পানি জেনে যায়")}</h2><ol>{STORY.map((s, i) => <li key={s.key} className={i === at ? "on" : ""}><button onClick={() => jump(i)}>{t(s.name)}</button><p>{t(s.text)}</p></li>)}</ol></div>

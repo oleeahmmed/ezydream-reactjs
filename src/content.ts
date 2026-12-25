@@ -28,7 +28,7 @@ export const APPS: { group: W; list: [string, W, W, string?][] }[] = [
 /** The sample call. "fills" says which line of the order is written at that moment. */
 export type Line = { who: "agent" | "caller" | "system"; text: W; ms: number; fills?: number };
 export const CALL: Line[] = [
-  { who: "agent", text: ["Good morning, Shapla Foods. How can I help you?", "আসসালামু আলাইকুম, শাপলা ফুডস। কীভাবে সাহায্য করতে পারি?"], ms: 2900 },
+  { who: "agent", text: ["Good morning, Fresh Bakery. How can I help you?", "আসসালামু আলাইকুম, ফ্রেশ বেকারি। কীভাবে সাহায্য করতে পারি?"], ms: 2900 },
   { who: "caller", text: ["Hi, this is Rina from North Road Cafe. I need 40 milk breads tomorrow.", "আমি রিনা, নর্থ রোড ক্যাফে থেকে। কাল ৪০টা মিল্ক ব্রেড লাগবে।"], ms: 3900, fills: 2 },
   { who: "system", text: ["Looked at the stock: 92 milk breads", "স্টক দেখা হলো: ৯২টা মিল্ক ব্রেড"], ms: 1500, fills: 3 },
   { who: "agent", text: ["Yes, we have them. 40 milk breads are 3,000 taka. When do you need them?", "জি, আছে। ৪০টা মিল্ক ব্রেড ৩,০০০ টাকা। কখন লাগবে?"], ms: 4100 },

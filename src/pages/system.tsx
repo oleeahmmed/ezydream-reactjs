@@ -3,6 +3,7 @@ import { Icon } from "../icons";
 import { t } from "../lang";
 import { adOf } from "../names";
 import { Pairs } from "../parts";
+import { Jump, Rows } from "../phone";
 import { Posters } from "../poster";
 import { Dots, Head, screen } from "../shared";
 import { systemOf } from "../systems";
@@ -18,26 +19,28 @@ export default function System({ at }: { at: string }) {
   return (
     <>
       <Top at={at} kind={s.name} icon={s.icon} title={adOf(at)!.head} text={s.text} picture={at} demo={at} />
-      <section className="solves pale"><div className="wrap"><Head title={["Problems it takes away", "যে সমস্যাগুলো আর থাকবে না"]} /><Pairs pairs={s.solves} name={name} /></div></section>
-      <section className="look">
+      <Jump tabs={[["problems", ["Problems", "সমস্যা"]], ["look", ["Look inside", "ভিতরে দেখুন"]], ["parts", ["What it has", "যা যা আছে"]], ["more", ["Goes with", "সাথে নিন"]]]} />
+      <section className="solves pale" id="problems"><div className="wrap"><Head title={["Problems it takes away", "যে সমস্যাগুলো আর থাকবে না"]} /><Pairs pairs={s.solves} name={name} /></div></section>
+      <section className="look" id="look">
         <div className="wrap">
           <Head title={["Look inside", "ভিতরটা দেখুন"]} text={["These are real pages of the software. Click a picture to make it bigger.", "এগুলো সফটওয়্যারের আসল পাতা। ছবিতে ক্লিক করলে বড় হবে।"]} />
           <div className="stage" data-scroll>{shot(1, "(max-width: 760px) 200vw, 1200px")}<img className="phone" src={`/sys/${at}-m-840.webp`} srcSet={`/sys/${at}-m-420.webp 420w, /sys/${at}-m-840.webp 840w`} sizes="(max-width: 760px) 150px, 230px" width="840" height="1818" alt="" loading="lazy" decoding="async" /></div>
-          <div className="pair slide">{[2, 3, 4].map((n) => <figure key={n}>{shot(n, "(max-width: 760px) 86vw, 390px")}<figcaption><b>{t(s.shots[n - 1]![0])}</b>{t(s.shots[n - 1]![1])}</figcaption></figure>)}</div>
+          <div className="pair slide">{[1, 2, 3, 4].map((n) => <figure key={n} className={n === 1 ? "only-m" : undefined}>{shot(n, "(max-width: 760px) 86vw, 390px")}<figcaption><b>{t(s.shots[n - 1]![0])}</b>{t(s.shots[n - 1]![1])}</figcaption></figure>)}</div>
         </div>
       </section>
 
-      <section className="inside pale">
+      <section className="inside pale" id="parts">
         <div className="wrap">
           <div className="card has"><h3>{t("Everything in it", "যা যা আছে")}</h3><ul>{s.has.map((x) => <li key={x[0]}><Icon name="tick" size={16} weight="bold" />{t(x)}</li>)}</ul></div>
           <div className="card good"><h3>{t("Good for", "যাদের জন্য")}</h3><ul>{s.good.map((x) => <li key={x[0]}>{t(x)}</li>)}</ul></div>
         </div>
       </section>
 
-      <section className="next solutions">
+      <section className="next solutions" id="more">
         <div className="wrap">
           <Head title={["Works together with", "এর সাথে ভালো চলে"]} text={["Add one of these later. Your data stays where it is.", "পরে যোগ করতে পারবেন। ডেটা আগের জায়গাতেই থাকবে।"]} />
-          <Posters ads={s.next.map((k) => adOf(k)!)} />
+          <Rows ads={s.next.map((k) => adOf(k)!)} />
+          <div className="only-d"><Posters ads={s.next.map((k) => adOf(k)!)} /></div>
         </div>
       </section>
 

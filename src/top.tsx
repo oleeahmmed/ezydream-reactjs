@@ -21,7 +21,7 @@ export function Show({ name, live }: { name: string; live?: boolean }) {
     return () => { gone = true; o.disconnect(); removeEventListener("pointermove", point); stage.current?.stop(); stage.current = null; };
   }, [live, name]);
   useEffect(() => { const go = () => stage.current?.play(seen && !document.hidden); go(); document.addEventListener("visibilitychange", go); return () => document.removeEventListener("visibilitychange", go); }, [seen, ready]);
-  return <div className={ready ? "show ready" : "show"}><img {...art(name)} sizes="(max-width: 999px) 96vw, 760px" alt="" fetchPriority="high" /><canvas ref={ref} aria-hidden /></div>;
+  return <div className={ready ? "show ready" : "show"}><picture>{live && <source media="(max-width: 760px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />}<img {...art(name)} sizes="(max-width: 999px) 96vw, 760px" alt="" fetchPriority="high" /></picture><canvas ref={ref} aria-hidden /></div>;
 }
 
 /** The blue opening of a page: what it is, the demo, WhatsApp and the picture. */

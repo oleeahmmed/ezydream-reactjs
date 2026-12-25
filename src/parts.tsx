@@ -8,7 +8,7 @@ import { Head, screen } from "./shared";
 
 /** "What do you run?" The visitor finds the own business, with the problem in the own words. */
 export const Buyers = () => (
-  <section className="buyers" id="who-are-you">
+  <section className="buyers only-d" id="who-are-you">
     <div className="wrap"><div className="card">
       <div className="head"><h2>{t("What do you run?", "আপনি কী চালান?")}</h2><p>{t("Pick your business. We show you what helps you.", "আপনারটা বেছে নিন, আপনার কাজের জিনিসটাই দেখাব।")}</p></div>
       <ul>{BUYERS.map((b) => <li key={b.key}><a href={to(`for-${b.key}`)}><Icon name={b.icon} size={28} /><span><b>{t(b.name)}</b>{t(b.says)}</span><Icon name="right" size={16} /></a></li>)}</ul>
@@ -24,7 +24,7 @@ export function Solutions({ only, big }: { only?: string[]; big?: boolean }) {
       <div className="wrap">
         <Head big={big} title={["Which problem do you want to solve?", "কোন সমস্যার সমাধান চান?"]} text={["Take one part or all of them. They work together, so nothing is typed twice.", "একটা নিন বা সব নিন। সব একসাথে চলে, তাই এক জিনিস দুইবার লিখতে হয় না।"]} />
         <Posters ads={shown} lead />
-        {rest.length > 0 && <div className="others">{rest.map((s) => <a key={s.key} href={to(s.to ?? s.key)}><Icon name={adIcon(s)} size={20} />{adName(s)}</a>)}</div>}
+        {rest.length > 0 && <div className="others only-d">{rest.map((s) => <a key={s.key} href={to(s.to ?? s.key)}><Icon name={adIcon(s)} size={20} />{adName(s)}</a>)}</div>}
       </div>
     </section>
   );

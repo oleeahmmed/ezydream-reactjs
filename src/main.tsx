@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource-variable/anek-bangla";
 import "./styles.css";
+import "./phone.css";
 import { speak } from "./lang";
 import { Layout } from "./layout";
 import { motion } from "./motion";
