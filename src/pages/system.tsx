@@ -18,7 +18,7 @@ export default function System({ at }: { at: string }) {
   const shot = (n: number, sizes: string) => <button className="frame" onClick={() => open(n)} aria-label={t("Make the picture bigger", "ছবি বড় করুন") + ": " + t(s.shots[n - 1]![0])}><Dots /><img {...screen(s.key, n)} sizes={sizes} width="1440" height="900" alt={`${name}: ${t(s.shots[n - 1]![0])}`} loading="lazy" decoding="async" /><i className="zoom"><Icon name="zoom" size={18} /></i></button>;
   return (
     <>
-      <Top at={at} kind={s.name} icon={s.icon} title={adOf(at)!.head} text={s.text} picture={at} demo={at} />
+      <Top at={at} kind={s.name} icon={s.icon} title={adOf(at)!.head} text={s.text} picture={at} demo={at} also={s.also} />
       <Jump tabs={[["problems", ["Problems", "সমস্যা"]], ["look", ["Look inside", "ভিতরে দেখুন"]], ["parts", ["What it has", "যা যা আছে"]], ["more", ["Goes with", "সাথে নিন"]]]} />
       <section className="solves pale" id="problems"><div className="wrap"><Head title={["Problems it takes away", "যে সমস্যাগুলো আর থাকবে না"]} /><Pairs pairs={s.solves} name={name} /></div></section>
       <section className="look" id="look">
@@ -28,6 +28,11 @@ export default function System({ at }: { at: string }) {
           <div className="pair slide">{[1, 2, 3, 4].map((n) => <figure key={n} className={n === 1 ? "only-m" : undefined}>{shot(n, "(max-width: 760px) 86vw, 390px")}<figcaption><b>{t(s.shots[n - 1]![0])}</b>{t(s.shots[n - 1]![1])}</figcaption></figure>)}</div>
         </div>
       </section>
+
+      {s.guest && <section className="guest"><div className="wrap">
+        <img src={`/sys/${s.guest.shot}-840.webp`} srcSet={`/sys/${s.guest.shot}-420.webp 420w, /sys/${s.guest.shot}-840.webp 840w`} sizes="(max-width: 760px) 64vw, 300px" width="840" height="1818" alt={t(s.guest.title)} loading="lazy" decoding="async" />
+        <div><Head title={s.guest.title} text={s.guest.text} /><dl>{s.guest.list.map(([icon, q, a]) => <div key={q[0]}><Icon name={icon} size={24} /><dt>{t(q)}</dt><dd>{t(a)}</dd></div>)}</dl></div>
+      </div></section>}
 
       <section className="inside pale" id="parts">
         <div className="wrap">

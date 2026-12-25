@@ -4,7 +4,7 @@ import { CONTACT } from "../content";
 import { Icon } from "../icons";
 import { t, type W } from "../lang";
 import { ADS, adName, adOf } from "../names";
-import { Questions } from "../parts";
+import { Questions } from "../faq";
 import { chat, Head, hello, tel } from "../shared";
 
 const OTHER: W = ["Something else", "অন্য কিছু"];

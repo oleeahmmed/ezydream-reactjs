@@ -1,20 +1,9 @@
-import { BUYERS } from "./buyers";
-import { APPS, CLIENTS, QUESTIONS, SITES, STEPS, WALL } from "./content";
+import { APPS, CLIENTS, SITES, STEPS, WALL } from "./content";
 import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
 import { ADS, adIcon, adName, NAMES } from "./names";
 import { Posters } from "./poster";
 import { Head, screen } from "./shared";
-
-/** "What do you run?" The visitor finds the own business, with the problem in the own words. */
-export const Buyers = () => (
-  <section className="buyers only-d" id="who-are-you">
-    <div className="wrap"><div className="card">
-      <div className="head"><h2>{t("What do you run?", "আপনি কী চালান?")}</h2><p>{t("Pick your business. We show you what helps you.", "আপনারটা বেছে নিন, আপনার কাজের জিনিসটাই দেখাব।")}</p></div>
-      <ul>{BUYERS.map((b) => <li key={b.key}><a href={to(`for-${b.key}`)}><Icon name={b.icon} size={28} /><span><b>{t(b.name)}</b>{t(b.says)}</span><Icon name="right" size={16} /></a></li>)}</ul>
-    </div></div>
-  </section>
-);
 
 /** The wall of thumbnails: all of them, or some with short links to the others. */
 export function Solutions({ only, big }: { only?: string[]; big?: boolean }) {
@@ -22,9 +11,9 @@ export function Solutions({ only, big }: { only?: string[]; big?: boolean }) {
   return (
     <section className="solutions pale">
       <div className="wrap">
-        <Head big={big} title={["Which problem do you want to solve?", "কোন সমস্যার সমাধান চান?"]} text={["Take one part or all of them. They work together, so nothing is typed twice.", "একটা নিন বা সব নিন। সব একসাথে চলে, তাই এক জিনিস দুইবার লিখতে হয় না।"]} />
+        <Head big={big} title={["Which problem shall we take away?", "কোন ঝামেলাটা আগে দূর করবেন?"]} text={["Take one part or all of them. They work together, so nothing is typed twice.", "একটা নিন বা সব নিন। সব একসাথে চলে, তাই এক জিনিস দুইবার লিখতে হয় না।"]} />
         <Posters ads={shown} lead />
-        {rest.length > 0 && <div className="others only-d">{rest.map((s) => <a key={s.key} href={to(s.to ?? s.key)}><Icon name={adIcon(s)} size={20} />{adName(s)}</a>)}</div>}
+        {rest.length > 0 && <div className="others only-d">{rest.map((s) => <a key={s.key} href={to(s.to ?? s.key)}><Icon name={adIcon(s)} size={20} />{adName(s)}</a>)}<a href={to("software")}><Icon name="right" size={20} />{t("See all software", "সব সফটওয়্যার দেখুন")}</a></div>}
       </div>
     </section>
   );
@@ -96,9 +85,6 @@ export function Steps() {
   return <section className="steps"><div className="wrap"><Head title={["How we work with you", "কাজ কীভাবে হয়"]} text={["Four simple steps. We do the hard part.", "চারটা সহজ ধাপ। কঠিন কাজটা আমরা করি।"]} /><ol className="ruled">{STEPS.map((s, i) => <li key={s.name[0]}><i>{num(i + 1)}</i><b>{t(s.name)}</b><span>{t(s.text)}</span></li>)}</ol></div></section>;
 }
 
-export function Questions() {
-  return <section className="questions"><div className="wrap"><Head title={["Questions people ask", "সবাই যা জানতে চান"]} /><div className="card">{QUESTIONS.map((q) => <details key={q.q[0]}><summary>{t(q.q)}<Icon name="down" size={16} /></summary><p>{t(q.a)}</p></details>)}</div></div></section>;
-}
 /** Today, and with the software. */
 export const Pairs = ({ pairs, name }: { pairs: [W, W][]; name: string }) => (
   <div className="card pairs" role="table" aria-label={t("Problems and what the software does", "সমস্যা ও সমাধান")}><div className="th" role="row"><span role="columnheader">{t("Today", "এখন")}</span><span role="columnheader">{name}</span></div>{pairs.map(([a, b]) => <div role="row" key={a[0]}><span role="cell"><Icon name="x" size={18} weight="bold" />{t(a)}</span><b role="cell"><Icon name="tick" size={18} weight="bold" />{t(b)}</b></div>)}</div>

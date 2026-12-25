@@ -1,7 +1,7 @@
 /** A ball of dots that moves with the voice. Plain canvas: about 700 points, nothing to download. */
 export function voice(canvas: HTMLCanvasElement, still: boolean) {
   const c = canvas.getContext("2d")!, N = 760, P = Array.from({ length: N }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r] as const; });
-  const COLORS = { agent: [29, 95, 208], caller: [22, 41, 74], system: [106, 160, 240], quiet: [150, 172, 208] } as Record<string, number[]>;
+  const COLORS = { agent: [255, 255, 255], caller: [255, 210, 63], system: [156, 195, 251], quiet: [138, 172, 232] } as Record<string, number[]>;
   let who = "quiet", loud = 0.1, raf = 0, on = false, t = 0, before = 0, col = [...COLORS.quiet!];
   const draw = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, 2); if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }

@@ -4,6 +4,7 @@ export const CONTACT = {
   phones: ["+880 1711-757385", "+880 1953-664967"], mail: "info@ezydream.com", support: "support@ezydream.com", whatsapp: "8801711757385",
   street: ["FIZ Tower (Ground Floor), Plot 12, Road 01", "FIZ টাওয়ার (নিচতলা), প্লট ১২, রোড ০১"] as W, area: ["Section 7, Mirpur I/A, Dhaka 1216", "সেকশন ৭, মিরপুর আই/এ, ঢাকা ১২১৬"] as W, map: "https://www.google.com/maps/search/?api=1&query=FIZ+Tower+Mirpur+Dhaka+1216",
   hours: [[["Monday to Friday", "সোম থেকে শুক্র"], ["9:00 to 18:00", "সকাল ৯টা থেকে সন্ধ্যা ৬টা"]], [["Saturday", "শনিবার"], ["10:00 to 14:00", "সকাল ১০টা থেকে দুপুর ২টা"]]] as [W, W][],
+  /** The same hours for the chat: Sunday to Saturday, from and to in Dhaka. */ open: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [10, 14]] as ([number, number] | null)[],
 };
 
 /** Pictures behind the list of all parts: public/sys. */
@@ -22,21 +23,40 @@ export const APPS: { group: W; list: [string, W, W, string?][] }[] = [
     ["fingerprint", ["Attendance", "হাজিরা"], ["Fingerprint or phone", "ফিঙ্গারপ্রিন্ট বা ফোন"], "hr"], ["userplus", ["Hiring", "নিয়োগ"], ["From advert to first day", "বিজ্ঞপ্তি থেকে প্রথম দিন"], "hr"]] },
   { group: ["Office and more", "অফিস ও অন্যান্য"], list: [
     ["chart", ["Dashboard", "ড্যাশবোর্ড"], ["All shops on one page", "সব দোকান এক পাতায়"], "erp"], ["kanban", ["Projects", "প্রজেক্ট"], ["Who does what, by when", "কে কী করবে, কবে"], "project"], ["folder", ["Documents", "কাগজপত্র"], ["Papers in one safe place", "সব কাগজ নিরাপদ জায়গায়"]], ["pen", ["Sign", "ডিজিটাল সই"], ["Sign papers on the phone", "ফোনেই কাগজে সই"]],
-    ["pot", ["Kitchen screen", "কিচেন স্ক্রিন"], ["Orders for the cook", "শেফের কাছে অর্ডার"], "restaurant"], ["bed", ["Hotel rooms", "হোটেল রুম"], ["Booking and check-in", "বুকিং ও চেক-ইন"], "hotel"]] },
+    ["student", ["School", "স্কুল"], ["Fees, roll call and results", "বেতন, হাজিরা ও রেজাল্ট"], "school"], ["pot", ["Kitchen screen", "কিচেন স্ক্রিন"], ["Orders for the cook", "শেফের কাছে অর্ডার"], "restaurant"], ["bed", ["Hotel rooms", "হোটেল রুম"], ["Booking and check-in", "বুকিং ও চেক-ইন"], "hotel"]] },
 ];
 
-/** The sample call. "fills" says which line of the order is written at that moment. */
+/** The sample calls. "fills" says how many lines of the paper are written at that moment; one more than there are means it is saved. */
 export type Line = { who: "agent" | "caller" | "system"; text: W; ms: number; fills?: number };
-export const CALL: Line[] = [
-  { who: "agent", text: ["Good morning, Fresh Bakery. How can I help you?", "আসসালামু আলাইকুম, ফ্রেশ বেকারি। কীভাবে সাহায্য করতে পারি?"], ms: 2900 },
-  { who: "caller", text: ["Hi, this is Rina from North Road Cafe. I need 40 milk breads tomorrow.", "আমি রিনা, নর্থ রোড ক্যাফে থেকে। কাল ৪০টা মিল্ক ব্রেড লাগবে।"], ms: 3900, fills: 2 },
-  { who: "system", text: ["Looked at the stock: 92 milk breads", "স্টক দেখা হলো: ৯২টা মিল্ক ব্রেড"], ms: 1500, fills: 3 },
-  { who: "agent", text: ["Yes, we have them. 40 milk breads are 3,000 taka. When do you need them?", "জি, আছে। ৪০টা মিল্ক ব্রেড ৩,০০০ টাকা। কখন লাগবে?"], ms: 4100 },
-  { who: "caller", text: ["Before 8 in the morning. I will pay by bKash.", "সকাল ৮টার আগে। বিকাশে টাকা দেব।"], ms: 3000, fills: 5 },
-  { who: "system", text: ["Order saved", "অর্ডার সেভ হলো"], ms: 1500, fills: 6 },
-  { who: "agent", text: ["Done. Your order is saved. Thank you, Rina.", "হয়ে গেছে, অর্ডার লিখে রাখলাম। ধন্যবাদ, রিনা।"], ms: 3300 },
+export const CALLS: { key: string; icon: string; place: W; about: W; caller: W; form: W; lines: Line[]; paper: [W, W][] }[] = [
+  { key: "shop", icon: "store", place: ["Fresh Bakery", "ফ্রেশ বেকারি"], about: ["A cafe orders bread", "ক্যাফে থেকে রুটির অর্ডার"], caller: ["Customer", "কাস্টমার"], form: ["Sales order", "সেলস অর্ডার"], lines: [
+    { who: "agent", text: ["Good evening, Fresh Bakery. How can I help you?", "আসসালামু আলাইকুম, ফ্রেশ বেকারি। কীভাবে সাহায্য করতে পারি?"], ms: 2900 },
+    { who: "caller", text: ["This is Rina from North Road Cafe. I need 40 milk breads tomorrow.", "আমি রিনা, নর্থ রোড ক্যাফে থেকে। কাল ৪০টা মিল্ক ব্রেড লাগবে।"], ms: 3900, fills: 2 },
+    { who: "system", text: ["Looked at the stock: 92 milk breads", "স্টক দেখা হলো: ৯২টা মিল্ক ব্রেড"], ms: 1500, fills: 3 },
+    { who: "agent", text: ["Yes, we have them. 40 milk breads are 3,000 taka. When do you need them?", "জি, আছে। ৪০টা মিল্ক ব্রেড ৩,০০০ টাকা। কখন লাগবে?"], ms: 4100 },
+    { who: "caller", text: ["Before 8 in the morning. I will pay by bKash.", "সকাল ৮টার আগে। বিকাশে টাকা দেব।"], ms: 3000, fills: 5 },
+    { who: "system", text: ["Order saved", "অর্ডার সেভ হলো"], ms: 1500, fills: 6 },
+    { who: "agent", text: ["Done, I wrote down your order. Thank you, Rina.", "হয়ে গেছে, অর্ডার লিখে রাখলাম। ধন্যবাদ, রিনা।"], ms: 3300 },
+  ], paper: [[["Customer", "কাস্টমার"], ["North Road Cafe", "নর্থ রোড ক্যাফে"]], [["Product", "পণ্য"], ["Milk bread, 40 pcs", "মিল্ক ব্রেড, ৪০ পিস"]], [["Total", "মোট"], ["Tk 3,000", "৩,০০০ টাকা"]], [["Delivery", "ডেলিভারি"], ["Tomorrow, before 8:00", "কাল সকাল ৮টার আগে"]], [["Payment", "পেমেন্ট"], ["bKash", "বিকাশ"]]] },
+  { key: "school", icon: "student", place: ["Sunrise School", "সানরাইজ স্কুল"], about: ["A father asks about fees", "বাবা বেতনের কথা জানতে চান"], caller: ["Guardian", "অভিভাবক"], form: ["Note for the office", "অফিসের জন্য নোট"], lines: [
+    { who: "agent", text: ["Good evening, Sunrise School. How can I help you?", "আসসালামু আলাইকুম, সানরাইজ স্কুল। কীভাবে সাহায্য করতে পারি?"], ms: 2900 },
+    { who: "caller", text: ["I am the father of Tahmid, class five. How much do I have to pay?", "আমি ক্লাস ফাইভের তাহমিদের বাবা। কত টাকা বেতন বাকি?"], ms: 3800, fills: 2 },
+    { who: "system", text: ["Looked at the fees: December is open", "বেতন দেখা হলো: ডিসেম্বর বাকি"], ms: 1500, fills: 3 },
+    { who: "agent", text: ["Only December, 1,200 taka. The last day is the 31st.", "শুধু ডিসেম্বরের ১,২০০ টাকা। শেষ তারিখ ৩১।"], ms: 3600 },
+    { who: "caller", text: ["I will come on Sunday. He is ill and cannot come tomorrow.", "রোববার এসে দেব। ওর জ্বর, কাল আসতে পারবে না।"], ms: 3400, fills: 5 },
+    { who: "system", text: ["Note saved", "নোট সেভ হলো"], ms: 1500, fills: 6 },
+    { who: "agent", text: ["I told the office about both. I hope Tahmid gets well soon.", "দুটোই অফিসকে জানিয়ে রাখলাম। তাহমিদ তাড়াতাড়ি সুস্থ হোক।"], ms: 3400 },
+  ], paper: [[["Student", "ছাত্র"], ["Tahmid Hasan", "তাহমিদ হাসান"]], [["Class", "ক্লাস"], ["Five", "ফাইভ"]], [["Open fee", "বাকি বেতন"], ["December, Tk 1,200", "ডিসেম্বর, ১,২০০ টাকা"]], [["Pays on", "দেবেন"], ["Sunday", "রোববার"]], [["Leave", "ছুটি"], ["Tomorrow, fever", "কাল, জ্বর"]]] },
+  { key: "restaurant", icon: "fork", place: ["Lake View Restaurant", "লেক ভিউ রেস্টুরেন্ট"], about: ["A family books a table", "পরিবারের জন্য টেবিল বুকিং"], caller: ["Guest", "গেস্ট"], form: ["Table booking", "টেবিল বুকিং"], lines: [
+    { who: "agent", text: ["Good evening, Lake View Restaurant. Do you want a table?", "আসসালামু আলাইকুম, লেক ভিউ রেস্টুরেন্ট। টেবিল লাগবে?"], ms: 2900 },
+    { who: "caller", text: ["Yes, tomorrow at 8 in the evening. We are ten. My name is Imran.", "হ্যাঁ, কাল রাত ৮টায়। আমরা ১০ জন। আমার নাম ইমরান।"], ms: 3800, fills: 3 },
+    { who: "system", text: ["Looked at the tables: table 7 is free", "টেবিল দেখা হলো: ৭ নম্বর খালি"], ms: 1500, fills: 4 },
+    { who: "agent", text: ["Table 7 by the window is free. Is it for a special day?", "জানালার পাশে ৭ নম্বর টেবিল খালি আছে। বিশেষ কোনো দিন?"], ms: 3700 },
+    { who: "caller", text: ["My daughter's birthday. Please keep a place for the cake.", "আমার মেয়ের জন্মদিন। কেক রাখার জায়গা রাখবেন।"], ms: 3300, fills: 5 },
+    { who: "system", text: ["Booking saved", "বুকিং সেভ হলো"], ms: 1500, fills: 6 },
+    { who: "agent", text: ["It is booked, and there will be room for the cake. See you tomorrow.", "বুকিং হয়ে গেছে, কেকের জায়গাও থাকবে। কাল দেখা হবে।"], ms: 3400 },
+  ], paper: [[["Name", "নাম"], ["Imran", "ইমরান"]], [["When", "কখন"], ["Tomorrow, 8:00 in the evening", "কাল রাত ৮টা"]], [["Guests", "কতজন"], ["10", "১০ জন"]], [["Table", "টেবিল"], ["7, by the window", "৭ নম্বর, জানালার পাশে"]], [["Note", "নোট"], ["Birthday, room for the cake", "জন্মদিন, কেকের জায়গা"]]] },
 ];
-export const ORDER: [W, W][] = [[["Customer", "কাস্টমার"], ["North Road Cafe", "নর্থ রোড ক্যাফে"]], [["Product", "পণ্য"], ["Milk bread, 40 pcs", "মিল্ক ব্রেড, ৪০ পিস"]], [["Total", "মোট"], ["Tk 3,000.00", "৩,০০০ টাকা"]], [["Delivery", "ডেলিভারি"], ["Tomorrow, before 8:00", "কাল সকাল ৮টার আগে"]], [["Payment", "পেমেন্ট"], ["bKash", "বিকাশ"]]];
 
 export const HELPERS: { icon: string; job: W; does: W; you: W }[] = [
   { icon: "phone", job: ["Answer phone calls", "ফোন ধরা"], does: ["Talks to the customer and takes the order.", "কাস্টমারের সাথে কথা বলে অর্ডার নেয়।"], you: ["Pack the goods", "মাল প্যাক করেন"] },
@@ -89,24 +109,58 @@ export const TEAM: { group: W; people: [string, W][] }[] = [
   { group: ["Design, testing and support", "ডিজাইন, টেস্ট ও সাপোর্ট"], people: [["Abia Zabran", ["UI/UX designer", "UI/UX ডিজাইনার"]], ["Sabbir Hossain", ["Graphics designer", "গ্রাফিক ডিজাইনার"]], ["Rakibul Hasan", ["Software quality tester", "সফটওয়্যার টেস্টার"]], ["Rakib Hasan Rafi", ["Web research and automation", "ওয়েব রিসার্চ ও অটোমেশন"]], ["Kazi Humira Haque", ["Support officer, digital media", "সাপোর্ট অফিসার, ডিজিটাল মিডিয়া"]]] },
 ];
 
-export const QUESTIONS: { q: W; a: W }[] = [
-  { q: ["What does it cost?", "দাম কত?"], a: ["It depends on which parts you take and how many people will use it. Tell us about your business and you get a written offer. Seeing the demo costs nothing.", "কোন কোন অংশ নেবেন আর কতজন ব্যবহার করবেন, তার উপর নির্ভর করে। আপনার ব্যবসার কথা বলুন, আমরা লিখিত অফার দেব। ডেমো দেখতে কোনো টাকা লাগে না।"] },
-  { q: ["Do I have to take the whole ERP?", "পুরো ERP কি নিতেই হবে?"], a: ["No. Start with one part, such as the shop counter or salary. Add the others later, and your data stays where it is.", "না। একটা অংশ দিয়ে শুরু করুন, যেমন দোকানের কাউন্টার বা বেতন। পরে বাকিগুলো যোগ করবেন, ডেটা আগের জায়গাতেই থাকবে।"] },
-  { q: ["How long does it take?", "চালু করতে কত দিন লাগে?"], a: ["It depends on the size. A big ERP for a whole company takes 3 to 12 months. We go part by part, so you start using the first part early.", "কোম্পানি কত বড় তার উপর। পুরো কোম্পানির বড় ERP-তে ৩ থেকে ১২ মাস লাগে। আমরা এক এক অংশ করে এগোই, তাই প্রথম অংশ আগেই ব্যবহার শুরু করতে পারবেন।"] },
-  { q: ["My staff do not know computers well. Can they use it?", "আমার কর্মীরা কম্পিউটার কম জানে, পারবে তো?"], a: ["We teach them. Setup and basic training are part of every project, and each person learns only what they need for their job.", "আমরা শিখিয়ে দেব। প্রতি প্রজেক্টে সেটআপ ও ট্রেনিং থাকে, আর যার যতটুকু কাজ সে ততটুকুই শেখে।"] },
-  { q: ["We already use other software. Can they work together?", "আমাদের অন্য সফটওয়্যার আছে, একসাথে চলবে?"], a: ["Yes. We can connect it to your accounts software, your website, your payment service and your fingerprint machine.", "হ্যাঁ। আপনার হিসাবের সফটওয়্যার, ওয়েবসাইট, পেমেন্ট সার্ভিস আর ফিঙ্গারপ্রিন্ট মেশিনের সাথে যুক্ত করা যায়।"] },
-  { q: ["We have many shops. Will it work?", "আমাদের অনেক দোকান, চলবে?"], a: ["Yes. Each shop has its own counter, stock and staff. You see all of them together, or one by one.", "হ্যাঁ। প্রতি দোকানের নিজের কাউন্টার, স্টক আর কর্মী থাকে। সব একসাথে বা আলাদা দেখতে পারবেন।"] },
-  { q: ["Can we use our own logo and colour?", "নিজের লোগো ও রং দেওয়া যাবে?"], a: ["Yes. Your logo is on every page and every printed bill, and you can pick the colour in the settings.", "হ্যাঁ। প্রতি পাতায় আর প্রিন্ট করা বিলে আপনার লোগো থাকবে, রং সেটিংস থেকে বদলাতে পারবেন।"] },
+export const TOPICS: [string, W][] = [["money", ["Price", "দাম"]], ["start", ["Starting", "শুরু করা"]], ["use", ["Daily use", "প্রতিদিনের ব্যবহার"]], ["trust", ["Data and support", "ডেটা ও সাপোর্ট"]]];
+/** "first" are the ones on the first page. "go" is the page with more about it. */
+export const QUESTIONS: { topic: string; first?: boolean; q: W; a: W; go?: [string, W] }[] = [
+  { topic: "money", first: true, q: ["What does it cost?", "দাম কত?"], a: ["You pay only for the parts you use, so a small shop pays less than a factory. Tell us which parts you need and how many people will use them, and you get the price in writing. The demo is free.", "যে অংশগুলো চালাবেন শুধু সেগুলোর দাম। তাই ছোট দোকানের খরচ ফ্যাক্টরির চেয়ে কম। কোন কোন অংশ লাগবে আর কতজন ব্যবহার করবে বলুন, দাম লিখে জানাব। ডেমো ফ্রি।"], go: ["pricing", ["Ask for a price", "দাম জেনে নিন"]] },
+  { topic: "money", first: true, q: ["Do I have to take the whole ERP?", "পুরো ERP কি নিতেই হবে?"], a: ["No. Start with one part, such as the shop counter or salary. Add the others later, and your data stays where it is.", "না। একটা অংশ দিয়ে শুরু করুন, যেমন দোকানের কাউন্টার বা বেতন। পরে বাকিগুলো যোগ করবেন, ডেটা আগের জায়গাতেই থাকবে।"], go: ["software", ["See all software", "সব সফটওয়্যার দেখুন"]] },
+  { topic: "money", q: ["Do I have to buy new computers?", "নতুন কম্পিউটার কিনতে হবে?"], a: ["No. It opens in the browser of the computer or phone you already have. A shop counter can add a barcode scanner and a receipt printer.", "না। যে কম্পিউটার বা ফোন আছে, তার ব্রাউজারেই চলে। দোকানের কাউন্টারে চাইলে বারকোড স্ক্যানার ও রিসিট প্রিন্টার লাগাতে পারবেন।"] },
+  { topic: "money", q: ["Do I have to pay to see it?", "দেখতে কি টাকা লাগে?"], a: ["No. Open the demo now, or ask us to show it with your own products. Both are free, and you do not have to buy.", "না। এখনই ডেমো খুলুন, বা আমাদের বলুন আপনার পণ্য দিয়ে দেখাতে। দুটোই ফ্রি, কিনতেই হবে এমন না।"], go: ["demo", ["Open the demo", "ডেমো খুলুন"]] },
+  { topic: "start", first: true, q: ["How long does it take to start?", "চালু করতে কত দিন লাগে?"], a: ["It depends on the size. A big ERP for a whole company takes 3 to 12 months. We go part by part, so you start using the first part early.", "কোম্পানি কত বড় তার উপর। পুরো কোম্পানির বড় ERP-তে ৩ থেকে ১২ মাস লাগে। আমরা এক এক অংশ করে এগোই, তাই প্রথম অংশ আগেই ব্যবহার শুরু করতে পারবেন।"] },
+  { topic: "start", first: true, q: ["My staff do not know computers well. Can they use it?", "আমার কর্মীরা কম্পিউটার কম জানে, পারবে তো?"], a: ["We teach them. Setup and basic training are part of every project, and each person learns only what they need for their job.", "আমরা শিখিয়ে দেব। প্রতি প্রজেক্টে সেটআপ ও ট্রেনিং থাকে, আর যার যতটুকু কাজ সে ততটুকুই শেখে।"] },
+  { topic: "start", q: ["Can you bring our old data?", "পুরোনো হিসাব কি আনা যাবে?"], a: ["Yes. We bring products, customers, students, staff and open dues from Excel or from the old software.", "হ্যাঁ। পণ্য, কাস্টমার, ছাত্র, কর্মী আর বাকি হিসাব এক্সেল বা পুরোনো সফটওয়্যার থেকে এনে দিই।"] },
+  { topic: "start", q: ["Our work is different. Can you change the software?", "আমাদের কাজ একটু আলাদা, বদলে দেওয়া যাবে?"], a: ["Yes. Much of our work is like that. Tell us how you work now, and we build what is missing.", "হ্যাঁ। আমাদের অনেক কাজই এমন। এখন কীভাবে কাজ করেন বলুন, যা নেই তা বানিয়ে দেব।"], go: ["contact", ["Tell us about it", "আমাদের বলুন"]] },
+  { topic: "use", first: true, q: ["What if the internet is down?", "নেট না থাকলে কী হবে?"], a: ["The shop counter goes on selling and printing bills, and sends the sales when the internet is back. The other parts need the internet.", "দোকানের কাউন্টার চলতে থাকবে, বিলও প্রিন্ট হবে। নেট এলে বিক্রির হিসাব নিজেই চলে যাবে। বাকি অংশগুলোতে নেট লাগে।"], go: ["pos", ["See the shop counter", "দোকানের কাউন্টার দেখুন"]] },
+  { topic: "use", q: ["Can I see everything on my phone?", "ফোন থেকে কি সব দেখা যায়?"], a: ["Yes. The phone has its own pages with big buttons. See the sales, say yes to a leave request, or collect a fee.", "হ্যাঁ। ফোনের জন্য আলাদা পাতা, বড় বড় বাটন। বিক্রি দেখুন, ছুটি মঞ্জুর করুন, বেতন নিন।"] },
+  { topic: "use", q: ["Is it in Bangla?", "এটা কি বাংলায়?"], a: ["The buttons are in short, simple English. You can type names, products and notes in Bangla. The page that guardians of students see is in Bangla.", "বাটনগুলো ছোট, সহজ ইংরেজিতে। নাম, পণ্য, নোট বাংলায় লেখা যায়। স্কুলের অভিভাবক যে পাতা দেখেন সেটা বাংলায়।"] },
+  { topic: "use", q: ["We have many shops. Will it work?", "আমাদের অনেক দোকান, চলবে?"], a: ["Yes. Each shop has its own counter, stock and staff. You see all of them together, or one by one.", "হ্যাঁ। প্রতি দোকানের নিজের কাউন্টার, স্টক আর কর্মী থাকে। সব একসাথে বা আলাদা দেখতে পারবেন।"] },
+  { topic: "use", q: ["Can we use our own logo and colour?", "নিজের লোগো ও রং দেওয়া যাবে?"], a: ["Yes. Your logo is on every page and every printed bill, and you can pick the colour in the settings.", "হ্যাঁ। প্রতি পাতায় আর প্রিন্ট করা বিলে আপনার লোগো থাকবে, রং সেটিংস থেকে বদলাতে পারবেন।"] },
+  { topic: "trust", first: true, q: ["Who owns my data?", "আমার ডেটা কার?"], a: ["You do. Each customer has a separate database, and every person sees only what their job needs. You can save your lists as Excel files at any time.", "আপনার। প্রতি কাস্টমারের ডেটা আলাদা জায়গায় থাকে, আর যার যতটুকু কাজ সে ততটুকুই দেখে। তালিকাগুলো যেকোনো সময় এক্সেল ফাইলে নামাতে পারবেন।"], go: ["privacy", ["How we treat data", "ডেটা নিয়ে আমাদের নিয়ম"]] },
+  { topic: "trust", first: true, q: ["What if something goes wrong?", "সমস্যা হলে কী করব?"], a: ["Call or write on WhatsApp. You talk to our own team in Dhaka, who know the software from the inside.", "ফোন দিন বা WhatsApp করুন। কথা হবে ঢাকায় আমাদের নিজের টিমের সাথে, যারা সফটওয়্যারটা ভিতর থেকে চেনে।"], go: ["support", ["How support works", "সাপোর্ট যেভাবে পাবেন"]] },
+  { topic: "trust", q: ["We already use other software. Can they work together?", "আমাদের অন্য সফটওয়্যার আছে, একসাথে চলবে?"], a: ["Yes. We can connect it to your accounts software, your website, your payment service and your fingerprint machine.", "হ্যাঁ। আপনার হিসাবের সফটওয়্যার, ওয়েবসাইট, পেমেন্ট সার্ভিস আর ফিঙ্গারপ্রিন্ট মেশিনের সাথে যুক্ত করা যায়।"] },
+  { topic: "trust", q: ["Can I visit your office?", "আপনাদের অফিসে আসা যাবে?"], a: ["Yes. We are in Mirpur, Dhaka. Call before you come, so the right person is there.", "অবশ্যই। আমরা মিরপুরে, ঢাকায়। আসার আগে একটা ফোন দিন, যাতে ঠিক মানুষটা থাকেন।"], go: ["contact", ["Address and map", "ঠিকানা ও ম্যাপ"]] },
 ];
 
-/** One sale and what happens after it: system, picture, title, text. */
-export const STORY: { key: string; name: W; text: W }[] = [
-  { key: "pos", name: ["The shop sells", "দোকানে বিক্রি হলো"], text: ["The cashier scans the products and takes the money. Nobody has to type it again.", "ক্যাশিয়ার স্ক্যান করে টাকা নিল। আর কাউকে লিখতে হবে না।"] },
-  { key: "inventory", name: ["The stock goes down", "স্টক নিজেই কমল"], text: ["The store room sees what is left in every shop, and what to buy.", "কোন দোকানে কত আছে আর কী কিনতে হবে, গুদাম দেখছে।"] },
-  { key: "production", name: ["The factory makes more", "ফ্যাক্টরি বানাতে শুরু করল"], text: ["The baker sees what to make today, and if there is enough flour.", "আজ কী বানাতে হবে, কাঁচামাল আছে কি না, সব লেখা।"] },
-  { key: "accounting", name: ["The books are written", "হিসাব লেখা হয়ে গেল"], text: ["Sales, cost and VAT are in the accounts. Nobody writes them again.", "বিক্রি, খরচ আর ভ্যাট নিজেই খাতায় বসে গেল।"] },
-  { key: "erp", name: ["You see it all", "আপনি সব দেখলেন"], text: ["How much you sold and what you earned, on your screen and on your phone.", "কত বিক্রি, কত লাভ, কম্পিউটারে আর ফোনে।"] },
+/** One sale and who hears about it, for three kinds of business. Every press changes "from" by "step". */
+export const RIPPLES: { key: string; icon: string; tab: W; place: W; what: W; note: W; sum: number; press: W; again: W; done: W; hears: { icon: string; who: W; what: W; from: number; step: number; unit: W }[] }[] = [
+  { key: "pos", icon: "store", tab: ["Shop", "দোকান"], place: ["Shop counter, Mirpur", "মিরপুর দোকানের কাউন্টার"], what: ["Milk bread, 3 pcs", "মিল্ক ব্রেড, ৩টা"], note: ["The customer pays by bKash", "কাস্টমার বিকাশে দিচ্ছেন"], sum: 225, press: ["Sell", "বিক্রি করুন"], again: ["Sell once more", "আবার বিক্রি করুন"], done: ["Sold", "বিক্রি হয়েছে"], hears: [
+    { icon: "package", who: ["Store room", "গুদাম"], what: ["Milk bread left", "মিল্ক ব্রেড আছে"], from: 92, step: -3, unit: ["pcs", "টা"] }, { icon: "factory", who: ["Factory", "ফ্যাক্টরি"], what: ["To make tomorrow", "কাল বানাতে হবে"], from: 240, step: 3, unit: ["pcs", "টা"] }, { icon: "wallet", who: ["Accounts", "হিসাব বিভাগ"], what: ["In bKash today", "আজ বিকাশে এসেছে"], from: 18450, step: 225, unit: ["৳", "৳"] }, { icon: "chart", who: ["You, at home", "আপনি, বাসায় বসে"], what: ["Sales today, on your phone", "ফোনে আজকের বিক্রি"], from: 86400, step: 225, unit: ["৳", "৳"] }] },
+  { key: "school", icon: "student", tab: ["School", "স্কুল"], place: ["School office", "স্কুলের অফিস"], what: ["Tahmid, class five", "তাহমিদ, ক্লাস ফাইভ"], note: ["Fee of December", "ডিসেম্বরের বেতন"], sum: 1200, press: ["Take the fee", "বেতন নিন"], again: ["Take one more", "আরেকজনের বেতন নিন"], done: ["Paid", "বেতন জমা হয়েছে"], hears: [
+    { icon: "clipboard", who: ["List of open fees", "বাকির তালিকা"], what: ["Students who have to pay", "বেতন বাকি আছে"], from: 121, step: -1, unit: ["", "জনের"] }, { icon: "phone", who: ["The guardian", "অভিভাবক"], what: ["Receipts on the phone", "ফোনে জমা হওয়া রিসিট"], from: 11, step: 1, unit: ["", "টা"] }, { icon: "wallet", who: ["Accounts", "হিসাব বিভাগ"], what: ["Fees of today", "আজকের আদায়"], from: 18600, step: 1200, unit: ["৳", "৳"] }, { icon: "chart", who: ["The head", "প্রধান শিক্ষক"], what: ["Fees of this month", "এই মাসের আদায়"], from: 635550, step: 1200, unit: ["৳", "৳"] }] },
+  { key: "restaurant", icon: "fork", tab: ["Restaurant", "রেস্টুরেন্ট"], place: ["Table 5", "৫ নম্বর টেবিল"], what: ["Kacchi, 2 plates", "কাচ্চি, ২ প্লেট"], note: ["The waiter types it on the phone", "ওয়েটার ফোনে লিখছেন"], sum: 780, press: ["Send the order", "অর্ডার পাঠান"], again: ["Send one more", "আরেকটা অর্ডার পাঠান"], done: ["Sent to the kitchen", "কিচেনে চলে গেছে"], hears: [
+    { icon: "pot", who: ["Kitchen screen", "কিচেনের স্ক্রিন"], what: ["Plates to cook", "রান্না করতে হবে"], from: 6, step: 2, unit: ["plates", "প্লেট"] }, { icon: "receipt", who: ["Cashier", "ক্যাশিয়ার"], what: ["Bill of table 5", "৫ নম্বর টেবিলের বিল"], from: 0, step: 780, unit: ["৳", "৳"] }, { icon: "wallet", who: ["Accounts", "হিসাব বিভাগ"], what: ["Orders of today", "আজকের অর্ডার"], from: 32150, step: 780, unit: ["৳", "৳"] }, { icon: "chart", who: ["The owner", "মালিক"], what: ["Kacchi sold today", "আজ কাচ্চি বিক্রি"], from: 58, step: 2, unit: ["plates", "প্লেট"] }] },
 ];
+
+/** Why it is not expensive. */
+export const FAIR: { icon: string; name: W; text: W }[] = [
+  { icon: "stack", name: ["Pay for what you use", "যা চালাবেন, শুধু তার দাম"], text: ["Take one part now and another one next year.", "এখন একটা অংশ নিন, আরেকটা না হয় সামনের বছর।"] },
+  { icon: "monitor", name: ["No new computers", "নতুন কম্পিউটার লাগে না"], text: ["It runs in the browser of what you have, also on a phone.", "যা আছে তার ব্রাউজারেই চলে, ফোনেও চলে।"] },
+  { icon: "users", name: ["Setup and training are in it", "সেটআপ ও ট্রেনিং সাথেই"], text: ["We set it up and teach your people. It is part of every project.", "আমরা বসিয়ে দিই, আপনার লোককে শেখাই। প্রতি প্রজেক্টেই এটা থাকে।"] },
+  { icon: "pen", name: ["The price is in writing first", "কাজের আগেই দাম লেখা থাকে"], text: ["You see the whole price before we start.", "শুরু করার আগেই পুরো খরচ দেখে নেবেন।"] },
+];
+
+/** What we stand for. On the page about us. */
+export const BELIEFS: { name: W; text: W }[] = [
+  { name: ["Short words", "সহজ কথা"], text: ["A cashier, a teacher or a store keeper must understand a page without a manual. If they do not, we made it wrong.", "ক্যাশিয়ার, শিক্ষক বা স্টোর কিপার যেন বই না পড়েই পাতা বোঝেন। না বুঝলে ভুল আমাদের।"] },
+  { name: ["Try it before you buy", "আগে চালান, পরে কিনুন"], text: ["All our systems are open on this website. You press every button before you pay anything.", "আমাদের সব সফটওয়্যার এই ওয়েবসাইটেই খোলা। এক টাকা দেওয়ার আগে সব বাটন চেপে দেখুন।"] },
+  { name: ["Start small", "ছোট করে শুরু"], text: ["Take the part that hurts most today. We would rather sell you one thing that works than ten that nobody opens.", "আজ যেটা সবচেয়ে বেশি ভোগাচ্ছে সেটা নিন। কেউ খোলে না এমন দশটা জিনিসের চেয়ে, কাজে লাগে এমন একটা ভালো।"] },
+  { name: ["A person picks up", "মানুষ ফোন ধরে"], text: ["You call our own team in Dhaka, the same people who set up your software.", "ফোন দিলে পাবেন ঢাকায় আমাদের নিজের টিমকে, যারা আপনার সফটওয়্যার বসিয়েছে।"] },
+];
+
+/** The chat on the website. It answers by itself from src/chat.tsx and costs nothing.
+    messenger: the name of the Facebook page, such as "ezydream". When it is here, the chat also shows Messenger.
+    chatwoot: the address of your Chatwoot and the token of its website inbox. When both are here, "talk to a person" opens Chatwoot, and the page Privacy says so. */
+export const CHAT: { messenger: string; chatwoot: { url: string; token: string } } = { messenger: "", chatwoot: { url: "", token: "" } };
 
 /** Where our customers are. The number of companies comes from CLIENTS. */
 export const PLACES: { name: W; lat: number; lon: number }[] = [

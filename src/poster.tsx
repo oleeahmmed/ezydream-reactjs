@@ -20,5 +20,14 @@ export function Poster({ ad, tone, wide, foot }: { ad: Ad; tone: Tone; wide?: bo
   );
 }
 const TONES: Tone[] = ["blue", "sky", "white"];
-/** Posters next to each other. With `lead` the first one is as wide as two, and no two of the same colour touch. */
-export const Posters = ({ ads, lead }: { ads: Ad[]; lead?: boolean }) => <div className="ads slide">{ads.map((a, i) => <Poster key={a.key} ad={a} wide={lead && !i} tone={lead && i > 1 ? (["white", "blue", "sky"] as const)[(Math.floor((i - 2) / 3) + ((i - 2) % 3)) % 3]! : TONES[i % 3]!} />)}</div>;
+/** Posters in rows of three. With `lead` some rows have a card as wide as two, first on the left and then on the right, so that no row has a hole. Neighbours never have the same colour. */
+export function Posters({ ads, lead }: { ads: Ad[]; lead?: boolean }) {
+  let n = 0; const cells = lead ? rowsOf(ads.length).flatMap((w, r) => Array.from({ length: w < 0 ? 3 : 2 }, (_, c) => ({ ad: ads[n++]!, wide: w === c, tone: TONES[(r + c) % 3]! }))) : ads.map((ad, i) => ({ ad, wide: false, tone: TONES[i % 3]! }));
+  return <div className={lead && cells.filter((c) => !c.wide).length % 2 ? "ads slide odd" : "ads slide"}>{cells.map((c) => <Poster key={c.ad.key} ad={c.ad} wide={c.wide} tone={c.tone} />)}</div>;
+}
+/** For each row the place of the wide card (0 or 1), or -1 for three small ones. */
+function rowsOf(n: number) {
+  const wide = n % 3 === 2 ? 1 : n % 3 === 1 ? 2 : 3, small = (n - wide * 2) / 3, gap = Math.ceil(small / wide), rows: number[] = []; let left = small;
+  for (let i = 0; i < wide; i++) { rows.push(i % 2); for (let k = 0; k < gap && left > 0; k++, left--) rows.push(-1); }
+  return rows;
+}

@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Ask } from "./ask";
 import { BUYERS, buyerOf } from "./buyers";
 import { CONTACT } from "./content";
 import { Icon } from "./icons";
 import { isBn, other, t, to, type W } from "./lang";
 import { demoLink, nameOf, NAMES } from "./names";
 import { Back, Launcher } from "./phone";
-import { chat, hello, tel, WhatsApp } from "./shared";
+import { ask, chat, hello, tel, WhatsApp } from "./shared";
 
 const Logo = () => <a className="logo" href={to()} aria-label={t("EzyDream Limited, first page", "EzyDream Limited, প্রথম পাতা")}><img src="/mark.webp" alt="" width="192" height="127" /><span>EzyDream<small> Limited</small></span></a>;
-const LINKS: [string, W, string][] = [["demo", ["Live demo", "লাইভ ডেমো"], "monitor"], ["ai-agents", ["AI agents", "AI এজেন্ট"], "headset"], ["websites", ["Websites", "ওয়েবসাইট"], "globe"], ["clients", ["Clients", "ক্লায়েন্ট"], "handshake"], ["about", ["About us", "আমাদের কথা"], "buildings"]];
+const LINKS: [string, W, string][] = [["demo", ["Live demo", "লাইভ ডেমো"], "monitor"], ["pricing", ["Price", "দাম"], "tag"], ["ai-agents", ["AI agents", "AI এজেন্ট"], "headset"]];
+/** The third menu: who we are, help and the rules. */
+const MORE: [string, W, W, string][] = [["about", ["About us", "আমাদের কথা"], ["Who we are and how we work", "আমরা কারা, কীভাবে কাজ করি"], "buildings"], ["clients", ["Clients", "ক্লায়েন্ট"], ["Who works with us", "যাঁরা আমাদের সাথে আছেন"], "handshake"], ["websites", ["Websites", "ওয়েবসাইট"], ["Sites and online shops", "ওয়েবসাইট ও অনলাইন শপ"], "globe"], ["faq", ["Questions", "প্রশ্ন ও উত্তর"], ["Price, time, training, data", "দাম, সময়, ট্রেনিং, ডেটা"], "question"], ["support", ["Support", "সাপোর্ট"], ["When something does not work", "কিছু কাজ না করলে"], "lifebuoy"], ["contact", ["Contact us", "যোগাযোগ"], ["Phone, WhatsApp, address", "ফোন, WhatsApp, ঠিকানা"], "chat"], ["terms", ["Terms and conditions", "শর্তাবলি"], ["The rules for our work", "আমাদের কাজের নিয়ম"], "clipboard"], ["refund", ["Refund and cancelling", "টাকা ফেরত ও বাতিল"], ["When you change your mind", "মত বদলালে কী হবে"], "repeat"], ["privacy", ["Privacy", "গোপনীয়তা"], ["What we know about you", "আপনার তথ্য নিয়ে নিয়ম"], "shield"]];
 const Lang = ({ at }: { at: string }) => <a className="lang" href={other(at)} hrefLang={isBn() ? "en" : "bn"} lang={isBn() ? "en" : "bn"}><Icon name="globe" size={16} />{t("বাংলা", "English")}</a>;
 
 function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean) => void }) {
-  const [drop, setDrop] = useState(""), box = useRef<HTMLDivElement>(null);
+  const [drop, setDrop] = useState(""), box = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open && !drop) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { set(false); setDrop(""); } }, out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setDrop(""); };
@@ -25,8 +28,8 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
       <div className="wrap">
         {at && <Back at={at} />}
         <Logo />
-        <nav className="bar" aria-label={t("Main", "মেনু")}>
-          <div ref={box}>
+        <nav className="bar" aria-label={t("Main", "মেনু")} ref={box}>
+          <div>
             {menu("who", t("Your business", "আপনার ব্যবসা"), !!buyerOf(at))}
             {menu("soft", t("Software", "সফটওয়্যার"), at === "software" || !!nameOf(at))}
             <div className="drop" id="who" hidden={drop !== "who"}><div className="cols">{BUYERS.map((b) => <a key={b.key} href={to(`for-${b.key}`)} aria-current={at === `for-${b.key}` ? "page" : undefined}><Icon name={b.icon} size={20} /><span><b>{t(b.name)}</b>{t(b.says)}</span></a>)}</div></div>
@@ -35,7 +38,11 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
               <p><span>{t("Each one has a live demo. You need no account.", "সবগুলোর লাইভ ডেমো আছে। অ্যাকাউন্ট লাগে না।")}</span><a href={to("software")}>{t("See all software", "সব সফটওয়্যার দেখুন")}<Icon name="right" size={14} /></a></p>
             </div>
           </div>
-          {LINKS.slice(0, 4).map(([k, name]) => <a key={k} href={to(k)} {...(k === at ? { className: "on", "aria-current": "page" as const } : {})}>{t(name)}</a>)}
+          {LINKS.map(([k, name]) => <a key={k} href={to(k)} {...(k === at ? { className: "on", "aria-current": "page" as const } : {})}>{t(name)}</a>)}
+          <div>
+            {menu("more", t("EzyDream", "আমাদের সম্পর্কে"), MORE.some(([k]) => k === at))}
+            <div className="drop" id="more" hidden={drop !== "more"}><div className="cols">{MORE.map(([k, name, says, icon]) => <a key={k} href={to(k)} aria-current={k === at ? "page" : undefined}><Icon name={icon} size={20} /><span><b>{t(name)}</b>{t(says)}</span></a>)}</div></div>
+          </div>
         </nav>
         <Lang at={at} />
         <a className="call-us" href={tel(CONTACT.phones[0]!)}><Icon name="phone" size={16} />{CONTACT.phones[0]}</a>
@@ -50,8 +57,8 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
           <h2>{t("Software", "সফটওয়্যার")}</h2>
           <Launcher at={at} />
           <h2>EzyDream</h2>
-          <div className="rows">{[...LINKS.filter(([k]) => k !== "ai-agents" && k !== "websites"), ["contact", ["Contact us", "যোগাযোগ"], "chat"] as [string, W, string]].map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={at === k ? "page" : undefined}><Icon name={icon} size={20} />{t(name)}<Icon name="right" size={16} /></a>)}</div>
-          <p><a href={to("terms")}>{t("Terms and conditions", "শর্তাবলি")}</a><a href={to("privacy")}>{t("Privacy", "গোপনীয়তা")}</a><Lang at={at} /></p>
+          <div className="rows">{[...LINKS.filter(([k]) => k !== "ai-agents"), ...MORE.filter(([k]) => k !== "websites").map(([k, name, , icon]) => [k, name, icon] as const)].map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={at === k ? "page" : undefined}><Icon name={icon} size={20} />{t(name)}<Icon name="right" size={16} /></a>)}</div>
+          <p><Lang at={at} /></p>
         </div>
       </nav>
     </header>
@@ -63,7 +70,7 @@ function Tabs({ at, open, set }: { at: string; open: boolean; set: (v: boolean) 
   const demo = nameOf(at)?.key ?? buyerOf(at)?.use[0];
   if (demo && !open) return (
     <nav className="act" aria-label={t("Next step", "পরের ধাপ")}>
-      <a href={tel(CONTACT.phones[0]!)}><Icon name="phone" size={24} />{t("Call", "ফোন")}</a>
+      <button onClick={() => ask()}><Icon name="chat" size={24} />{t("Ask", "প্রশ্ন")}</button>
       <a className="wa-tab" href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={24} />WhatsApp</a>
       <a className="btn gold" href={demoLink(demo)} target="_blank" rel="noreferrer"><Icon name="play" size={18} weight="bold" />{t("Free demo", "ফ্রি ডেমো দেখুন")}</a>
       <button aria-expanded={open} aria-controls="menu" onClick={() => set(true)}><Icon name="list" size={24} />{t("Menu", "মেনু")}</button>
@@ -73,28 +80,28 @@ function Tabs({ at, open, set }: { at: string; open: boolean; set: (v: boolean) 
     <nav className="tabbar" aria-label={t("Shortcuts", "শর্টকাট")}>
       {([["", t("Home", "হোম"), "home"], ["demo", t("Demo", "ডেমো"), "monitor"]] as const).map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={!open && k === at ? "page" : undefined}><i><Icon name={icon} size={23} weight={!open && k === at ? "fill" : "regular"} /></i>{name}</a>)}
       <a className="wa-tab" href={chat(hello(at))} target="_blank" rel="noreferrer"><i><Icon name="whatsapp" size={24} /></i>WhatsApp</a>
-      <a href={tel(CONTACT.phones[0]!)}><i><Icon name="phone" size={23} /></i>{t("Call", "ফোন")}</a>
+      <button onClick={() => { set(false); ask(); }}><i><Icon name="chat" size={23} /></i>{t("Ask", "প্রশ্ন")}</button>
       <button aria-expanded={open} aria-controls="menu" onClick={() => set(!open)}><i><Icon name={open ? "x" : "list"} size={23} /></i>{t("Menu", "মেনু")}</button>
     </nav>
   );
 }
 
 function Footer({ at }: { at: string }) {
-  const s = nameOf(at), who = buyerOf(at), bare = ["contact", "terms", "privacy"].includes(at);
+  const s = nameOf(at), who = buyerOf(at), bare = ["contact", "terms", "privacy", "refund", "support"].includes(at);
   return (
     <footer className={bare ? "end plain" : "end"}>
       <div className="wrap">
         {!bare && <div className="ask">
-          <div><h2>{s ? t(`See ${s.name[0]} with your own products`, `আপনার পণ্য দিয়ে "${s.name[1]}" দেখুন`) : t("See it with your own products", "আপনার নিজের পণ্য দিয়ে দেখুন")}</h2><p>{t("Write or call. We show you everything, and it costs nothing.", "মেসেজ দিন বা ফোন করুন। সব দেখিয়ে দেব, কোনো টাকা লাগবে না।")}</p></div>
+          <div><h2>{s ? s.key === "school" ? t("See it with your own classes and fees", "আপনার স্কুলের ক্লাস আর বেতন বসিয়ে দেখুন") : t(`See ${s.name[0]} with your own products`, `আপনার পণ্য দিয়ে "${s.name[1]}" দেখুন`) : t("See it with your own products", "আপনার নিজের পণ্য দিয়ে দেখুন")}</h2><p>{t("Write or call. We show you everything, and it costs nothing.", "মেসেজ দিন বা ফোন করুন। সব দেখিয়ে দেব, কোনো টাকা লাগবে না।")}</p></div>
           <div className="row"><WhatsApp at={at} big /><a className="btn big clear" href={tel(CONTACT.phones[0]!)}><Icon name="phone" />{CONTACT.phones[0]}</a><a className="btn big clear" href={to(`contact${s ? `?need=${at}` : who ? `?for=${who.key}` : ""}`)}>{t("Ask us to call you", "আমাদের কল করতে বলুন")}</a></div>
         </div>}
         <div className="columns">
           <div className="who"><Logo /><p>{t("Easy software, AI and websites for your business.", "আপনার ব্যবসার জন্য সহজ সফটওয়্যার, AI ও ওয়েবসাইট।")}</p><ul><li><Icon name="pin" /><address>{t(CONTACT.street)}<br />{t(CONTACT.area)}</address></li>{CONTACT.hours.map(([d, h]) => <li key={d[0]}><Icon name="clock" />{t(d)}, {t(h)}</li>)}</ul></div>
           <nav aria-label={t("Software", "সফটওয়্যার")} className="far"><h3>{t("Software", "সফটওয়্যার")}</h3><div>{NAMES.map((n) => <a key={n.key} href={to(n.key)}>{t(n.name)}</a>)}</div></nav>
-          <nav aria-label={t("Company", "কোম্পানি")} className="far"><h3>EzyDream</h3>{LINKS.map(([k, name]) => <a key={k} href={to(k)}>{t(name)}</a>)}<a href={to("contact")}>{t("Contact", "যোগাযোগ")}</a></nav>
+          <nav aria-label={t("Company", "কোম্পানি")} className="far"><h3>EzyDream</h3>{[...LINKS, ...MORE.filter(([k]) => !["terms", "refund", "privacy"].includes(k))].map(([k, name]) => <a key={k} href={to(k)}>{t(name)}</a>)}</nav>
           <nav aria-label={t("Contact", "যোগাযোগ")} className="talk"><h3>{t("Talk to us", "কথা বলুন")}</h3>{CONTACT.phones.map((p) => <a key={p} href={tel(p)}><Icon name="phone" />{p}</a>)}<a href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp</a><a href={`mailto:${CONTACT.mail}`}><Icon name="mail" />{CONTACT.mail}</a><a href={`mailto:${CONTACT.support}`}><Icon name="lifebuoy" />{CONTACT.support}</a></nav>
         </div>
-        <div className="last"><span>© {new Date().getFullYear()} EzyDream Limited, {t("Dhaka", "ঢাকা")}</span><nav aria-label={t("Rules", "নিয়ম")}><a href={to("about")}>{t("About us", "আমাদের কথা")}</a><a href={to("terms")}>{t("Terms", "শর্তাবলি")}</a><a href={to("privacy")}>{t("Privacy", "গোপনীয়তা")}</a><a href={to("contact")}>{t("Contact", "যোগাযোগ")}</a><Lang at={at} /></nav></div>
+        <div className="last"><span>© {new Date().getFullYear()} EzyDream Limited, {t("Dhaka", "ঢাকা")}</span><nav aria-label={t("Rules", "নিয়ম")}><a className="only-m" href={to("about")}>{t("About us", "আমাদের কথা")}</a><a className="only-m" href={to("faq")}>{t("Questions", "প্রশ্ন ও উত্তর")}</a><a href={to("terms")}>{t("Terms and conditions", "শর্তাবলি")}</a><a href={to("refund")}>{t("Refund and cancelling", "টাকা ফেরত ও বাতিল")}</a><a href={to("privacy")}>{t("Privacy", "গোপনীয়তা")}</a><Lang at={at} /></nav></div>
       </div>
     </footer>
   );
@@ -102,6 +109,6 @@ function Footer({ at }: { at: string }) {
 
 export function Layout({ at, children }: { at: string; children: ReactNode }) {
   const [open, set] = useState(false);
-  return <><a className="skip" href="#main">{t("Skip to the content", "মূল লেখায় যান")}</a><Header at={at} open={open} set={set} /><main id="main">{children}</main><Footer at={at} /><a className="float" href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={26} weight="bold" /><span>{t("Ask us", "প্রশ্ন করুন")}</span></a><Tabs at={at} open={open} set={set} /></>;
+  return <><a className="skip" href="#main">{t("Skip to the content", "মূল লেখায় যান")}</a><Header at={at} open={open} set={set} /><main id="main">{children}</main><Footer at={at} /><Ask at={at} /><Tabs at={at} open={open} set={set} /></>;
 }
 

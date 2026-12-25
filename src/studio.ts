@@ -96,12 +96,26 @@ const cart = () => {
 const globe = () => all(ball(0.5, C.blue, 0.35), ...[0, 0.6, 1.2, 1.8, 2.4].map((r) => at(ring(0.505, 0.012, C.white), 0, 0, 0, r)), ...[-0.25, 0, 0.25].map((y) => at(ring(Math.sqrt(0.255 - y * y), 0.012, C.white), 0, y, 0, 0, PI / 2)));
 const voice = () => all(ball(0.4, C.blue, 0.2), ...Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * PI * 2; return at(box(0.05, 0.12 + Math.abs(Math.sin(i * 1.7)) * 0.34, 0.05, i % 4 ? C.sky : C.orange, 0.024, 0.3), Math.cos(a) * 0.68, Math.sin(a) * 0.68, 0, 0, 0, a - PI / 2); }));
 
+const cap = () => {
+  const top = box(1.15, 0.07, 1.15, C.ink, 0.025, 0.5), string = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[0, 0.44, 0], [0.3, 0.46, 0.3], [0.56, 0.42, 0.52], [0.6, 0.14, 0.56]].map((p) => new T.Vector3(...p))), 32, 0.02, 10), mat(C.gold, 0.4));
+  return all(at(tube(0.36, 0.4, 0.34, C.ink, 0.55), 0, 0.17, 0), at(top, 0, 0.38, 0), at(ball(0.055, C.gold, 0.35), 0, 0.44, 0), string, at(tube(0.03, 0.075, 0.24, C.gold, 0.5), 0.6, 0.04, 0.56));
+};
+const book = (color: string, w = 1, h = 0.2) => all(at(box(w, h, 0.72, color, 0.03, 0.5), 0, h / 2, 0), at(box(w * 0.94, h * 0.7, 0.72, C.white, 0.01, 0.9), w * 0.045, h / 2, 0.02), at(box(0.1, h * 1.01, 0.73, C.gold, 0.01, 0.4), -w * 0.3, h / 2, 0));
+const books = () => all(book(C.blue, 1.1, 0.22), at(book(C.orange, 1, 0.19), 0.03, 0.22, 0, 0.16), at(book(C.green, 0.94, 0.17), -0.02, 0.41, 0, -0.1));
+const marks = () => all(box(0.96, 1.26, 0.03, C.white, 0.02, 0.8), at(paper(0.92, 1.22, drawn(460, 610, (c) => {
+  c.fillStyle = "#fff"; c.fillRect(0, 0, 460, 610); c.fillStyle = "#1d5fd0"; c.fillRect(0, 0, 460, 92); c.fillStyle = "#fff"; c.fillRect(130, 34, 200, 24);
+  c.fillStyle = "#aab5c5"; for (let i = 0; i < 6; i++) { c.fillRect(40, 140 + i * 44, 130 + ((i * 41) % 80), 14); c.fillRect(350, 140 + i * 44, 60, 14); }
+  c.strokeStyle = "#e2483d"; c.lineWidth = 11; c.beginPath(); c.ellipse(320, 490, 96, 74, -0.15, 0, 7); c.stroke(); c.fillStyle = "#e2483d"; c.font = "700 104px 'IBM Plex Sans Variable', sans-serif"; c.textAlign = "center"; c.fillText("A+", 322, 526);
+})), 0, 0, 0.019));
+const pencil = () => all(at(tube(0.06, 0.06, 0.9, C.gold, 0.4), 0, 0, 0), at(tube(0.06, 0.012, 0.17, "#efcf9f", 0.8), 0, -0.53, 0), at(tube(0.02, 0.002, 0.05, C.ink), 0, -0.6, 0), at(tube(0.063, 0.063, 0.08, C.grey, 0.3, 0.7), 0, 0.48, 0), at(tube(0.055, 0.06, 0.1, C.red, 0.7), 0, 0.56, 0));
+
 /** What stands around the two screens, and how far it floats up and down. The laptop is at 0, the phone right in front of it. */
 type Thing = [T.Object3D, number?];
 const SETS: Record<string, () => Thing[]> = {
   erp: () => [[at(shop(), -2.35, 0, 0.75, 0.5)], [at(factory(), 2.95, 0, -0.75, -0.45)], [at(coins(4), -1.1, 0, 1.72)], [at(coins(2), -0.42, 0, 1.95)], [at(coin(0.26), 2.45, 2.05, 0, 0.4, 1.2, 0.3), 0.12]],
   crm: () => [[at(talk(C.orange), -2.2, 1.95, 0.35, 0.4), 0.1], [at(talk(C.blue), 2.35, 2.25, -0.35, -0.35), 0.12], [at(bars(), -2.05, 0, 1, 0.45)], [at(coins(3, 0.26), -0.85, 0, 1.85)]],
   pos: () => [[at(scanner(), -2.05, 0, 1, 0.9)], [at(bag(), 2.75, 0, -0.2, -0.35)], [at(receipt(), -2.35, 1.85, 0.1, 0.45, 0, 0.14), 0.09], [at(coins(3, 0.26), -0.95, 0, 1.85)]],
+  school: () => [[at(books(), -2.1, 0, 0.9, 0.42)], [at(cap(), -2.1, 0.6, 0.9, 0.3, 0, -0.06)], [at(marks(), 2.5, 1.95, -0.35, -0.38, 0, -0.07), 0.08], [at(pencil(), -2.75, 2.15, -0.1, 0, 0.2, -0.6), 0.1], [at(book(C.blue, 0.9, 0.2), 2.85, 0, -0.1, -0.5)]],
   accounting: () => [[at(calculator(), -2.1, 0.6, 0.95, 0.5, -0.22)], [at(coins(7), 2.5, 0, 0.1)], [at(coins(4), 2.95, 0, 0.5)], [at(coins(3), -0.9, 0, 1.8)], [at(coin(0.3), -2.3, 2.1, 0.2, 0.5, 1.1, 0.4), 0.12]],
   inventory: () => [[at(carton(0.95), -2.2, 0, 0.55, 0.45)], [at(carton(0.7), -2.15, 0.76, 0.5, 0.2)], [at(carton(0.62), -1.25, 0, 1.6, -0.3)], [at(carton(0.9), 2.8, 0, -0.3, -0.3)], [at(carton(0.55, "#e3ae72"), 2.72, 0.72, -0.3, 0.2)]],
   production: () => [[at(factory(), -2.25, 0, 0.55, 0.5)], [at(gear(0.52), 2.4, 2.05, -0.4, -0.35), 0.06], [at(gear(0.34, 8, C.orange), 2.95, 1.4, -0.25, -0.35, 0, 0.2), 0.06], [at(loaf(), -1, 0, 1.75, 0.3)], [at(carton(0.7), 2.75, 0, -0.1, -0.3)]],

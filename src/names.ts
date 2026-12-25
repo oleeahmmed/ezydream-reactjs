@@ -5,12 +5,13 @@ export const DEMO = "https://erp.ezydream.com";
 export const demoLink = (key: string) => `${DEMO}/?demo=${key}`;
 export const password = (key: string) => `${key}1234`;
 
-/** The 12 systems, in the order of the menu. What the page of each one says is in systems.ts. */
-export interface Name { key: string; icon: string; name: W; /** One line for lists. */ line: W }
+/** The systems, in the order of the menu. What the page of each one says is in systems.ts. How to add one is in the README. */
+export interface Name { key: string; icon: string; name: W; /** One line for lists. */ line: W; /** Another user of the same demo who sees other pages. */ also?: [user: string, name: W] }
 export const NAMES: Name[] = [
   { key: "erp", icon: "chart", name: ["Full ERP", "সম্পূর্ণ ERP"], line: ["Your whole company in one software", "পুরো কোম্পানি এক সফটওয়্যারে"] },
   { key: "crm", icon: "handshake", name: ["CRM and sales", "সেলস ও CRM"], line: ["From the first call to the paid bill", "প্রথম ফোন থেকে টাকা পাওয়া পর্যন্ত"] },
   { key: "pos", icon: "store", name: ["Shop POS", "দোকানের POS"], line: ["A fast counter for shops and super stores", "দোকান ও সুপার শপের দ্রুত কাউন্টার"] },
+  { key: "school", icon: "student", name: ["School and college", "স্কুল, কলেজ ও মাদ্রাসা"], line: ["Fees, attendance, exams and results", "বেতন, হাজিরা, পরীক্ষা আর রেজাল্ট"], also: ["teacher", ["Teacher", "শিক্ষক"]] },
   { key: "accounting", icon: "wallet", name: ["Accounting", "হিসাব ও ভ্যাট"], line: ["Money, dues, VAT and real profit", "টাকা, বাকি, ভ্যাট আর আসল লাভ"] },
   { key: "inventory", icon: "package", name: ["Stock and purchase", "স্টক ও কেনাকাটা"], line: ["What you have, where it is, what to buy", "কী আছে, কোথায় আছে, কী কিনতে হবে"] },
   { key: "production", icon: "factory", name: ["Production", "প্রোডাকশন"], line: ["Recipes, daily work, cost and quality", "কাঁচামাল, প্রতিদিনের কাজ, খরচ ও মান"] },
@@ -28,6 +29,7 @@ export interface Ad { key: string; to?: string; name?: W; icon?: string; head: W
 export const ADS: Ad[] = [
   { key: "erp", head: ["Your whole company, *in your hand*", "পুরো কোম্পানি এখন *আপনার হাতে*"], ticks: [["All shops on one page", "সব শাখা এক পাতায়"], ["Sales, stock, salary in one", "বিক্রি, স্টক, বেতন একসাথে"], ["See it on your phone", "ফোন থেকেই দেখুন"]] },
   { key: "pos", head: ["Put the paper book away. *Sell faster.*", "দোকানের হিসাব আর *খাতায় নয়*"], ticks: [["Scan and print the bill", "স্ক্যান করলেই বিল"], ["bKash, Nagad, card, due", "বিকাশ, নগদ, কার্ড, বাকি"], ["Works without internet", "নেট না থাকলেও চলে"]] },
+  { key: "school", head: ["Your whole school, *without paper books*", "পুরো স্কুল চলবে *খাতা ছাড়াই*"], ticks: [["See who has not paid", "কার বেতন বাকি, এক নজরে"], ["Results and GPA by themselves", "রেজাল্ট ও GPA নিজেই তৈরি"], ["Parents see it on the phone", "অভিভাবক ফোনেই সব দেখেন"]] },
   { key: "accounting", head: ["What did you *really earn* this month?", "মাস শেষে আসল *লাভ কত?*"], ticks: [["Profit is ready every day", "লাভ-ক্ষতি প্রতিদিন তৈরি"], ["See who has to pay you", "কে কত বাকি, এক নজরে"], ["VAT and Mushak forms", "ভ্যাট ও মূসক ফর্ম"]] },
   { key: "inventory", head: ["What is in the store? *Look at your phone.*", "গুদামে কী আছে, *ফোনেই দেখুন*"], ticks: [["Warning when stock is low", "মাল কমলে আগেই জানাবে"], ["Expiry dates and batches", "মেয়াদ ও ব্যাচের হিসাব"], ["Orders to suppliers", "সাপ্লায়ারের অর্ডার"]] },
   { key: "production", head: ["What does *one piece cost* you?", "এক পিস বানাতে *খরচ কত?*"], ticks: [["Real cost of each product", "প্রতি পণ্যের আসল খরচ"], ["See what is missing first", "কী কম আছে আগেই জানুন"], ["Quality checks", "প্রতি ধাপে মান যাচাই"]] },

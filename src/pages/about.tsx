@@ -1,24 +1,35 @@
-import { CLIENTS, CONTACT, LEADERS, PLACES, TEAM } from "../content";
+import { BELIEFS, CLIENTS, CONTACT, LEADERS, PLACES, TEAM } from "../content";
 import { Icon } from "../icons";
 import { num, t, to, type W } from "../lang";
+import { NAMES } from "../names";
 import { Steps } from "../parts";
 import { People } from "../people";
 import { Head } from "../shared";
 
-const FACTS: [number, W][] = [[2015, ["Our first year", "আমাদের শুরু"]], [LEADERS.length + TEAM.reduce((n, g) => n + g.people.length, 0), ["People in the team", "জনের টিম"]], [PLACES.length, ["Countries we work for", "দেশে আমাদের কাজ"]], [12, ["Systems with a live demo", "সফটওয়্যার, লাইভ ডেমোসহ"]]];
+const FACTS: [number, W][] = [[2015, ["Our first year", "আমাদের শুরু"]], [LEADERS.length + TEAM.reduce((n, g) => n + g.people.length, 0), ["People in the team", "জনের টিম"]], [PLACES.length, ["Countries we work for", "দেশে আমাদের কাজ"]], [NAMES.length, ["Systems you can try now", "সফটওয়্যার, এখনই চালিয়ে দেখা যায়"]]];
+const Facts = () => <dl className="facts">{FACTS.map(([n, x]) => <div key={x[0]}><dd>{num(n)}</dd><dt>{t(x)}</dt></div>)}</dl>;
+/** The part about us on the first page. */
+export const AboutUs = () => (
+  <section className="story us"><div className="wrap">
+    <div><Head title={["In Mirpur since 2015, a phone call away", "২০১৫ থেকে মিরপুরে, এক ফোনের দূরত্বে"]} text={["We are a team in Dhaka. We have made software for factories, shops, the power board, a courier and a farm. You know who made your software, where our office is, and who picks up.", "আমরা ঢাকার একটা টিম। ফ্যাক্টরি, দোকান, বিদ্যুৎ উন্নয়ন বোর্ড, কুরিয়ার, এমনকি খামারের সফটওয়্যারও বানিয়েছি। কে বানাল, অফিস কোথায়, ফোন কে ধরবে, সবই আপনার জানা থাকবে।"]} />
+      <p className="lead-by">{LEADERS.slice(0, 3).map((p) => <span key={p.name}><b>{p.name}</b>{t(p.role)}</span>)}</p><a className="btn main big" href={to("about")}>{t("Meet the team", "আমাদের টিম দেখুন")}</a></div>
+    <Facts />
+  </div></section>
+);
 export default function About() {
   return (
     <>
       <section className="story pale top-one">
         <div className="wrap">
-          <div><Head big title={["We make software that people like to use", "আমরা এমন সফটওয়্যার বানাই যা সবাই চালাতে পারে"]} text={["Good software uses short words, needs few clicks, and comes with a person you can call. That is what we have made in Dhaka since 2015.", "সহজ কথা, কম ক্লিক, আর দরকারে ফোন ধরার মতো মানুষ। ২০১৫ সাল থেকে ঢাকায় আমরা এটাই করছি।"]} /><a className="btn main big" href={to("contact")}>{t("Talk to us", "কথা বলুন")}</a></div>
-          <dl className="facts">{FACTS.map(([n, x]) => <div key={x[0]}><dd>{num(n)}</dd><dt>{t(x)}</dt></div>)}</dl>
+          <div><Head big title={["We make software that people like to use", "আমরা এমন সফটওয়্যার বানাই যা সবাই চালাতে পারে"]} text={["Big companies have good software and a department that explains it. A shop, a school or a small factory has neither. We started in Dhaka in 2015 to change that: the same quality, in simple words, at a price that fits, with a person you can call.", "বড় কোম্পানির ভালো সফটওয়্যার আছে, শেখানোর লোকও আছে। একটা দোকান, স্কুল বা ছোট ফ্যাক্টরির কোনোটাই নেই। এটা বদলাতেই ২০১৫ সালে ঢাকায় আমাদের শুরু: একই মান, সহজ কথায়, সাধ্যের দামে, আর ফোন দিলে পাওয়া যায় এমন মানুষ।"]} /><div className="row"><a className="btn main big" href={to("demo")}><Icon name="play" size={16} weight="bold" />{t("See what we made", "যা বানিয়েছি চালিয়ে দেখুন")}</a><a className="btn big" href={to("contact")}>{t("Talk to us", "কথা বলুন")}</a></div></div>
+          <Facts />
         </div>
       </section>
-      <section><div className="wrap"><Head title={["What we made, year by year", "কোন বছরে কী বানিয়েছি"]} /><ol className="years slide">{CLIENTS.filter((c) => c.year).map((c) => <li key={c.name}><i>{num(c.year!)}</i><b>{c.name}</b><span>{t(c.work)}{c.place && `, ${t(c.place)}`}</span></li>)}</ol></div></section>
-      <section className="company pale"><div className="wrap"><Head title={["The people behind EzyDream", "EzyDream-এর মানুষেরা"]} /><People /></div></section>
+      <section className="beliefs"><div className="wrap"><Head title={["How we decide", "আমরা যেভাবে ভাবি"]} text={["Four rules that we keep to in every project.", "প্রতিটা কাজে এই চারটা কথা মানি।"]} /><dl>{BELIEFS.map((b) => <div key={b.name[0]}><dt>{t(b.name)}</dt><dd>{t(b.text)}</dd></div>)}</dl></div></section>
+      <section className="pale"><div className="wrap"><Head title={["What we made, year by year", "কোন বছরে কী বানিয়েছি"]} text={["Some of the companies that trusted us.", "যাঁরা আমাদের উপর ভরসা করেছেন, তাঁদের কয়েকজন।"]} /><ol className="years slide">{CLIENTS.filter((c) => c.year).map((c) => <li key={c.name}><i>{num(c.year!)}</i><b>{c.name}</b><span>{t(c.work)}{c.place && `, ${t(c.place)}`}</span></li>)}</ol><a className="more" href={to("clients")}>{t("See all customers", "সব কাস্টমার দেখুন")}<Icon name="right" size={16} /></a></div></section>
+      <section className="company"><div className="wrap"><Head title={["The people behind EzyDream", "EzyDream-এর মানুষেরা"]} text={["Some of them will answer your phone.", "আপনার ফোনটা এঁদেরই কেউ ধরবেন।"]} /><People /></div></section>
       <Steps />
-      <section className="office pale"><div className="wrap"><div><Head title={["Come and see us", "অফিসে আসুন"]} /><address>{t(CONTACT.street)}<br />{t(CONTACT.area)}</address><ul>{CONTACT.hours.map(([d, h]) => <li key={d[0]}>{t(d)}, {t(h)}</li>)}</ul></div><a className="btn big" href={CONTACT.map} target="_blank" rel="noreferrer"><Icon name="pin" />{t("Open the map", "ম্যাপ খুলুন")}</a></div></section>
+      <section className="office pale"><div className="wrap"><div><Head title={["Come and see us", "অফিসে আসুন, চা খেয়ে যান"]} /><address>{t(CONTACT.street)}<br />{t(CONTACT.area)}</address><ul>{CONTACT.hours.map(([d, h]) => <li key={d[0]}>{t(d)}, {t(h)}</li>)}</ul></div><a className="btn big" href={CONTACT.map} target="_blank" rel="noreferrer"><Icon name="pin" />{t("Open the map", "ম্যাপ খুলুন")}</a></div></section>
     </>
   );
 }

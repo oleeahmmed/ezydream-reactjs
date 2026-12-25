@@ -18,6 +18,8 @@ export const hello = (at: string) => {
   if (ad) { const n = adName(ad); return t(`Hello EzyDream. I want to know more about: ${n}.`, `হ্যালো EzyDream, আমি "${n}" সম্পর্কে জানতে চাই।`); }
   return t("Hello EzyDream. I want to see a demo for my business.", "হ্যালো EzyDream, আমার ব্যবসার জন্য একটা ডেমো দেখতে চাই।");
 };
+/** Opens the chat on this page, with a question when there is one. */
+export const ask = (question = "") => { dispatchEvent(new CustomEvent("ask", { detail: question })); };
 /** The words between stars stand out. */
 export const Mark = ({ text }: { text: W }) => <>{t(text).split("*").map((x, i) => (i % 2 ? <mark key={i}>{x}</mark> : x))}</>;
 export const plain = (text: string) => text.replaceAll("*", "");

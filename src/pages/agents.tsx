@@ -11,7 +11,7 @@ export default function Agents() {
   return (
     <>
       <Top at="ai-agents" kind={["AI agents", "AI এজেন্ট"]} icon="headset" title={adOf("agents")!.head} text={["It talks to your customer, looks at your stock and writes the order, also when your people are busy.", "আপনার লোক ব্যস্ত থাকলেও কাস্টমারের সাথে কথা বলে, স্টক দেখে, আর অর্ডার লিখে রাখে।"]} picture="agents" />
-      <Agent />
+      <Agent more={false} />
       <section>
         <div className="wrap">
           <Head title={["More work that AI can do for you", "AI আরও যা করতে পারে"]} text={["You stay the boss. The AI prepares the work, and you say yes or no.", "সিদ্ধান্ত আপনার। AI কাজ তৈরি করে, আপনি হ্যাঁ বা না বলেন।"]} />
