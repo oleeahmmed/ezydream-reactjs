@@ -46,7 +46,7 @@ const canvasTexture = (w: number, h: number, draw: (c: CanvasRenderingContext2D)
   const t = new T.CanvasTexture(el); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
 };
 
-export interface Scene { play(on: boolean): void; point(x: number, y: number): void; size(): void; stop(): void }
+export interface Scene { play(on: boolean): void; point(x: number, y: number): void; /** 0 at the top of the page, 1 when the scene has gone. */ scroll(k: number): void; size(): void; stop(): void }
 
 export async function build(canvas: HTMLCanvasElement, still: boolean): Promise<Scene> {
   const tall = () => canvas.clientWidth < 720;
@@ -112,7 +112,7 @@ export async function build(canvas: HTMLCanvasElement, still: boolean): Promise<
 
   // The owner's page in the middle, on two plates of the colours of the house.
   const S = tall() ? 0.84 : 1, ow = 5.4 * S, od = 3.375 * S, owner = new T.Group();
-  const low = plate(ow, od, 0.12, M.blue, null), mid = plate(ow, od, 0.1, M.pale, null), up = plate(ow, od, 0.1, M.white, picture("erp/month-1200.webp")); border(mid, ow, od, 0.1); border(up, ow, od, 0.1); border(up, ow, od, -0.006);
+  const low = plate(ow, od, 0.12, M.blue, null), mid = plate(ow, od, 0.1, M.pale, null), up = plate(ow, od, 0.1, M.white, picture("/sys/erp-1-1440.webp")); border(mid, ow, od, 0.1); border(up, ow, od, 0.1); border(up, ow, od, -0.006);
   mid.position.y = 0.32; up.position.y = 0.64; owner.add(low, mid, up); put("owner", owner, ow, od); words("owner", "Dashboard", ow, od);
 
   // A phone that rings.
@@ -124,7 +124,7 @@ export async function build(canvas: HTMLCanvasElement, still: boolean): Promise<
   });
   const pw = 1.25, pd = 2.6;
   put("call", plate(pw, pd, 0.16, M.ink, ringing, 0.2), pw, pd, 0.1);
-  put("boss", plate(pw, pd * 1.04, 0.16, M.ink, picture("phone/own-420.webp"), 0.2), pw, pd, 0.1); words("boss", "You", pw, pd * 1.04);
+  put("boss", plate(pw, pd * 1.04, 0.16, M.ink, picture("/sys/erp-m-420.webp"), 0.2), pw, pd, 0.1); words("boss", "You", pw, pd * 1.04);
 
   // The agent: a ball that listens, with a ring of bars that speak.
   const agent = new T.Group(), dish = new T.Mesh(new T.CylinderGeometry(1.32, 1.32, 0.18, 56), M.white), inner = new T.Mesh(new T.CylinderGeometry(0.82, 0.82, 0.1, 48), M.pale);
@@ -140,8 +140,8 @@ export async function build(canvas: HTMLCanvasElement, still: boolean): Promise<
   };
 
   const sw = 3.9, sd = 2.44, card = (w: number, d: number, src: string) => { const g = plate(w, d, 0.12, M.white, picture(src)); border(g, w, d, 0.12); border(g, w, d, -0.006); return g; };
-  if (plan.at.sales) { put("sales", card(sw, sd, "erp/opp-1200.webp"), sw, sd); words("sales", "Sales", sw, sd); }
-  const cw = 3.7 * (tall() ? 0.9 : 1), cd = 2.31 * (tall() ? 0.9 : 1); put("pos", card(cw, cd, "erp/pos-1200.webp"), cw, cd); words("pos", "Shop counter", cw, cd);
+  if (plan.at.sales) { put("sales", card(sw, sd, "/sys/crm-1-1440.webp"), sw, sd); words("sales", "Sales", sw, sd); }
+  const cw = 3.7 * (tall() ? 0.9 : 1), cd = 2.31 * (tall() ? 0.9 : 1); put("pos", card(cw, cd, "/sys/pos-1-1440.webp"), cw, cd); words("pos", "Shop counter", cw, cd);
 
   // Stock: boxes on a pallet. They also come in from the factory on a belt.
   const box = new RoundedBoxGeometry(0.62, 0.5, 0.62, 2, 0.035), crate = (n: number) => { const g = new T.Group(), b = new T.InstancedMesh(box, M.box, n), t = new T.InstancedMesh(new T.BoxGeometry(0.13, 0.505, 0.625), M.tape, n); g.add(b, t); return { g, b, t }; };
@@ -185,7 +185,7 @@ export async function build(canvas: HTMLCanvasElement, still: boolean): Promise<
     }
   };
 
-  let px = 0, py = 0, sx = 0, sy = 0, raf = 0, on = false, clock = 0, before = 0;
+  let px = 0, py = 0, far = 0, open = 0, sx = 0, sy = 0, raf = 0, on = false, clock = 0, life = 0, before = 0;
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; const under = matchMedia("(max-width: 1099px)").matches, wide = plan === WIDE;
     // On a desk the scene sits right of the words. On a tablet and a phone it has its own place under them.
@@ -193,21 +193,23 @@ export async function build(canvas: HTMLCanvasElement, still: boolean): Promise<
     camera.left = -half * a - shift; camera.right = half * a - shift; camera.top = half + drop; camera.bottom = -half + drop; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); draw();
   };
   const draw = () => {
-    const yaw = Math.PI / 4 + sx * 0.09, tilt = 0.6155 + sy * 0.05, R = 40;
+    const yaw = Math.PI / 4 + sx * 0.16 - open * 0.55, tilt = 0.6155 + sy * 0.09 + open * 0.22, R = 40; if (camera.zoom !== 1 + open * 0.16) { camera.zoom = 1 + open * 0.16; camera.updateProjectionMatrix(); }
     camera.position.set(plan.look[0] + Math.sin(yaw) * Math.cos(tilt) * R, Math.sin(tilt) * R, plan.look[1] + Math.cos(yaw) * Math.cos(tilt) * R); camera.lookAt(plan.look[0], 0, plan.look[1]); renderer.render(scene, camera);
   };
   const frame = (now: number) => {
     raf = on ? requestAnimationFrame(frame) : 0; const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now; clock += dt;
-    sx += (px - sx) * dt * 3; sy += (py - sy) * dt * 3;
+    sx += (px - sx) * dt * 3; sy += (py - sy) * dt * 3; open += (far - open) * Math.min(1, dt * 7);
     for (const k in nodes) { const n = nodes[k]!; n.speed += (-n.bump * 90 - n.speed * 9) * dt; n.bump += n.speed * dt; n.group.position.y = n.base + Math.max(-0.05, n.bump) * 2.2; }
-    mid.position.y = 0.32 + 0.03 * Math.sin(clock * 1.3); up.position.y = 0.64 + 0.06 * Math.sin(clock * 1.3 - 0.4);
+    mid.position.y = 0.32 + open * 0.9 + 0.03 * Math.sin(clock * 1.3); up.position.y = 0.64 + open * 1.9 + 0.06 * Math.sin(clock * 1.3 - 0.4);
+    // At the start everything hops once, from the middle outwards.
+    for (const k in nodes) { const at = plan.at[k]!, due = Math.hypot(at[0], at[1]) * 0.09; if (life <= due && life + dt > due) nodes[k]!.speed += 2.6; } life += dt;
     const talk = (clock + 1) % 3.6; speak(clock, talk < 2.5 ? 0.9 : 0.15); move(clock); travel(clock); draw();
   };
   await Promise.all(waits);
   clock = 2.3; speak(clock, 0.9); move(clock); travel(clock); await renderer.compileAsync(scene, camera); size();
   return {
     play(v) { if (still || v === on) return; on = v; if (v) { before = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf); },
-    point(x, y) { px = x; py = y; }, size,
+    point(x, y) { px = x; py = y; }, scroll(k) { far = k; }, size,
     stop() { on = false; cancelAnimationFrame(raf); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); const l = m.material ? [m.material].flat() : []; l.forEach((x) => { (x as T.MeshBasicMaterial).map?.dispose(); x.dispose(); }); }); renderer.dispose(); },
   };
 }

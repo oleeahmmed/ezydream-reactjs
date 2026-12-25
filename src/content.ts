@@ -5,41 +5,21 @@ export const CONTACT = {
 } as const;
 
 export const SERVICES = [
-  { icon: "stack", name: "ERP software", text: "Sales, stock, accounts and staff in one place.", to: "software" },
-  { icon: "headset", name: "AI agents", text: "They answer calls and do the typing.", to: "agents" },
-  { icon: "globe", name: "Websites and shops", text: "A website that brings you orders.", to: "websites" },
-  { icon: "wrench", name: "Custom software", text: "Tell us your problem. We build the answer.", to: "contact" },
+  { icon: "stack", name: "ERP software", text: "Sales, stock, accounts and staff in one place.", to: "/software" },
+  { icon: "headset", name: "AI agents", text: "They answer calls and do the typing.", to: "/ai-agents" },
+  { icon: "globe", name: "Websites and shops", text: "A website that brings you orders.", to: "/websites" },
+  { icon: "wrench", name: "Custom software", text: "Tell us your problem. We build the answer.", to: "/contact" },
 ] as const;
 
-export interface Part { key: string; icon: string; name: string; text: string; points: [string, string][]; shot: string; alt: string; cards: { src: string; w: number; at: string; alt: string }[] }
-export const PARTS: Part[] = [
-  { key: "owner", icon: "chart", name: "Dashboard", text: "See your whole business on one page.", shot: "month", alt: "Owner dashboard with sales of the month, cash, bank and three shops",
-    points: [["All your shops", "See how much each shop sold today."], ["Your money", "Cash, bank, and who has to pay you."], ["What is wrong", "Low stock, late bills and missed targets."]],
-    cards: [{ src: "attention", w: 300, at: "b", alt: "List of things that need attention" }] },
-  { key: "pos", icon: "store", name: "Shop counter", text: "Sell fast. Print the bill. Take any payment.", shot: "pos", alt: "Shop counter with products, a bill and the ways to pay",
-    points: [["Scan and sell", "Use a barcode scanner or type the name."], ["bKash, Nagad, card, cash", "Or write it down as due."], ["No internet? Still works", "Bills are sent when the line is back."]],
-    cards: [{ src: "payment", w: 300, at: "a", alt: "Payment by bKash" }] },
-  { key: "crm", icon: "handshake", name: "Sales", text: "Never forget a customer again.", shot: "opp", alt: "Board with possible sales in four stages",
-    points: [["New customers", "Keep every name, number and talk."], ["Price quotes and orders", "Make one, print it, send it."], ["Follow up", "The system tells you who to call today."]],
-    cards: [{ src: "deal", w: 250, at: "c", alt: "A possible sale of 128,000 taka" }] },
-  { key: "accounts", icon: "wallet", name: "Accounts", text: "Know where your money is.", shot: "acc", alt: "Accounts page with bills to pay and money to receive",
-    points: [["Bills and invoices", "What you must pay and what you will get."], ["VAT return", "Mushak 9.1 is filled in for you."], ["Real profit", "See the profit of every shop."]],
-    cards: [{ src: "money", w: 300, at: "a", alt: "Money in cash and in the bank" }] },
-  { key: "factory", icon: "factory", name: "Factory", text: "Plan the work and know the cost.", shot: "mrp", alt: "Factory page with the work of today",
-    points: [["Recipes", "What goes into each product, and how much."], ["Work of today", "Who makes what, and how much is done."], ["Raw materials", "Stock goes down by itself."]],
-    cards: [{ src: "made", w: 290, at: "a", alt: "Products made today" }] },
-  { key: "hr", icon: "users", name: "Staff and salary", text: "Attendance, leave and salary without paper.", shot: "pay", alt: "Salary sheet of 26 people",
-    points: [["Attendance", "By fingerprint or from the phone."], ["Leave", "Staff ask on the phone, you say yes or no."], ["Salary sheet", "Ready at the end of the month."]], cards: [] },
-];
+/** Pictures behind the list of all parts: public/sys. */
+export const WALL = [["inventory-1", "helpdesk-1", "accounting-1", "hotel-2"], ["crm-3", "project-1", "hr-1", "restaurant-2"], ["production-3", "erp-3", "hr-2", "production-1"]];
 
-export const WALL = [["inv", "help", "rep", "room"], ["ord", "prj", "hr", "vat"], ["bom", "sales", "pay", "mrp"]];
-
-/** Every part of the ERP: icon, name, what it is for, and the tab above that shows it. */
+/** Every part of the ERP: icon, name, what it is for, and its page. */
 export const APPS: { group: string; list: [string, string, string, string?][] }[] = [
-  { group: "Sell", list: [["store", "Shop counter", "Bills, barcode, payments", "pos"], ["handshake", "Sales", "Customers, quotes, orders", "crm"], ["truck", "Dealer orders", "Dealers order by themselves"], ["globe", "Website and shop", "Sell online"], ["mail", "Email marketing", "Send offers to customers"], ["repeat", "Subscriptions", "Bill every month"], ["lifebuoy", "Helpdesk", "Customer complaints"]] },
-  { group: "Stock and factory", list: [["package", "Stock", "What you have, and where"], ["cart", "Purchase", "Buy from suppliers"], ["factory", "Factory", "Recipes and daily work", "factory"], ["check", "Quality", "Check before you send"], ["clipboard", "Requests", "Shops ask for goods"], ["wrench", "Repairs", "Keep machines running"], ["car", "Vehicles", "Fuel, trips and papers"]] },
-  { group: "Money and staff", list: [["wallet", "Accounts", "Bills, cash and bank", "accounts"], ["percent", "VAT", "Mushak forms"], ["users", "Staff", "Names, jobs and leave", "hr"], ["money", "Salary", "Salary sheet and advance", "hr"], ["fingerprint", "Attendance", "Fingerprint or phone"], ["userplus", "Hiring", "From advert to first day"]] },
-  { group: "Office and more", list: [["chart", "Dashboard", "All shops on one page", "owner"], ["kanban", "Projects", "Who does what, by when"], ["folder", "Documents", "Papers in one safe place"], ["pen", "Sign", "Sign papers on the phone"], ["pot", "Kitchen screen", "Orders for the cook"], ["bed", "Hotel rooms", "Booking and check-in"]] },
+  { group: "Sell", list: [["store", "Shop counter", "Bills, barcode, payments", "pos"], ["handshake", "Sales", "Customers, quotes, orders", "crm"], ["truck", "Dealer orders", "Dealers order by themselves", "crm"], ["globe", "Website and shop", "Sell online"], ["mail", "Email marketing", "Send offers to customers"], ["repeat", "Subscriptions", "Bill every month", "crm"], ["lifebuoy", "Helpdesk", "Customer complaints", "helpdesk"]] },
+  { group: "Stock and factory", list: [["package", "Stock", "What you have, and where", "inventory"], ["cart", "Purchase", "Buy from suppliers", "inventory"], ["factory", "Factory", "Recipes and daily work", "production"], ["check", "Quality", "Check before you send", "production"], ["clipboard", "Requests", "Shops ask for goods"], ["wrench", "Repairs", "Keep machines running", "fleet"], ["car", "Vehicles", "Fuel, trips and papers", "fleet"]] },
+  { group: "Money and staff", list: [["wallet", "Accounts", "Bills, cash and bank", "accounting"], ["percent", "VAT", "Mushak forms", "accounting"], ["users", "Staff", "Names, jobs and leave", "hr"], ["money", "Salary", "Salary sheet and advance", "hr"], ["fingerprint", "Attendance", "Fingerprint or phone", "hr"], ["userplus", "Hiring", "From advert to first day", "hr"]] },
+  { group: "Office and more", list: [["chart", "Dashboard", "All shops on one page", "erp"], ["kanban", "Projects", "Who does what, by when", "project"], ["folder", "Documents", "Papers in one safe place"], ["pen", "Sign", "Sign papers on the phone"], ["pot", "Kitchen screen", "Orders for the cook", "restaurant"], ["bed", "Hotel rooms", "Booking and check-in", "hotel"]] },
 ];
 
 /** The sample call. "fills" says which line of the order is written at that moment. */
@@ -111,4 +91,18 @@ export const QUESTIONS = [
   { q: "We have many shops. Will it work?", a: "Yes. Each shop has its own counter, stock and staff. You see all of them together, or one by one." },
   { q: "Who will teach our staff?", a: "We will. Setup and basic training are part of every project. Each person learns only what they need for their job." },
   { q: "Can we use our own logo and colour?", a: "Yes. Your logo is on every page and every printed bill, and you can pick the colour in the settings." },
+];
+
+/** One sale and what happens after it: system, picture, title, text. */
+export const STORY = [
+  { key: "pos", name: "The shop sells", text: "The cashier scans the products and takes the money. Nobody has to type it again." },
+  { key: "inventory", name: "The stock goes down", text: "The store room sees what is left in every shop, and what to buy." },
+  { key: "production", name: "The factory makes more", text: "The baker sees what to make today, and if there is enough flour." },
+  { key: "accounting", name: "The books are written", text: "Sales, cost and VAT are in the accounts. Nobody writes them again." },
+  { key: "erp", name: "You see it all", text: "How much you sold and what you earned, on your screen and on your phone." },
+];
+
+/** Where our customers are. The number of companies comes from CLIENTS. */
+export const PLACES = [
+  { name: "Bangladesh", lat: 23.8, lon: 90.4 }, { name: "India", lat: 28.6, lon: 77.2 }, { name: "Saudi Arabia", lat: 24.7, lon: 46.7 }, { name: "Vietnam", lat: 10.8, lon: 106.7 }, { name: "Netherlands", lat: 52.1, lon: 5.3 },
 ];

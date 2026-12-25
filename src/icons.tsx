@@ -11,6 +11,11 @@ import { ChatCircleIcon } from "@phosphor-icons/react/ChatCircle";
 import { CheckIcon } from "@phosphor-icons/react/Check";
 import { ClipboardTextIcon } from "@phosphor-icons/react/ClipboardText";
 import { ClockIcon } from "@phosphor-icons/react/Clock";
+import { CopySimpleIcon } from "@phosphor-icons/react/CopySimple";
+import { ForkKnifeIcon } from "@phosphor-icons/react/ForkKnife";
+import { MonitorIcon } from "@phosphor-icons/react/Monitor";
+import { MagnifyingGlassPlusIcon } from "@phosphor-icons/react/MagnifyingGlassPlus";
+import { HouseIcon } from "@phosphor-icons/react/House";
 import { CookingPotIcon } from "@phosphor-icons/react/CookingPot";
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/EnvelopeSimple";
 import { FactoryIcon } from "@phosphor-icons/react/Factory";
@@ -29,7 +34,6 @@ import { PauseIcon } from "@phosphor-icons/react/Pause";
 import { PercentIcon } from "@phosphor-icons/react/Percent";
 import { PhoneIcon } from "@phosphor-icons/react/Phone";
 import { PlayIcon } from "@phosphor-icons/react/Play";
-import { QuestionIcon } from "@phosphor-icons/react/Question";
 import { ReceiptIcon } from "@phosphor-icons/react/Receipt";
 import { RepeatIcon } from "@phosphor-icons/react/Repeat";
 import { SealCheckIcon } from "@phosphor-icons/react/SealCheck";
@@ -45,6 +49,6 @@ import { WhatsappLogoIcon } from "@phosphor-icons/react/WhatsappLogo";
 import { WrenchIcon } from "@phosphor-icons/react/Wrench";
 import { XIcon } from "@phosphor-icons/react/X";
 
-const ICONS: Record<string, Shape> = { stack: StackSimpleIcon, headset: HeadsetIcon, globe: GlobeIcon, wrench: WrenchIcon, chart: ChartBarIcon, store: StorefrontIcon, handshake: HandshakeIcon, wallet: WalletIcon, factory: FactoryIcon, users: UsersThreeIcon, truck: TruckIcon, mail: EnvelopeSimpleIcon, repeat: RepeatIcon, lifebuoy: LifebuoyIcon, package: PackageIcon, cart: ShoppingCartIcon, check: SealCheckIcon, clipboard: ClipboardTextIcon, car: CarProfileIcon, percent: PercentIcon, money: MoneyIcon, fingerprint: FingerprintIcon, userplus: UserPlusIcon, kanban: KanbanIcon, folder: FolderSimpleIcon, pen: SignatureIcon, pot: CookingPotIcon, bed: BedIcon, phone: PhoneIcon, receipt: ReceiptIcon, chat: ChatCircleIcon, down: CaretDownIcon, up: ArrowUpIcon, right: ArrowRightIcon, out: ArrowUpRightIcon, pin: MapPinIcon, clock: ClockIcon, tick: CheckIcon, list: ListIcon, x: XIcon, play: PlayIcon, pause: PauseIcon, whatsapp: WhatsappLogoIcon, buildings: BuildingsIcon, smile: QuestionIcon };
+const ICONS: Record<string, Shape> = { stack: StackSimpleIcon, headset: HeadsetIcon, globe: GlobeIcon, wrench: WrenchIcon, chart: ChartBarIcon, store: StorefrontIcon, handshake: HandshakeIcon, wallet: WalletIcon, factory: FactoryIcon, users: UsersThreeIcon, truck: TruckIcon, mail: EnvelopeSimpleIcon, repeat: RepeatIcon, lifebuoy: LifebuoyIcon, package: PackageIcon, cart: ShoppingCartIcon, check: SealCheckIcon, clipboard: ClipboardTextIcon, car: CarProfileIcon, percent: PercentIcon, money: MoneyIcon, fingerprint: FingerprintIcon, userplus: UserPlusIcon, kanban: KanbanIcon, folder: FolderSimpleIcon, pen: SignatureIcon, pot: CookingPotIcon, bed: BedIcon, phone: PhoneIcon, receipt: ReceiptIcon, chat: ChatCircleIcon, down: CaretDownIcon, up: ArrowUpIcon, right: ArrowRightIcon, out: ArrowUpRightIcon, pin: MapPinIcon, clock: ClockIcon, tick: CheckIcon, list: ListIcon, x: XIcon, play: PlayIcon, pause: PauseIcon, whatsapp: WhatsappLogoIcon, buildings: BuildingsIcon, copy: CopySimpleIcon, fork: ForkKnifeIcon, monitor: MonitorIcon, zoom: MagnifyingGlassPlusIcon, home: HouseIcon };
 /** The same thin icons as in the ERP. */
 export function Icon({ name, size = 18, ...rest }: { name: string } & IconProps) { const I = ICONS[name]!; return <I size={size} aria-hidden {...rest} />; }
