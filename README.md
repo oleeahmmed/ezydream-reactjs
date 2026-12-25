@@ -25,6 +25,7 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 - `src/names.ts`: the systems, and the headline and ticks of every thumbnail (`ADS`). `src/poster.tsx` draws the thumbnail.
 - `src/content.ts`: every text about products, clients, websites, team, contact and questions. Change it here.
 - `src/systems.ts`: the texts of the 13 systems.
+- `src/pitch.ts`: what we say about each product (`PITCHES`), what we add on request (`more`), what we guarantee (`WORD`, the same as on the page about refunds) and work we made that is on no list (`ASKED`). `src/talk.tsx` draws it: the talk, the list the buyer makes, the handover list and "not on our list". `LAST` in `src/names.ts` is the last line of each page.
 - `src/routes.ts`: the list of pages with their titles and descriptions for Google. `src/pages/`: the pages. `src/pages/home.tsx` has the order of the parts on the first page.
 - `src/pages/terms.tsx`, `privacy.tsx`, `refund.tsx`: the rules, drawn by `src/paper.tsx`. Change the date when you change the text.
 - `src/layout.tsx`: the menu, the bar at the bottom of a phone, and the footer.
@@ -51,7 +52,7 @@ In `src/content.ts`, `CHAT` has two settings, both empty now:
 
 ## Add a system
 
-1. `src/names.ts`: one line in `NAMES` and one in `ADS`. `src/systems.ts`: its page. `src/content.ts`: `APPS`. `src/buyers.ts`: who it is for. `src/chat.tsx`: its words in `SYSTEMS`.
+1. `src/names.ts`: one line in `NAMES` and one in `ADS`. `src/systems.ts`: its page. `src/pitch.ts`: what we say about it. `src/content.ts`: `APPS`. `src/buyers.ts`: who it is for. `src/chat.tsx`: its words in `SYSTEMS`.
 2. `src/studio.ts`: the things around the laptop. Then take the pictures (below) for `public/art`, `public/share` and `social`, and the screens for `public/sys`.
 3. The demo needs a user with the same name.
 

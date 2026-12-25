@@ -4,6 +4,7 @@ import { Icon } from "../icons";
 import { t, type W } from "../lang";
 import { adOf } from "../names";
 import { Head } from "../shared";
+import { Build, InWriting, Talk } from "../talk";
 import { Top } from "../top";
 
 const COLUMNS: W[] = [["The job", "কাজ"], ["What it does", "AI যা করে"], ["What you do", "আপনি যা করেন"]];
@@ -11,6 +12,7 @@ export default function Agents() {
   return (
     <>
       <Top at="ai-agents" kind={["AI agents", "AI এজেন্ট"]} icon="headset" title={adOf("agents")!.head} text={["It talks to your customer, looks at your stock and writes the order, also when your people are busy.", "আপনার লোক ব্যস্ত থাকলেও কাস্টমারের সাথে কথা বলে, স্টক দেখে, আর অর্ডার লিখে রাখে।"]} picture="agents" />
+      <Talk at="ai-agents" />
       <Agent more={false} />
       <section>
         <div className="wrap">
@@ -21,6 +23,8 @@ export default function Agents() {
           </div>
         </div>
       </section>
+      <Build at="ai-agents" />
+      <InWriting at="ai-agents" />
     </>
   );
 }

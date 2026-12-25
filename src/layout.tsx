@@ -4,7 +4,7 @@ import { BUYERS, buyerOf } from "./buyers";
 import { CONTACT } from "./content";
 import { Icon } from "./icons";
 import { isBn, other, t, to, type W } from "./lang";
-import { demoLink, nameOf, NAMES } from "./names";
+import { demoLink, LAST, nameOf, NAMES } from "./names";
 import { Back, Launcher } from "./phone";
 import { ask, chat, hello, tel, WhatsApp } from "./shared";
 
@@ -92,7 +92,7 @@ function Footer({ at }: { at: string }) {
     <footer className={bare ? "end plain" : "end"}>
       <div className="wrap">
         {!bare && <div className="ask">
-          <div><h2>{s ? s.key === "school" ? t("See it with your own classes and fees", "আপনার স্কুলের ক্লাস আর বেতন বসিয়ে দেখুন") : t(`See ${s.name[0]} with your own products`, `আপনার পণ্য দিয়ে "${s.name[1]}" দেখুন`) : t("See it with your own products", "আপনার নিজের পণ্য দিয়ে দেখুন")}</h2><p>{t("Write or call. We show you everything, and it costs nothing.", "মেসেজ দিন বা ফোন করুন। সব দেখিয়ে দেব, কোনো টাকা লাগবে না।")}</p></div>
+          <div><h2>{t(LAST[at] ?? ["Tell us what you need. You get just that.", "কী দরকার বলুন, ঠিক সেটাই পাবেন"])}</h2><p>{t("Write or call. We show it with your own data, and that costs nothing.", "মেসেজ দিন বা ফোন করুন। আপনার নিজের তথ্য বসিয়ে দেখাব, কোনো টাকা লাগবে না।")}</p></div>
           <div className="row"><WhatsApp at={at} big /><a className="btn big clear" href={tel(CONTACT.phones[0]!)}><Icon name="phone" />{CONTACT.phones[0]}</a><a className="btn big clear" href={to(`contact${s ? `?need=${at}` : who ? `?for=${who.key}` : ""}`)}>{t("Ask us to call you", "আমাদের কল করতে বলুন")}</a></div>
         </div>}
         <div className="columns">

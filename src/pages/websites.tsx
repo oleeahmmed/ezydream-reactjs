@@ -3,6 +3,7 @@ import { t, type W } from "../lang";
 import { adOf } from "../names";
 import { Sites } from "../parts";
 import { Head } from "../shared";
+import { Build, InWriting, Talk } from "../talk";
 import { Top } from "../top";
 
 const KINDS: { icon: string; name: W; text: W }[] = [
@@ -12,5 +13,5 @@ const KINDS: { icon: string; name: W; text: W }[] = [
   { icon: "wrench", name: ["Custom software", "নিজের মতো সফটওয়্যার"], text: ["Your work is different? Tell us the problem. We build what is missing.", "আপনার কাজ আলাদা? সমস্যাটা বলুন, আমরা বানিয়ে দেব।"] },
 ];
 export default function Websites() {
-  return <><Top at="websites" kind={["Websites and online shops", "ওয়েবসাইট ও অনলাইন শপ"]} icon="globe" title={adOf("web")!.head} text={["A website that is quick on a phone, shows what you sell and brings you orders.", "এমন ওয়েবসাইট যা ফোনে দ্রুত খোলে, আপনার পণ্য দেখায় আর অর্ডার নিয়ে আসে।"]} picture="web" /><Sites /><section className="pale"><div className="wrap"><Head title={["What we can make for you", "আপনার জন্য যা বানাতে পারি"]} text={["Tell us what it should do. We build it.", "কী দরকার বলুন, আমরা বানিয়ে দেব।"]} /><ul className="ruled services">{KINDS.map((k) => <li key={k.name[0]}><Icon name={k.icon} size={22} /><b>{t(k.name)}</b><span>{t(k.text)}</span></li>)}</ul></div></section></>;
+  return <><Top at="websites" kind={["Websites and online shops", "ওয়েবসাইট ও অনলাইন শপ"]} icon="globe" title={adOf("web")!.head} text={["A website that is quick on a phone, shows what you sell and brings you orders.", "এমন ওয়েবসাইট যা ফোনে দ্রুত খোলে, আপনার পণ্য দেখায় আর অর্ডার নিয়ে আসে।"]} picture="web" /><Talk at="websites" /><Sites /><section className="pale"><div className="wrap"><Head title={["What we can make for you", "আপনার জন্য যা বানাতে পারি"]} text={["Tell us what it should do. We build it.", "কী দরকার বলুন, আমরা বানিয়ে দেব।"]} /><ul className="ruled services">{KINDS.map((k) => <li key={k.name[0]}><Icon name={k.icon} size={22} /><b>{t(k.name)}</b><span>{t(k.text)}</span></li>)}</ul></div></section><InWriting at="websites" /><Build at="websites" /></>;
 }

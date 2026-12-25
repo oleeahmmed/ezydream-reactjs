@@ -6,6 +6,7 @@ import { art, ask, Copy, Head } from "../shared";
 
 const NOTES: { icon: string; name: W; text: W }[] = [
   { icon: "monitor", name: ["It is the real software", "এটাই আসল সফটওয়্যার"], text: ["The same one that our customers use, filled with made-up bills, products and staff.", "কাস্টমাররা যা চালান সেটাই, ভিতরে বানানো বিল, পণ্য আর কর্মী দেওয়া আছে।"] },
+  { icon: "wrench", name: ["We kept it simple", "ইচ্ছে করেই সহজ রাখা"], text: ["Something you need is missing? Tell us. We build it before we hand the software over.", "দরকারি কিছু পেলেন না? বলুন। বানিয়ে, তারপর বুঝিয়ে দেব।"] },
   { icon: "repeat", name: ["New every night", "প্রতি রাতে নতুন"], text: ["Change or delete what you like. At 4:00 in the morning everything is back.", "যা খুশি বদলান বা মুছুন। ভোর ৪টায় সব আগের মতো হয়ে যায়।"] },
   { icon: "chat", name: ["Nothing goes out", "বাইরে কিছু যায় না"], text: ["No email or message leaves the demo. Others can see what you type, so use no real names.", "ডেমো থেকে কোনো ইমেইল বা মেসেজ যায় না। অন্যরাও দেখতে পারে, তাই আসল নাম লিখবেন না।"] },
 ];

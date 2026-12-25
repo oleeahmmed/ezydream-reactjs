@@ -7,6 +7,7 @@ import { Jump, Rows } from "../phone";
 import { Posters } from "../poster";
 import { Dots, Head, screen } from "../shared";
 import { systemOf } from "../systems";
+import { Build, InWriting, Talk } from "../talk";
 import { Top } from "../top";
 
 /** One system: what it does, how it looks, and how to try it. */
@@ -19,7 +20,8 @@ export default function System({ at }: { at: string }) {
   return (
     <>
       <Top at={at} kind={s.name} icon={s.icon} title={adOf(at)!.head} text={s.text} picture={at} demo={at} also={s.also} />
-      <Jump tabs={[["problems", ["Problems", "সমস্যা"]], ["look", ["Look inside", "ভিতরে দেখুন"]], ["parts", ["What it has", "যা যা আছে"]], ["more", ["Goes with", "সাথে নিন"]]]} />
+      <Jump tabs={[["why", ["For you?", "কেন নেবেন"]], ["problems", ["Problems", "সমস্যা"]], ["look", ["Look inside", "ভিতরে দেখুন"]], ["build", ["Your list", "আপনার তালিকা"]], ["promise", ["In writing", "লিখিত কথা"]]]} />
+      <Talk at={at} good={s.good} />
       <section className="solves pale" id="problems"><div className="wrap"><Head title={["Problems it takes away", "যে সমস্যাগুলো আর থাকবে না"]} /><Pairs pairs={s.solves} name={name} /></div></section>
       <section className="look" id="look">
         <div className="wrap">
@@ -34,14 +36,10 @@ export default function System({ at }: { at: string }) {
         <div><Head title={s.guest.title} text={s.guest.text} /><dl>{s.guest.list.map(([icon, q, a]) => <div key={q[0]}><Icon name={icon} size={24} /><dt>{t(q)}</dt><dd>{t(a)}</dd></div>)}</dl></div>
       </div></section>}
 
-      <section className="inside pale" id="parts">
-        <div className="wrap">
-          <div className="card has"><h3>{t("Everything in it", "যা যা আছে")}</h3><ul>{s.has.map((x) => <li key={x[0]}><Icon name="tick" size={16} weight="bold" />{t(x)}</li>)}</ul></div>
-          <div className="card good"><h3>{t("Good for", "যাদের জন্য")}</h3><ul>{s.good.map((x) => <li key={x[0]}>{t(x)}</li>)}</ul></div>
-        </div>
-      </section>
+      <Build key={at} at={at} has={s.has} />
+      <InWriting at={at} />
 
-      <section className="next solutions" id="more">
+      <section className="next solutions pale" id="more">
         <div className="wrap">
           <Head title={["Works together with", "এর সাথে ভালো চলে"]} text={["Add one of these later. Your data stays where it is.", "পরে যোগ করতে পারবেন। ডেটা আগের জায়গাতেই থাকবে।"]} />
           <Rows ads={s.next.map((k) => adOf(k)!)} />

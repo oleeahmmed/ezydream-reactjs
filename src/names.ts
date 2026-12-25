@@ -22,6 +22,10 @@ export const NAMES: Name[] = [
   { key: "helpdesk", icon: "lifebuoy", name: ["Helpdesk", "কাস্টমার সাপোর্ট"], line: ["Answer every customer, on time", "সব কাস্টমারকে সময়মতো উত্তর"] },
   { key: "fleet", icon: "car", name: ["Vehicles and repairs", "গাড়ি ও মেরামত"], line: ["Cars, fuel, papers and machines", "গাড়ি, তেল, কাগজপত্র আর মেশিন"] },
 ];
+/** The last thing a page says, above the buttons at the end. */
+export const LAST: Record<string, W> = {
+  erp: ["Which part hurts most today? Let us start there.", "আজ সবচেয়ে ভোগাচ্ছে কোনটা? ওটা দিয়েই শুরু করি।"], crm: ["Somebody called you today. Will you remember them tomorrow?", "আজ যিনি ফোন দিলেন, কাল তাঁকে মনে থাকবে তো?"], pos: ["Shall the cash match tonight?", "আজ রাতে ক্যাশটা মিলুক, চান?"], school: ["See it with your own classes and fees", "আপনার স্কুলের ক্লাস আর বেতন বসিয়ে দেখুন"], accounting: ["Do you know what you earned this month?", "এই মাসে কত লাভ হলো, এখন বলতে পারবেন?"], inventory: ["What is running out in your store right now?", "গুদামে এখন কোন মালটা শেষ হয়ে আসছে, জানেন?"], production: ["Shall we find out what one piece costs you?", "এক পিসের আসল খরচটা বের করে দেখি?"], restaurant: ["See it with your own menu and tables", "আপনার মেনু আর টেবিল বসিয়ে দেখুন"], hotel: ["See it with your own rooms", "আপনার রুমগুলো বসিয়ে দেখুন"], hr: ["The next salary day can be a quiet one", "সামনের বেতনের দিনটা শান্তিতে কাটুক"], project: ["What is late today? The board would tell you.", "আজ কোন কাজটা দেরি হচ্ছে, বোর্ড থাকলে জানতেন"], helpdesk: ["Who is still waiting for your answer?", "কোন কাস্টমার এখনো উত্তরের অপেক্ষায়?"], fleet: ["Which paper of your cars ends next?", "এরপর কোন গাড়ির কাগজের মেয়াদ শেষ, জানেন?"], "ai-agents": ["Who picks up your phone tonight?", "আজ রাতে আপনার ফোনটা কে ধরবে?"], websites: ["Shall we open your own shop online?", "অনলাইনে নিজের দোকানটা খুলি?"],
+};
 export const nameOf = (key: string) => NAMES.find((n) => n.key === key);
 
 /** The thumbnails. Words between stars are yellow. The picture is public/art/<key>. "to" is the page when it is not the key. */
