@@ -290,15 +290,19 @@ function Contact() {
 
 function Footer({ show }: { show: Show }) {
   return (
-    <footer className="cover">
+    <footer className="end">
       <div className="wrap">
-        <div className="columns">
-          <div className="who"><Logo /><p>Easy software, AI and websites for your business. Since 2015.</p><address>{CONTACT.street}<br />{CONTACT.area}</address></div>
-          <nav aria-label="Software"><b>Software</b>{PARTS.map((p) => <a key={p.key} href="#software" onClick={() => show(p.key)}>{p.name}</a>)}<a href="#apps">See all</a></nav>
-          <nav aria-label="Company"><b>Company</b>{LINKS.slice(1).map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}<a href="#contact">Book a demo</a></nav>
-          <nav aria-label="Contact"><b>Contact</b>{CONTACT.phones.map((p) => <a key={p} href={tel(p)}>{p}</a>)}<a href={chat()} target="_blank" rel="noreferrer">WhatsApp</a><a href={`mailto:${CONTACT.mail}`}>{CONTACT.mail}</a><a href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a></nav>
+        <div className="ask">
+          <div><h2>See it with your own products</h2><p>Call us. We will show you everything, and you ask what you want.</p></div>
+          <div className="row"><a className="btn big" href="#contact">Book a demo</a><a className="btn big clear" href={tel(CONTACT.phones[0])}><Icon name="phone" />{CONTACT.phones[0]}</a></div>
         </div>
-        <div className="last"><span>© {new Date().getFullYear()} EzyDream Limited</span><a href="#start">Back to top</a></div>
+        <div className="columns">
+          <div className="who"><Logo /><p>Easy software, AI and websites for your business.</p><ul><li><Icon name="pin" /><address>{CONTACT.street}<br />{CONTACT.area}</address></li>{CONTACT.hours.map(([d, h]) => <li key={d}><Icon name="clock" />{d}, {h}</li>)}</ul></div>
+          <nav aria-label="Software"><h3>Software</h3>{PARTS.map((p) => <a key={p.key} href="#software" onClick={() => show(p.key)}>{p.name}</a>)}<a href="#apps">All parts</a></nav>
+          <nav aria-label="Company"><h3>EzyDream</h3>{LINKS.slice(1).map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}<a href="#contact">Contact</a></nav>
+          <nav aria-label="Contact" className="talk"><h3>Talk to us</h3>{CONTACT.phones.map((p) => <a key={p} href={tel(p)}><Icon name="phone" />{p}</a>)}<a href={chat()} target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp</a><a href={`mailto:${CONTACT.mail}`}><Icon name="mail" />{CONTACT.mail}</a><a href={`mailto:${CONTACT.support}`}><Icon name="lifebuoy" />{CONTACT.support}</a></nav>
+        </div>
+        <div className="last"><span>© {new Date().getFullYear()} EzyDream Limited, Dhaka</span><a className="btn" href="#start">Back to top<Icon name="up" size={14} /></a></div>
       </div>
     </footer>
   );
