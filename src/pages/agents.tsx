@@ -1,19 +1,24 @@
 import { Agent } from "../agent";
 import { HELPERS } from "../content";
 import { Icon } from "../icons";
+import { t, type W } from "../lang";
+import { adOf } from "../names";
 import { Head } from "../shared";
+import { Top } from "../top";
 
+const COLUMNS: W[] = [["The job", "কাজ"], ["What it does", "AI যা করে"], ["What you do", "আপনি যা করেন"]];
 export default function Agents() {
   return (
     <>
-      <Agent full />
+      <Top at="ai-agents" kind={["AI agents", "AI এজেন্ট"]} icon="headset" title={adOf("agents")!.head} text={["It talks to your customer, looks at your stock and writes the order, also when your people are busy.", "আপনার লোক ব্যস্ত থাকলেও কাস্টমারের সাথে কথা বলে, স্টক দেখে, আর অর্ডার লিখে রাখে।"]} picture="agents" />
+      <Agent />
       <section>
         <div className="wrap">
-          <Head title="More work that AI can do for you" text="You stay the boss. The AI prepares the work, and you say yes or no." />
-          <div className="card table" role="table" aria-label="Work that AI can do for you">
-          <div role="row" className="th"><span role="columnheader">The job</span><span role="columnheader">What it does</span><span role="columnheader">What you do</span></div>
-          {HELPERS.map((h) => <div role="row" key={h.job}><b role="cell"><Icon name={h.icon} size={20} />{h.job}</b><span role="cell">{h.does}</span><em role="cell">{h.you}</em></div>)}
-        </div>
+          <Head title={["More work that AI can do for you", "AI আরও যা করতে পারে"]} text={["You stay the boss. The AI prepares the work, and you say yes or no.", "সিদ্ধান্ত আপনার। AI কাজ তৈরি করে, আপনি হ্যাঁ বা না বলেন।"]} />
+          <div className="card table" role="table" aria-label={t("Work that AI can do for you", "AI যে কাজ করতে পারে")}>
+            <div role="row" className="th">{COLUMNS.map((c) => <span role="columnheader" key={c[0]}>{t(c)}</span>)}</div>
+            {HELPERS.map((h) => <div role="row" key={h.job[0]}><b role="cell"><Icon name={h.icon} size={20} />{t(h.job)}</b><span role="cell">{t(h.does)}</span><em role="cell">{t(h.you)}</em></div>)}
+          </div>
         </div>
       </section>
     </>

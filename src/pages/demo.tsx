@@ -1,29 +1,25 @@
 import { Icon } from "../icons";
+import { t, to, type W } from "../lang";
 import { DEMO, demoLink, NAMES, password } from "../names";
-import { Copy, Head } from "../shared";
+import { art, Copy, Head } from "../shared";
 
-const NOTES = [
-  { icon: "monitor", name: "It is the real software", text: "The same one that our customers use, with a made-up food company in it." },
-  { icon: "repeat", name: "New every night", text: "Change or delete what you like. At 4:00 in the morning everything is back." },
-  { icon: "chat", name: "Nothing goes out", text: "No email or message leaves the demo. Others can see what you type, so use no real names." },
+const NOTES: { icon: string; name: W; text: W }[] = [
+  { icon: "monitor", name: ["It is the real software", "এটাই আসল সফটওয়্যার"], text: ["The same one that our customers use, with a made-up food company in it.", "কাস্টমাররা যা চালান সেটাই, ভিতরে একটা কাল্পনিক খাবারের কোম্পানি।"] },
+  { icon: "repeat", name: ["New every night", "প্রতি রাতে নতুন"], text: ["Change or delete what you like. At 4:00 in the morning everything is back.", "যা খুশি বদলান বা মুছুন। ভোর ৪টায় সব আগের মতো হয়ে যায়।"] },
+  { icon: "chat", name: ["Nothing goes out", "বাইরে কিছু যায় না"], text: ["No email or message leaves the demo. Others can see what you type, so use no real names.", "ডেমো থেকে কোনো ইমেইল বা মেসেজ যায় না। অন্যরাও দেখতে পারে, তাই আসল নাম লিখবেন না।"] },
 ];
 
 export default function Demo() {
   return (
     <section className="demo">
       <div className="wrap">
-        <Head big title="Try it now, for free" text="Pick a system and press Open. You are signed in by itself. Or type the user and the password yourself."><a className="btn main big" href={DEMO} target="_blank" rel="noreferrer">Open the demo<Icon name="out" size={18} /></a></Head>
-        <div className="card users" role="table" aria-label="Users of the demo">
-          {[0, 1].map((i) => <div className="th" role="row" key={i} aria-hidden={i > 0}><span role="columnheader">System</span><span role="columnheader">User</span><span role="columnheader">Password</span><span role="columnheader">Demo</span></div>)}
-          {NAMES.map((s) => (
-            <div role="row" key={s.key}>
-              <a role="cell" href={`/${s.key}`}><Icon name={s.icon} size={20} /><b>{s.name}</b></a>
-              <span role="cell" data-of="User"><Copy text={s.key} what="user" /></span><span role="cell" data-of="Password"><Copy text={password(s.key)} what="password" /></span>
-              <span role="cell"><a className="btn" href={demoLink(s.key)} target="_blank" rel="noreferrer" aria-label={`Open the demo of ${s.name}`}>Open<Icon name="out" size={14} /></a></span>
-            </div>
-          ))}
-        </div>
-        <ul className="ruled services notes">{NOTES.map((n) => <li key={n.name}><Icon name={n.icon} size={22} /><b>{n.name}</b><span>{n.text}</span></li>)}</ul>
+        <Head big title={["Pick one and look inside", "একটা বেছে নিন, ভিতরে ঢুকে দেখুন"]} text={["One click and you are in. No account, no payment.", "এক ক্লিকেই ঢুকে যাবেন। অ্যাকাউন্ট বা টাকা, কিছুই লাগে না।"]} />
+        <ul className="doors">{NAMES.map((s) => <li key={s.key}><a href={demoLink(s.key)} target="_blank" rel="noreferrer"><img {...art(s.key)} sizes="(max-width: 760px) 44vw, 290px" alt="" decoding="async" /><b>{t(s.name)}</b><span>{t(s.line)}</span><em><Icon name="play" size={14} weight="bold" />{t("Open", "খুলুন")}</em></a></li>)}</ul>
+        <ul className="ruled services notes">{NOTES.map((n) => <li key={n.name[0]}><Icon name={n.icon} size={22} /><b>{t(n.name)}</b><span>{t(n.text)}</span></li>)}</ul>
+        <details className="card codes"><summary>{t("I want to type the user and the password myself", "ইউজার ও পাসওয়ার্ড নিজে লিখতে চাই")}<Icon name="down" size={16} /></summary>
+          <p>{t("Open", "এই ঠিকানা খুলুন:")} <a href={DEMO} target="_blank" rel="noreferrer">{DEMO.replace("https://", "")}</a></p>
+          <ul>{NAMES.map((s) => <li key={s.key}><a href={to(s.key)}>{t(s.name)}</a><Copy text={s.key} what={t("user", "ইউজার")} /><Copy text={password(s.key)} what={t("password", "পাসওয়ার্ড")} /></li>)}</ul>
+        </details>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function Paper({ title, text, day, parts }: { title: string; text: string; day: string; parts: [string, ReactNode][] }) {
   const id = (t: string) => t.toLowerCase().replace(/\W+/g, "-");
   return (
-    <section className="paper">
+    <section className="paper" lang="en">
       <div className="wrap">
         <header className="head big"><h1>{title}</h1><p>{text}</p><small>Last change: {day}</small></header>
         <nav aria-label="On this page">{parts.map(([t]) => <a key={t} href={`#${id(t)}`}>{t}</a>)}</nav>

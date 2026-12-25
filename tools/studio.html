@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8" />
+<!-- Only for making the pictures in public/art. It is not part of the website. Open /tools/studio.html?key=pos while "npm run dev" runs. -->
+<style>html, body { margin: 0; background: transparent; } canvas { display: block; width: 1600px; height: 900px; }</style>
+<canvas id="c"></canvas>
+<script type="module">
+  import "@fontsource-variable/ibm-plex-sans";
+  import "@fontsource-variable/anek-bangla";
+  import { mount } from "/src/studio.ts";
+  await mount(document.getElementById("c"), new URLSearchParams(location.search).get("key") ?? "pos", true);
+  window.done = true;
+</script>

@@ -1,50 +1,45 @@
 import { useEffect, useRef, type FormEvent } from "react";
-import { CONTACT, QUESTIONS } from "../content";
+import { BUYERS } from "../buyers";
+import { CONTACT } from "../content";
 import { Icon } from "../icons";
-import { nameOf, NAMES } from "../names";
-import { chat, Head, tel } from "../shared";
+import { t, type W } from "../lang";
+import { ADS, adName, adOf } from "../names";
+import { Questions } from "../parts";
+import { chat, Head, hello, tel } from "../shared";
 
-function Form() {
+const OTHER: W = ["Something else", "অন্য কিছু"];
+export default function Contact() {
   const form = useRef<HTMLFormElement>(null);
-  // /contact?need=crm comes from the page of a system.
-  useEffect(() => { const n = nameOf(new URLSearchParams(location.search).get("need") ?? ""); if (n) (form.current!.elements.namedItem("need") as HTMLSelectElement).value = n.name; }, []);
-  const text = () => { const f = new FormData(form.current!), v = (k: string) => String(f.get(k) ?? "").trim(); return [`Hello EzyDream, I am ${v("name")}${v("company") && ` from ${v("company")}`}.`, `I need: ${v("need")}.`, v("more"), v("phone") && `My phone number: ${v("phone")}`].filter(Boolean).join("\n"); };
+  // /contact?need=crm comes from the page of a system, /contact?for=shop from the page of a business.
+  useEffect(() => { const q = new URLSearchParams(location.search), field = (n: string) => form.current!.elements.namedItem(n) as HTMLSelectElement, ad = adOf(q.get("need") ?? ""), b = BUYERS.find((x) => x.key === q.get("for")); if (ad) field("need").value = adName(ad); if (b) { field("business").value = t(b.name); field("need").value = adName(adOf(b.use[0]!)!); } }, []);
+  const text = () => { const f = new FormData(form.current!), v = (k: string) => String(f.get(k) ?? "").trim(); return [t("Hello EzyDream.", "হ্যালো EzyDream,"), `${t("Name", "নাম")}: ${v("name")}`, `${t("Phone", "ফোন")}: ${v("phone")}`, `${t("Business", "ব্যবসা")}: ${v("business")}`, `${t("I need", "দরকার")}: ${v("need")}`, v("more")].filter(Boolean).join("\n"); };
   const send = (e: FormEvent) => { e.preventDefault(); open(chat(text()), "_blank", "noopener"); };
-  const mail = () => { if (form.current!.reportValidity()) location.href = `mailto:${CONTACT.mail}?subject=${encodeURIComponent("I want to see a demo")}&body=${encodeURIComponent(text())}`; };
+  const mail = () => { if (form.current!.reportValidity()) location.href = `mailto:${CONTACT.mail}?subject=${encodeURIComponent(t("I want to see a demo", "ডেমো দেখতে চাই"))}&body=${encodeURIComponent(text())}`; };
   return (
-    <section className="contact pale">
-      <div className="wrap">
-        <Head big title="Talk to us" text="Tell us about your business. We will show you the software with your own products in it." />
-        <div className="duo">
-          <form className="card" ref={form} onSubmit={send}>
-            <h3>Book a demo</h3>
-            <div className="fields">
-              <label>Your name<input name="name" required autoComplete="name" /></label>
-              <label>Phone number<input name="phone" type="tel" inputMode="tel" autoComplete="tel" /></label>
-              <label>Company name<input name="company" autoComplete="organization" /></label>
-              <label>What do you need?<select name="need" defaultValue={"Full ERP"}>{[...NAMES.map((s) => s.name), "AI that answers calls", "Other AI work", "Website or online shop", "Custom software"].map((o) => <option key={o}>{o}</option>)}</select></label>
-              <label className="wide">About your business<textarea name="more" rows={4} placeholder="Example: I have three shops and a small factory. Now we use Excel." /></label>
-            </div>
-            <div className="foot"><button className="btn main" type="submit"><Icon name="whatsapp" size={18} />Send on WhatsApp</button><button className="btn" type="button" onClick={mail}><Icon name="mail" />Send by email</button><span>WhatsApp or email will open with your message. Then press send.</span></div>
-          </form>
-          <div className="card reach">
-            <h3>Call or visit</h3>
-            <ul>
-              {CONTACT.phones.map((p) => <li key={p}><Icon name="phone" size={20} /><a href={tel(p)}>{p}</a></li>)}
-              <li><Icon name="whatsapp" size={20} /><a href={chat()} target="_blank" rel="noreferrer">WhatsApp</a></li>
-              <li><Icon name="mail" size={20} /><a href={`mailto:${CONTACT.mail}`}>{CONTACT.mail}</a></li>
-              <li><Icon name="pin" size={20} /><address>{CONTACT.street}<br />{CONTACT.area}<br /><a href={CONTACT.map} target="_blank" rel="noreferrer">Open the map</a></address></li>
-              <li><Icon name="clock" size={20} /><dl>{CONTACT.hours.map(([d, h]) => <div key={d}><dt>{d}</dt><dd>{h}</dd></div>)}</dl></li>
-            </ul>
+    <>
+      <section className="contact pale">
+        <div className="wrap">
+          <Head big title={["Talk to us", "আমাদের সাথে কথা বলুন"]} text={["Tell us what you do. We show you the software with your own products in it.", "আপনার ব্যবসার কথা বলুন। আপনার নিজের পণ্য দিয়ে সফটওয়্যারটা দেখাব।"]} />
+          <div className="ways">
+            <a className="card green" href={chat(hello("contact"))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={34} /><b>WhatsApp</b><span>{t("Write to us. The first line is already there.", "মেসেজ দিন, প্রথম লাইন লেখাই আছে।")}</span></a>
+            <div className="card"><Icon name="phone" size={34} /><b>{t("Call", "ফোন করুন")}</b>{CONTACT.phones.map((p) => <a key={p} href={tel(p)}>{p}</a>)}</div>
+            <div className="card"><Icon name="pin" size={34} /><b>{t("Visit us", "অফিসে আসুন")}</b><address>{t(CONTACT.street)}, {t(CONTACT.area)}</address><a href={CONTACT.map} target="_blank" rel="noreferrer">{t("Open the map", "ম্যাপ খুলুন")}</a></div>
+            <div className="card"><Icon name="clock" size={34} /><b>{t("We are here", "অফিসের সময়")}</b>{CONTACT.hours.map(([d, h]) => <span key={d[0]}>{t(d)}<br />{t(h)}</span>)}</div>
           </div>
+          <form className="card" ref={form} onSubmit={send}>
+            <h3>{t("Or let us call you", "অথবা আমরাই ফোন দেব")}</h3>
+            <div className="fields">
+              <label>{t("Your name", "আপনার নাম")}<input name="name" required autoComplete="name" /></label>
+              <label>{t("Phone number", "ফোন নম্বর")}<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required /></label>
+              <label>{t("Your business", "আপনার ব্যবসা")}<select name="business">{[...BUYERS.map((b) => b.name), OTHER].map((o) => <option key={o[0]}>{t(o)}</option>)}</select></label>
+              <label>{t("What do you need?", "কী দরকার?")}<select name="need">{[...ADS.map(adName), t(OTHER)].map((o) => <option key={o}>{o}</option>)}</select></label>
+              <label className="wide">{t("Anything else? (not needed)", "আর কিছু বলতে চান? (না লিখলেও চলবে)")}<textarea name="more" rows={3} placeholder={t("Example: I have three shops. Now we use Excel.", "যেমন: আমার তিনটা দোকান, এখন এক্সেলে হিসাব রাখি।")} /></label>
+            </div>
+            <div className="foot"><button className="btn big main" type="submit"><Icon name="whatsapp" size={20} weight="bold" />{t("Send on WhatsApp", "WhatsApp-এ পাঠান")}</button><button className="btn big" type="button" onClick={mail}><Icon name="mail" />{t("Send by email", "ইমেইলে পাঠান")}</button><span>{t("WhatsApp or email opens with your message. Then press send.", "WhatsApp বা ইমেইল খুলবে, লেখা তৈরি থাকবে। শুধু সেন্ড চাপুন।")}</span></div>
+          </form>
         </div>
-      </div>
-    </section>
+      </section>
+      <Questions />
+    </>
   );
 }
-
-function Questions() {
-  return <section className="questions"><div className="wrap"><Head title="Questions people ask" /><div className="card">{QUESTIONS.map((q) => <details key={q.q}><summary>{q.q}<Icon name="down" size={16} /></summary><p>{q.a}</p></details>)}</div></div></section>;
-}
-
-export default function Contact() { return <><Form /><Questions /></>; }

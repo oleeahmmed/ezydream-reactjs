@@ -1,22 +1,46 @@
+import { t, type W } from "./lang";
+
 /** The live demo. Every system has a user with its own name, and the password is the name with 1234. */
 export const DEMO = "https://erp.ezydream.com";
 export const demoLink = (key: string) => `${DEMO}/?demo=${key}`;
 export const password = (key: string) => `${key}1234`;
 
 /** The 12 systems, in the order of the menu. What the page of each one says is in systems.ts. */
-export interface Name { key: string; icon: string; name: string; /** One line for lists. */ line: string }
+export interface Name { key: string; icon: string; name: W; /** One line for lists. */ line: W }
 export const NAMES: Name[] = [
-  { key: "erp", icon: "chart", name: "Full ERP", line: "Your whole company in one software" },
-  { key: "crm", icon: "handshake", name: "CRM and sales", line: "From the first call to the paid bill" },
-  { key: "pos", icon: "store", name: "POS", line: "A fast counter for shops and super stores" },
-  { key: "accounting", icon: "wallet", name: "Accounting", line: "Money, dues, VAT and real profit" },
-  { key: "inventory", icon: "package", name: "Stock and purchase", line: "What you have, where it is, what to buy" },
-  { key: "production", icon: "factory", name: "Production", line: "Recipes, daily work, cost and quality" },
-  { key: "restaurant", icon: "fork", name: "Restaurant", line: "Tables, bills and the kitchen screen" },
-  { key: "hotel", icon: "bed", name: "Hotel", line: "Rooms, bookings, check-in and bills" },
-  { key: "hr", icon: "users", name: "HR and payroll", line: "Attendance, leave, salary and hiring" },
-  { key: "project", icon: "kanban", name: "Project management", line: "Who does what, and by when" },
-  { key: "helpdesk", icon: "lifebuoy", name: "Helpdesk", line: "Answer every customer, on time" },
-  { key: "fleet", icon: "car", name: "Vehicles and repairs", line: "Cars, fuel, papers and machines" },
+  { key: "erp", icon: "chart", name: ["Full ERP", "সম্পূর্ণ ERP"], line: ["Your whole company in one software", "পুরো কোম্পানি এক সফটওয়্যারে"] },
+  { key: "crm", icon: "handshake", name: ["CRM and sales", "সেলস ও CRM"], line: ["From the first call to the paid bill", "প্রথম ফোন থেকে টাকা পাওয়া পর্যন্ত"] },
+  { key: "pos", icon: "store", name: ["Shop POS", "দোকানের POS"], line: ["A fast counter for shops and super stores", "দোকান ও সুপার শপের দ্রুত কাউন্টার"] },
+  { key: "accounting", icon: "wallet", name: ["Accounting", "হিসাব ও ভ্যাট"], line: ["Money, dues, VAT and real profit", "টাকা, বাকি, ভ্যাট আর আসল লাভ"] },
+  { key: "inventory", icon: "package", name: ["Stock and purchase", "স্টক ও কেনাকাটা"], line: ["What you have, where it is, what to buy", "কী আছে, কোথায় আছে, কী কিনতে হবে"] },
+  { key: "production", icon: "factory", name: ["Production", "প্রোডাকশন"], line: ["Recipes, daily work, cost and quality", "কাঁচামাল, প্রতিদিনের কাজ, খরচ ও মান"] },
+  { key: "restaurant", icon: "fork", name: ["Restaurant", "রেস্টুরেন্ট"], line: ["Tables, bills and the kitchen screen", "টেবিল, বিল আর কিচেনের স্ক্রিন"] },
+  { key: "hotel", icon: "bed", name: ["Hotel", "হোটেল"], line: ["Rooms, bookings, check-in and bills", "রুম, বুকিং, চেক-ইন আর বিল"] },
+  { key: "hr", icon: "users", name: ["HR and payroll", "HR ও বেতন"], line: ["Attendance, leave, salary and hiring", "হাজিরা, ছুটি, বেতন আর নিয়োগ"] },
+  { key: "project", icon: "kanban", name: ["Project management", "প্রজেক্ট ও কাজ"], line: ["Who does what, and by when", "কে কী করবে, কবে শেষ করবে"] },
+  { key: "helpdesk", icon: "lifebuoy", name: ["Helpdesk", "কাস্টমার সাপোর্ট"], line: ["Answer every customer, on time", "সব কাস্টমারকে সময়মতো উত্তর"] },
+  { key: "fleet", icon: "car", name: ["Vehicles and repairs", "গাড়ি ও মেরামত"], line: ["Cars, fuel, papers and machines", "গাড়ি, তেল, কাগজপত্র আর মেশিন"] },
 ];
 export const nameOf = (key: string) => NAMES.find((n) => n.key === key);
+
+/** The thumbnails. Words between stars are yellow. The picture is public/art/<key>. "to" is the page when it is not the key. */
+export interface Ad { key: string; to?: string; name?: W; icon?: string; head: W; ticks: [W, W, W] }
+export const ADS: Ad[] = [
+  { key: "erp", head: ["Your whole company, *in your hand*", "পুরো কোম্পানি এখন *আপনার হাতে*"], ticks: [["All shops on one page", "সব শাখা এক পাতায়"], ["Sales, stock, salary in one", "বিক্রি, স্টক, বেতন একসাথে"], ["See it on your phone", "ফোন থেকেই দেখুন"]] },
+  { key: "pos", head: ["Put the paper book away. *Sell faster.*", "দোকানের হিসাব আর *খাতায় নয়*"], ticks: [["Scan and print the bill", "স্ক্যান করলেই বিল"], ["bKash, Nagad, card, due", "বিকাশ, নগদ, কার্ড, বাকি"], ["Works without internet", "নেট না থাকলেও চলে"]] },
+  { key: "accounting", head: ["What did you *really earn* this month?", "মাস শেষে আসল *লাভ কত?*"], ticks: [["Profit is ready every day", "লাভ-ক্ষতি প্রতিদিন তৈরি"], ["See who has to pay you", "কে কত বাকি, এক নজরে"], ["VAT and Mushak forms", "ভ্যাট ও মূসক ফর্ম"]] },
+  { key: "inventory", head: ["What is in the store? *Look at your phone.*", "গুদামে কী আছে, *ফোনেই দেখুন*"], ticks: [["Warning when stock is low", "মাল কমলে আগেই জানাবে"], ["Expiry dates and batches", "মেয়াদ ও ব্যাচের হিসাব"], ["Orders to suppliers", "সাপ্লায়ারের অর্ডার"]] },
+  { key: "production", head: ["What does *one piece cost* you?", "এক পিস বানাতে *খরচ কত?*"], ticks: [["Real cost of each product", "প্রতি পণ্যের আসল খরচ"], ["See what is missing first", "কী কম আছে আগেই জানুন"], ["Quality checks", "প্রতি ধাপে মান যাচাই"]] },
+  { key: "hr", head: ["The salary sheet *makes itself*", "বেতন শিট এখন *নিজেই তৈরি*"], ticks: [["Fingerprint or phone", "ফিঙ্গারপ্রিন্ট বা ফোনে হাজিরা"], ["Leave without paper", "কাগজ ছাড়াই ছুটির আবেদন"], ["Payslips and advances", "পে-স্লিপ ও অগ্রিমের হিসাব"]] },
+  { key: "crm", head: ["Never *forget a customer* again", "কাস্টমার আর *ভুলে যাবেন না*"], ticks: [["Who to call today", "আজ কাকে ফোন দিতে হবে"], ["Quote to order in one click", "কোটেশন থেকে অর্ডার এক ক্লিকে"], ["Dealers and their dues", "ডিলার ও তাদের বাকি"]] },
+  { key: "restaurant", head: ["Order at the table, *already in the kitchen*", "অর্ডার টেবিলে, *সাথে সাথে কিচেনে*"], ticks: [["Orders from the phone", "ফোন দিয়েই অর্ডার"], ["A screen for the cook", "শেফের জন্য কিচেন স্ক্রিন"], ["Split the bill", "বিল ভাগ করা যায়"]] },
+  { key: "hotel", head: ["Which room is free? *One look.*", "কোন রুম খালি, *এক নজরে*"], ticks: [["Book on the calendar", "ক্যালেন্ডারে বুকিং"], ["No double booking", "এক রুম দুইজনকে নয়"], ["Food goes to the room bill", "খাবারের বিল রুমের বিলে"]] },
+  { key: "project", head: ["Who does what, *on one board*", "কে কী করছে, *সব এক বোর্ডে*"], ticks: [["A person and date per task", "প্রতি কাজের লোক ও তারিখ"], ["Late work shows early", "দেরি হলে আগেই দেখাবে"], ["Files stay with the task", "ফাইল কাজের সাথেই থাকে"]] },
+  { key: "helpdesk", head: ["*No complaint* gets lost", "একটা অভিযোগও *হারাবে না*"], ticks: [["A number for each complaint", "প্রতি অভিযোগের নম্বর"], ["Time limits", "উত্তরের সময় বাঁধা"], ["Customers follow it by link", "কাস্টমার লিংকে দেখতে পারে"]] },
+  { key: "fleet", head: ["Know *before the papers end*", "গাড়ির কাগজ শেষের *আগেই জানুন*"], ticks: [["Fitness, tax token, insurance", "ফিটনেস, ট্যাক্স টোকেন, বিমা"], ["Fuel and service cost", "তেল ও সার্ভিসের খরচ"], ["Repair list for machines", "মেশিন মেরামতের তালিকা"]] },
+  { key: "agents", to: "ai-agents", name: ["AI agents", "AI এজেন্ট"], icon: "headset", head: ["AI *picks up* your phone", "কাস্টমারের ফোন *ধরবে AI*"], ticks: [["Talks and takes the order", "কথা বলে অর্ডার নেয়"], ["Looks at your stock", "স্টক দেখে উত্তর দেয়"], ["Passes the call to you", "দরকারে কল আপনাকে দেয়"]] },
+  { key: "web", to: "websites", name: ["Websites and online shops", "ওয়েবসাইট ও অনলাইন শপ"], icon: "globe", head: ["Open your *shop online*", "অনলাইনে *দোকান খুলুন*"], ticks: [["Quick on a phone", "ফোনে দ্রুত খোলে"], ["Basket and payment", "কার্ট ও পেমেন্ট"], ["Orders go into your ERP", "অর্ডার সরাসরি ERP-তে"]] },
+];
+export const adOf = (key: string) => ADS.find((a) => a.key === key || a.to === key);
+export const adName = (a: Ad) => t(a.name ?? nameOf(a.key)!.name);
+export const adIcon = (a: Ad) => a.icon ?? nameOf(a.key)!.icon;

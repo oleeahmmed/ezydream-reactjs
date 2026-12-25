@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { STORY } from "./content";
+import { t } from "./lang";
 import { calm, Dots, screen } from "./shared";
 
 /** One sale goes through the company. The page stands still while the screens come out of the depth, one after the other, as you scroll. */
@@ -21,7 +22,7 @@ export function Theatre() {
     <section className="theatre" ref={box}>
       <div className="still">
         <div className="wrap">
-          <div className="tell"><h2>Sell one thing, and the whole company knows</h2><ol>{STORY.map((s, i) => <li key={s.key} className={i === at ? "on" : ""}><button onClick={() => jump(i)}>{s.name}</button><p>{s.text}</p></li>)}</ol></div>
+          <div className="tell"><h2>{t("Sell one thing, and the whole company knows", "একটা বিক্রি হলেই পুরো কোম্পানি জেনে যায়")}</h2><ol>{STORY.map((s, i) => <li key={s.key} className={i === at ? "on" : ""}><button onClick={() => jump(i)}>{t(s.name)}</button><p>{t(s.text)}</p></li>)}</ol></div>
           <div className="deck" ref={deck} aria-hidden>{STORY.map((s, i) => <div key={s.key} style={{ "--d": i } as React.CSSProperties}><Dots /><img {...screen(s.key, 1)} sizes="(max-width: 760px) 640px, 800px" width="1440" height="900" alt="" loading="lazy" decoding="async" />{i === STORY.length - 1 && <img className="phone" src="/sys/erp-m-420.webp" width="420" height="909" alt="" loading="lazy" />}</div>)}</div>
         </div>
       </div>

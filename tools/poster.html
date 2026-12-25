@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8" />
+<!-- Only for making the pictures in public/share and social. It is not part of the website. Open /tools/poster.html?key=pos&tall=1 while "npm run dev" runs. -->
+<style>
+  body { margin: 0; } .sheet-tall { width: 1080px; height: 1350px; } .sheet-wide { width: 1200px; height: 630px; } .ad { height: 100%; border-radius: 0 !important; }
+  .own { display: flex; align-items: center; gap: 14px; font-weight: 700; } .own img { width: auto !important; height: 1.5em; margin: 0 !important; }
+  .band { position: relative; background: #fff; color: #1a1d21; } .sheet-tall .in > img { flex: 1 1 0; min-height: 0; object-fit: contain; object-position: 50% 60%; } .sheet-tall h3 { font-size: 92px; } .sheet-tall .what li { font-size: 46px; } .sheet-tall .what p { font-size: 42px; }
+  .sheet-tall .band { display: flex; justify-content: space-between; align-items: center; padding: 30px 56px; font-size: 32px; } .sheet-tall .own { font-size: 46px; } .sheet-tall .band > div { display: grid; gap: 4px; } .sheet-tall b { display: flex; align-items: center; gap: 14px; padding: 16px 30px 16px 22px; border-radius: 60px; background: #0e6b3b; color: #fff; font-size: 46px; font-weight: 700; }
+  .sheet-wide h3 { font-size: 53px !important; } .sheet-wide .what li, .sheet-wide .what p { font-size: 29px !important; } .sheet-wide .ad .in { grid-template-columns: 47% 53%; } .sheet-wide .band { align-self: end; justify-self: start; display: flex; align-items: center; gap: 22px; margin: 0 0 46px 53px; white-space: nowrap; padding: 12px 24px 12px 18px; border-radius: 12px; font-size: 26px; font-weight: 600; } .sheet-wide .band > span:last-child { color: #1d5fd0; }
+</style>
+<div id="root"></div>
+<script type="module" src="/tools/poster.tsx"></script>
+</html>
