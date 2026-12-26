@@ -1,6 +1,6 @@
 # EzyDream website
 
-React 19, TypeScript, Vite and three.js. 51 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, one for each of the 19 systems, one for each of 17 kinds of business (such as `/for-shop`), and why, software, demo, pricing, ai-agents, websites, clients, about, contact, faq, support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
+React 19, TypeScript, Vite and three.js. 53 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, one for each of the 19 systems, one for each of 19 kinds of business (such as `/for-shop`), and why, software, demo, pricing, ai-agents, websites, clients, about, contact, faq, support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
 
 ```
 npm install

@@ -23,7 +23,7 @@ const SYSTEMS: Record<string, string> = {
   inventory: "stock inventory warehouse godown gudam purchase স্টক গুদাম মজুদ মাল কেনাকাটা পারচেজ", production: "production factory manufacturing bom প্রোডাকশন ফ্যাক্টরি কারখানা উৎপাদন",
   crm: "crm sales lead customer quotation wholesale সেলস কাস্টমার কোটেশন পাইকারি", project: "project task kanban প্রজেক্ট টাস্ক", helpdesk: "helpdesk ticket complaint অভিযোগ টিকেট", fleet: "vehicle car truck fleet repair গাড়ি ট্রাক মেরামত", erp: "erp software company group ইআরপি কোম্পানি সফটওয়্যার",
 };
-const PRICE: W = ["Small software starts at Tk 500 or Tk 1,000 a month, a large ERP at Tk 20,000. More people, branches or parts cost a bit more. You get the whole price in writing.", "ছোট সফটওয়্যার মাসে ৫০০ বা ১,০০০ টাকা থেকে, বড় ERP ২০,০০০ টাকা থেকে শুরু। ইউজার, শাখা বা মডিউল বেশি হলে একটু বাড়ে। পুরো দাম লিখে জানাব।"];
+const PRICE: W = ["Small software starts at Tk 500 a month, a large ERP at Tk 20,000. More people, branches or parts cost a bit more. You get the whole price in writing.", "ছোট সফটওয়্যার মাসে ৫০০ টাকা থেকে, বড় ERP ২০,০০০ টাকা থেকে শুরু। ইউজার, শাখা বা মডিউল বেশি হলে একটু বাড়ে। পুরো দাম লিখে জানাব।"];
 const ALL: { words: string; say: W; link?: [string, W]; human?: boolean }[] = [
   { words: "price cost dam taka koto rate charge fee monthly package দাম খরচ টাকা কত প্যাকেজ মূল্য", say: PRICE, link: ["pricing", ["See the prices", "সব দাম দেখুন"]] },
   { words: "garment garments গার্মেন্টস গার্মেন্ট poshak পোশাক textile টেক্সটাইল", say: ["We make ERP for garment factories. Tell us how many lines and people you have, and we show you how it fits.", "আমরা গার্মেন্টস ফ্যাক্টরির ERP বানাই। কয়টা লাইন আর কত মানুষ বলুন, আপনার কাজের সাথে কীভাবে মেলে দেখাব।"], human: true },

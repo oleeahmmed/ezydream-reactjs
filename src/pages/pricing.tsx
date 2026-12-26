@@ -3,7 +3,7 @@ import { Icon } from "../icons";
 import { Offer } from "../offer";
 import { Steps } from "../parts";
 import { NAMES } from "../names";
-import { LARGE, MIDDLE, SMALL, startOf, taka } from "../price";
+import { LARGE, SMALL, startOf, taka } from "../price";
 import { chat, Head, hello } from "../shared";
 import { Fit, InWriting } from "../talk";
 
@@ -14,8 +14,7 @@ const MAKES: [W, W, W][] = [
   [["How much old data we bring", "পুরোনো ডেটা কতটা আনব"], ["A list of products", "পণ্যের একটা তালিকা"], ["Years of bills and dues", "কয়েক বছরের বিল ও বাকি"]],
 ];
 const PLANS: { from: number; icon: string; name: W; text: W; grows: W }[] = [
-  { from: SMALL, icon: "store", name: ["Small software", "ছোট সফটওয়্যার"], text: ["For one shop or a small team that wants to do one thing well.", "এক দোকান বা ছোট টিমের জন্য, একটা কাজ ঠিকমতো চলবে।"], grows: ["A bit more with more people", "ইউজার বাড়লে একটু বেশি"] },
-  { from: MIDDLE, icon: "buildings", name: ["For your kind of business", "ব্যবসা ধরে বানানো"], text: ["Made for one kind of business, with everything it needs each day.", "এক এক ব্যবসার জন্য বানানো, রোজকার সব কাজ এক জায়গায়।"], grows: ["A bit more with more people and branches", "ইউজার ও শাখা বাড়লে একটু বেশি"] },
+  { from: SMALL, icon: "store", name: ["For your kind of business", "আপনার ব্যবসার সফটওয়্যার"], text: ["Made for one kind of business, with everything it needs each day.", "এক এক ব্যবসার জন্য বানানো, রোজকার সব কাজ এক জায়গায়।"], grows: ["A bit more with more people and branches", "ইউজার ও শাখা বাড়লে একটু বেশি"] },
   { from: LARGE, icon: "chart", name: ["Large software", "বড় সফটওয়্যার"], text: ["For a whole company: sales, stock, factory, accounts and staff together.", "পুরো কোম্পানির জন্য: বিক্রি, স্টক, ফ্যাক্টরি, হিসাব আর কর্মী একসাথে।"], grows: ["By the size of the business, the people and the parts", "ব্যবসার আকার, ইউজার আর মডিউল অনুযায়ী"] },
 ];
 const Plans = () => (

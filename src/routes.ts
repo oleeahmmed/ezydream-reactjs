@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { BUYERS, buyerOf } from "./buyers";
+import { BUYERS, buyerOf, pageOf } from "./buyers";
 import type { W } from "./lang";
 import { nameOf, NAMES } from "./names";
 
@@ -18,11 +18,11 @@ export const ROUTES: Record<string, { title: W; text: W; art?: string; load: () 
   terms: { title: ["Terms and conditions | EzyDream", "শর্তাবলি | EzyDream"], text: ["The rules for this website, the live demo and our work.", "এই ওয়েবসাইট, ডেমো ও আমাদের কাজের নিয়ম।"], load: () => import("./pages/terms") },
   privacy: { title: ["Privacy | EzyDream", "গোপনীয়তা | EzyDream"], text: ["What we know about you when you use this website, and what we do with it.", "এই ওয়েবসাইট ব্যবহার করলে আমরা আপনার কী জানি, আর তা দিয়ে কী করি।"], load: () => import("./pages/privacy") },
   refund: { title: ["Refund and cancelling | EzyDream", "টাকা ফেরত ও বাতিল | EzyDream"], text: ["What happens when you change your mind, before and after the work has started.", "কাজ শুরুর আগে বা পরে মত বদলালে কী হবে।"], load: () => import("./pages/refund") },
-  pricing: { title: ["Prices from Tk 500 a month | EzyDream", "দাম মাসে ৫০০ টাকা থেকে | EzyDream"], text: ["Shop, pharmacy, school or dealer software from Tk 500 or Tk 1,000 a month, an ERP from Tk 20,000. You get your price in writing.", "দোকান, ফার্মেসি, স্কুল বা ডিলারের সফটওয়্যার মাসে ৫০০ বা ১,০০০ টাকা থেকে, ERP ২০,০০০ টাকা থেকে। দাম লিখে জানাব।"], load: () => import("./pages/pricing") },
+  pricing: { title: ["Prices from Tk 500 a month | EzyDream", "দাম মাসে ৫০০ টাকা থেকে | EzyDream"], text: ["Shop, pharmacy, school or dealer software from Tk 500 a month, an ERP from Tk 20,000. You get your price in writing.", "দোকান, ফার্মেসি, স্কুল বা ডিলারের সফটওয়্যার মাসে ৫০০ টাকা থেকে, ERP ২০,০০০ টাকা থেকে। দাম লিখে জানাব।"], load: () => import("./pages/pricing") },
   faq: { title: ["Questions and answers | EzyDream", "প্রশ্ন ও উত্তর | EzyDream"], text: ["Price, time, training, internet, data and support: short answers.", "দাম, সময়, ট্রেনিং, নেট, ডেটা ও সাপোর্ট নিয়ে সোজা উত্তর।"], load: () => import("./pages/faq") },
   support: { title: ["Support | EzyDream", "সাপোর্ট | EzyDream"], text: ["How to reach us when something does not work, and what to write.", "কিছু কাজ না করলে কীভাবে জানাবেন, কী লিখবেন।"], load: () => import("./pages/support") },
   ...Object.fromEntries(NAMES.map((s) => [s.key, { title: [`${s.name[0]} software in Bangladesh | EzyDream`, `${s.name[1]} সফটওয়্যার | EzyDream`] as W, text: [`${s.line[0]}. Take only the features you need, we build what is missing. Free demo.`, `${s.line[1]}। যতটুকু দরকার ততটুকুই নিন, যা নেই বানিয়ে দেব। ফ্রি ডেমো চালিয়ে দেখুন।`] as W, art: s.key, load: () => import("./pages/system") }])),
-  ...Object.fromEntries(BUYERS.map((b) => [`for-${b.key}`, { title: [`Software for: ${b.name[0]} | EzyDream`, `${b.name[1]}: আপনার সফটওয়্যার | EzyDream`] as W, text: b.text, art: b.use[0], load: () => import("./pages/buyer") }])),
+  ...Object.fromEntries(BUYERS.filter((b) => !b.to).map((b) => [pageOf(b), { title: [`Software for: ${b.name[0]} | EzyDream`, `${b.name[1]}: আপনার সফটওয়্যার | EzyDream`] as W, text: b.text, art: b.use[0], load: () => import("./pages/buyer") }])),
 };
 /** /en/crm is the page "crm" in English. */
 export const isEnglish = (path: string) => /^\/en(\/|\.html|$)/.test(path);

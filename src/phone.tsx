@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { BUYERS, buyerOf } from "./buyers";
+import { BUYERS, buyerOf, pageOf } from "./buyers";
 import { Icon } from "./icons";
-import { t, to, type W } from "./lang";
+import { num, t, to, type W } from "./lang";
 import { ADS, adIcon, adName, demoLink, nameOf, type Ad } from "./names";
 import { fromText, startOf } from "./price";
 import { art, calm, Mark } from "./shared";
@@ -11,20 +11,20 @@ import { art, calm, Mark } from "./shared";
 
 /** The first screen: tap your business, and the card below is about you. Swiping the cards does the same. */
 export function Finder() {
-  const track = useRef<HTMLDivElement>(null), chips = useRef<HTMLDivElement>(null), [at, set] = useState(0);
+  const track = useRef<HTMLDivElement>(null), chips = useRef<HTMLDivElement>(null), [at, set] = useState(0), [all, open] = useState(false);
   const slide = (box: HTMLElement, e: HTMLElement) => box.scrollTo({ left: e.offsetLeft - (box.clientWidth - e.offsetWidth) / 2, behavior: calm() ? "auto" : "smooth" });
-  const pick = (i: number) => slide(track.current!, track.current!.children[i] as HTMLElement);
+  const pick = (i: number) => { open(false); slide(track.current!, track.current!.children[i] as HTMLElement); };
   const moved = () => { const b = track.current!, mid = b.scrollLeft + b.clientWidth / 2, i = [...b.children].findIndex((e) => { const c = e as HTMLElement; return c.offsetLeft + c.offsetWidth + 6 > mid; }); if (i >= 0 && i !== at) { set(i); slide(chips.current!, chips.current!.children[i] as HTMLElement); } };
   return (
     <section className="finder only-m" aria-labelledby="finder">
-      <h2 id="finder">{t("What do you do?", "আপনি কী করেন?")}</h2>
-      <div className="chips" ref={chips}>{BUYERS.map((b, i) => <button key={b.key} aria-pressed={i === at} onClick={() => pick(i)}><i><Icon name={b.icon} size={26} /></i>{t(b.name)}</button>)}</div>
+      <div className="ask-who"><h2 id="finder">{t("What do you do?", "আপনি কী করেন?")}</h2><button aria-expanded={all} onClick={() => open(!all)}>{all ? t("Show less", "কম দেখান") : t(`See all ${BUYERS.length}`, `সব ${num(BUYERS.length)}টা দেখুন`)}<Icon name="down" size={14} weight="bold" /></button></div>
+      <div className={all ? "chips all" : "chips"} ref={chips}>{BUYERS.map((b, i) => <button key={b.key} aria-pressed={i === at} onClick={() => pick(i)}><i><Icon name={b.icon} size={26} /></i>{t(b.name)}</button>)}</div>
       <div className="track" ref={track} onScroll={moved}>{BUYERS.map((b) => (
         <article key={b.key}>
           <p>{t(b.says)}?</p>
-          <h3><a href={to(`for-${b.key}`)}><Mark text={b.title} /></a></h3>
+          <h3><a href={to(pageOf(b))}><Mark text={b.title} /></a></h3>
           <img {...art(b.use[0]!)} sizes="86vw" alt="" loading="lazy" decoding="async" />
-          <div><a className="btn gold" href={demoLink(b.use[0]!)} target="_blank" rel="noreferrer"><Icon name="play" size={17} weight="bold" />{t("Open the free demo", "ফ্রি ডেমো দেখুন")}</a><span>{t("More", "বিস্তারিত")}<Icon name="right" size={16} /></span></div>
+          <div>{nameOf(b.use[0]!) ? <a className="btn gold" href={demoLink(b.use[0]!)} target="_blank" rel="noreferrer"><Icon name="play" size={17} weight="bold" />{t("Open the free demo", "ফ্রি ডেমো দেখুন")}</a> : <a className="btn gold" href={to(pageOf(b))}>{t("See how it looks", "কেমন হবে দেখুন")}</a>}<span>{t("More", "বিস্তারিত")}<Icon name="right" size={16} /></span></div>
         </article>
       ))}</div>
     </section>

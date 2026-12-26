@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Ask } from "./ask";
-import { BUYERS, buyerOf } from "./buyers";
+import { BUYERS, buyerOf, pageOf } from "./buyers";
 import { CONTACT } from "./content";
 import { Icon } from "./icons";
 import { isBn, other, t, to, type W } from "./lang";
@@ -33,7 +33,7 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
           <div>
             {menu("who", t("Your business", "আপনার ব্যবসা"), !!buyerOf(at))}
             {menu("soft", t("Software", "সফটওয়্যার"), at === "software" || !!nameOf(at))}
-            <div className="drop" id="who" hidden={drop !== "who"}><div className="cols">{BUYERS.map((b) => <a key={b.key} href={to(`for-${b.key}`)} aria-current={at === `for-${b.key}` ? "page" : undefined}><Icon name={b.icon} size={20} /><span><b>{t(b.name)}</b>{t(b.says)}</span></a>)}</div></div>
+            <div className="drop" id="who" hidden={drop !== "who"}><div className="cols">{BUYERS.map((b) => <a key={b.key} href={to(pageOf(b))} aria-current={at === pageOf(b) ? "page" : undefined}><Icon name={b.icon} size={20} /><span><b>{t(b.name)}</b>{t(b.says)}</span></a>)}</div></div>
             <div className="drop" id="soft" hidden={drop !== "soft"}>
               <div className="cols">{NAMES.map((s) => <a key={s.key} href={to(s.key)} aria-current={s.key === at ? "page" : undefined}><Icon name={s.icon} size={20} /><span><b>{t(s.name)}</b>{t(s.line)}</span></a>)}</div>
               <p><span>{t("Each one has a live demo. You need no account.", "সবগুলোর লাইভ ডেমো আছে। অ্যাকাউন্ট লাগে না।")}</span><a href={to("software")}>{t("See all software", "সব সফটওয়্যার দেখুন")}<Icon name="right" size={14} /></a></p>
@@ -54,7 +54,7 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
         <div>
           <p className="grip only-m"><b>{t("Menu", "মেনু")}</b><button onClick={() => set(false)} aria-label={t("Close the menu", "মেনু বন্ধ করুন")}><Icon name="x" size={20} /></button></p>
           <h2>{t("Your business", "আপনার ব্যবসা")}</h2>
-          <div className="rows two">{BUYERS.map((b) => <a key={b.key} href={to(`for-${b.key}`)} aria-current={at === `for-${b.key}` ? "page" : undefined}><Icon name={b.icon} size={20} />{t(b.name)}</a>)}</div>
+          <div className="rows two">{BUYERS.map((b) => <a key={b.key} href={to(pageOf(b))} aria-current={at === pageOf(b) ? "page" : undefined}><Icon name={b.icon} size={20} />{t(b.name)}</a>)}</div>
           <h2>{t("Software", "সফটওয়্যার")}</h2>
           <Launcher at={at} />
           <h2>EzyDream</h2>

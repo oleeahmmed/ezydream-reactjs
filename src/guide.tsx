@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { BUYERS } from "./buyers";
+import { BUYERS, pageOf } from "./buyers";
 import { Icon } from "./icons";
 import { t, to } from "./lang";
-import { adName, adOf, demoLink } from "./names";
+import { adName, adOf, demoLink, nameOf } from "./names";
 import { art, ask, chat, Mark } from "./shared";
 
 /** The first thing under the opening on a computer. The visitor says who they are and ticks what hurts, and gets the software that solves it.
@@ -25,11 +25,11 @@ export function Guide() {
             <ul>{b.pairs.map(([bad, good], i) => <li key={bad[0]} className={ticks.includes(i) ? "on" : ""}><label><input type="checkbox" checked={ticks.includes(i)} onChange={() => flip(i)} /><i><Icon name="tick" size={14} weight="bold" /></i><span>{t(bad)}</span></label><div aria-live="polite">{ticks.includes(i) && <p>{t(good)}</p>}</div></li>)}</ul>
           </div>
           <div className="yours">
-            <a href={to(`for-${b.key}`)} aria-label={t(b.name)}><img {...art(main)} sizes="460px" alt="" decoding="async" /></a>
+            <a href={to(pageOf(b))} aria-label={t(b.name)}><img {...art(main)} sizes="460px" alt="" decoding="async" /></a>
             <b>{t("For you:", "আপনার জন্য:")} {name}</b>
-            <a className="btn big gold" href={demoLink(main)} target="_blank" rel="noreferrer"><Icon name="play" size={18} weight="bold" />{t("Try it now, free", "এখনই চালিয়ে দেখুন")}</a>
-            <span>{t("It opens by itself. No account, no password.", "নিজে থেকেই খুলবে। অ্যাকাউন্ট বা পাসওয়ার্ড লাগবে না।")}</span>
-            <div><a href={chat(message)} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={18} weight="bold" />{ticks.length ? t("Send my problems", "আমার সমস্যাগুলো পাঠান") : t("Ask on WhatsApp", "WhatsApp করুন")}</a><a href={to(`for-${b.key}`)}>{t("Read more", "বিস্তারিত")}<Icon name="right" size={15} /></a></div>
+            {nameOf(main) ? <><a className="btn big gold" href={demoLink(main)} target="_blank" rel="noreferrer"><Icon name="play" size={18} weight="bold" />{t("Try it now, free", "এখনই চালিয়ে দেখুন")}</a>
+            <span>{t("It opens by itself. No account, no password.", "নিজে থেকেই খুলবে। অ্যাকাউন্ট বা পাসওয়ার্ড লাগবে না।")}</span></> : <a className="btn big gold" href={to(pageOf(b))}>{t("See how it looks", "কেমন হবে দেখুন")}<Icon name="right" size={18} weight="bold" /></a>}
+            <div><a href={chat(message)} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={18} weight="bold" />{ticks.length ? t("Send my problems", "আমার সমস্যাগুলো পাঠান") : t("Ask on WhatsApp", "WhatsApp করুন")}</a><a href={to(pageOf(b))}>{t("Read more", "বিস্তারিত")}<Icon name="right" size={15} /></a></div>
           </div>
         </div>
       </div></div>
