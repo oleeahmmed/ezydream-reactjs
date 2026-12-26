@@ -126,6 +126,23 @@ const bike = () => {
   return all(wheel(-0.78), wheel(0.78), bar(0.78, 0.45, 0.5, 1.2, 0.12, 0.035, C.grey), bar(0.78, 0.45, 0.5, 1.2, -0.12, 0.035, C.grey), bar(-0.78, 0.45, -0.1, 0.5, 0.1), bar(-0.78, 0.45, -0.1, 0.5, -0.1), bar(-0.7, 0.5, -0.5, 0.92, 0.12, 0.03, C.orange), bar(-0.7, 0.5, -0.5, 0.92, -0.12, 0.03, C.orange), bar(-0.1, 0.5, 0.52, 1.05, 0, 0.05), at(box(0.42, 0.36, 0.28, C.grey, 0.07, 0.3, 0.6), 0.05, 0.52, 0), at(tank, 0.18, 1.02, 0, 0, 0, PI / 2 - 0.12), at(box(0.72, 0.12, 0.26, C.ink, 0.06, 0.8), -0.42, 0.98, 0, 0, 0, -0.06), at(box(0.3, 0.1, 0.2, C.blue, 0.04, 0.25), -0.82, 1.02, 0, 0, 0, -0.35), at(tube(0.028, 0.028, 0.72, C.ink), 0.46, 1.26, 0, 0, PI / 2), at(ball(0.13, C.white, 0.15), 0.62, 1.1, 0), at(tube(0.05, 0.065, 0.75, C.grey, 0.2, 0.85), -0.4, 0.36, 0.17, 0, 0, PI / 2 - 0.08), at(box(0.42, 0.04, 0.2, C.blue, 0.02), 0.78, 0.94, 0, 0, 0, -0.15));
 };
 
+const shirt = (color: string) => {
+  const s = new T.Shape(); s.moveTo(-0.2, 0.62); for (const [x, y] of [[-0.42, 0.56], [-0.78, 0.2], [-0.56, 0.02], [-0.4, 0.16], [-0.4, -0.62], [0.4, -0.62], [0.4, 0.16], [0.56, 0.02], [0.78, 0.2], [0.42, 0.56], [0.2, 0.62]] as const) s.lineTo(x, y); s.quadraticCurveTo(0, 0.4, -0.2, 0.62);
+  return all(cut(s, 0.1, color, 0.035, 0.8), at(box(0.04, 0.3, 0.03, C.white, 0.01), 0, -0.02, 0.09), at(ring(0.1, 0.018, C.ink, PI * 1.3, 0.3, 0.6), 0.03, 0.86, 0, 0, 0, -0.5), at(tube(0.016, 0.016, 0.22, C.ink, 0.3, 0.6), 0, 0.68, 0), at(box(0.2, 0.13, 0.03, C.white, 0.01), 0.3, 0.02, 0.1, 0, 0, 0.12));
+};
+const shoe = (color: string) => {
+  const s = new T.Shape(); s.moveTo(-0.62, 0.12); s.lineTo(-0.64, 0.56); s.quadraticCurveTo(-0.44, 0.44, -0.24, 0.58); s.quadraticCurveTo(0.02, 0.3, 0.42, 0.28); s.quadraticCurveTo(0.7, 0.25, 0.68, 0.12); s.lineTo(-0.62, 0.12);
+  return all(cut(s, 0.3, color, 0.05, 0.5), at(box(1.42, 0.13, 0.44, C.white, 0.06, 0.5), 0.02, 0.08, 0), ...[0, 1, 2].map((i) => at(box(0.05, 0.03, 0.3, C.white, 0.012), -0.12 + i * 0.13, 0.52 - i * 0.075, 0, 0, 0, -0.6)));
+};
+const bottle = () => {
+  const t = drawn(420, 240, (c) => { c.fillStyle = "#fff"; c.fillRect(0, 0, 420, 240); c.fillStyle = "#1d5fd0"; c.fillRect(0, 0, 420, 54); c.fillStyle = "#2fa866"; c.fillRect(186, 92, 48, 116); c.fillRect(152, 126, 116, 48); });
+  const label = new T.Mesh(new T.CylinderGeometry(0.405, 0.405, 0.56, 56, 1, true, -PI / 2.6, PI / 1.3), new T.MeshStandardMaterial({ map: t, roughness: 0.6 }));
+  return all(at(tube(0.4, 0.4, 0.9, "#d8872d", 0.2), 0, 0.45, 0), at(label, 0, 0.45, 0), at(tube(0.26, 0.36, 0.12, "#d8872d", 0.2), 0, 0.95, 0), at(tube(0.32, 0.32, 0.24, C.white, 0.4), 0, 1.1, 0));
+};
+const capsule = (a: string, b: string) => { const half = (color: string, up: number) => { const m = new T.Mesh(new T.CapsuleGeometry(0.15, 0.24, 12, 32), mat(color, 0.25)); m.scale.set(up > 0 ? 1.02 : 1, 1, up > 0 ? 1.02 : 1); return at(m, 0, up * 0.11, 0); }; return all(half(a, 1), half(b, -1)); };
+const strip = () => { const g = all(box(0.72, 1.2, 0.04, "#cfd8e4", 0.03, 0.25, 0.7)); for (let y = 0; y < 5; y++) for (let x = 0; x < 2; x++) { const p = ball(0.11, y === 4 && x ? "#aeb9c8" : C.white, 0.3); p.scale.set(1, 0.82, 0.55); g.add(at(p, (x - 0.5) * 0.34, 0.44 - y * 0.22, 0.03)); } return g; };
+const pin = (color = C.red) => all(at(ball(0.34, color, 0.3), 0, 0.72, 0), at(tube(0.29, 0.01, 0.56, color, 0.3), 0, 0.29, 0), at(ball(0.14, C.white, 0.4), 0, 0.76, 0.24));
+
 /** What stands around the two screens, and how far it floats up and down. The laptop is at 0, the phone right in front of it. */
 type Thing = [T.Object3D, number?];
 const SETS: Record<string, () => Thing[]> = {
@@ -133,6 +150,9 @@ const SETS: Record<string, () => Thing[]> = {
   crm: () => [[at(talk(C.orange), -2.2, 1.95, 0.35, 0.4), 0.1], [at(talk(C.blue), 2.35, 2.25, -0.35, -0.35), 0.12], [at(bars(), -2.05, 0, 1, 0.45)], [at(coins(3, 0.26), -0.85, 0, 1.85)]],
   pos: () => [[at(scanner(), -2.05, 0, 1, 0.9)], [at(bag(), 2.75, 0, -0.2, -0.35)], [at(receipt(), -2.35, 1.85, 0.1, 0.45, 0, 0.14), 0.09], [at(coins(3, 0.26), -0.95, 0, 1.85)]],
   school: () => [[at(books(), -2.1, 0, 0.9, 0.42)], [at(cap(), -2.1, 0.6, 0.9, 0.3, 0, -0.06)], [at(marks(), 2.5, 1.95, -0.35, -0.38, 0, -0.07), 0.08], [at(pencil(), -2.75, 2.15, -0.1, 0, 0.2, -0.6), 0.1], [at(book(C.blue, 0.9, 0.2), 2.85, 0, -0.1, -0.5)]],
+  fashion: () => [[at(shirt(C.orange), -2.3, 1.85, 0.3, 0.42, 0, 0.05), 0.08], [at(shoe(C.blue), -1.95, 0, 1.2, 0.35)], [at(bag(C.blue), 2.8, 0, -0.2, -0.35)], [at(receipt(), 2.55, 2.1, -0.5, -0.38, 0, -0.1), 0.08]],
+  pharmacy: () => [[at(bottle(), -2.15, 0, 0.85, 0.35)], [at(strip(), 2.6, 1.75, -0.3, -0.4, 0, -0.16), 0.08], [at(capsule(C.red, C.white), -2.45, 1.95, 0.1, 0.3, 0, 0.7), 0.12], [at(capsule(C.blue, C.white), -1.1, 0.16, 1.75, 0.4, 0, PI / 2)], [at(carton(0.7), 2.85, 0, -0.1, -0.35)]],
+  distribution: () => [[at(van(), -2.05, 0, 0.95, 0.35)], [at(pin(), -2.35, 1.6, 0.2), 0.12], [at(carton(0.85), 2.8, 0, -0.2, -0.3)], [at(carton(0.6, "#e3ae72"), 2.75, 0.68, -0.2, 0.15)], [at(coins(3, 0.26), -0.7, 0, 1.95)]],
   build: () => [[at(cement(C.blue), -2.15, 0, 0.85, 0.35)], [at(cement(C.blue), -2.2, 0.33, 0.82, 0.25)], [at(cement(C.orange), -2.12, 0.66, 0.85, 0.42)], [at(rods(), -0.55, 0, 2.05, 0.12)], [at(bricks(), 2.85, 0, 0.05, -0.4)]],
   isp: () => [[at(router(), -2.05, 0, 1.05, 0.4)], [at(waves(), -2.2, 1.75, 0.4, 0.4), 0.09], [at(dish(), 2.8, 0, -0.2, -0.55)], [at(coins(3, 0.26), -0.85, 0, 1.85)]],
   showroom: () => [[at(bike(), -1.95, 0, 0.95, 0.42)], [at(fridge(), 2.75, 0, -0.35, -0.38)], [at(coin(0.26), -2.35, 2.15, 0.1, 0.4, 1.2, 0.3), 0.12]],

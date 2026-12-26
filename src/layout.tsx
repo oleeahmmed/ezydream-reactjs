@@ -46,7 +46,7 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
           </div>
         </nav>
         <Lang at={at} />
-        <a className="call-us" href={tel(CONTACT.phones[0]!)}><Icon name="phone" size={16} />{CONTACT.phones[0]}</a>
+        <p className="call-us"><span>{CONTACT.phones.map((p, i) => <a key={p} href={tel(p)}><b>{p}</b>{t(CONTACT.who[i]!)}</a>)}</span></p>
         <a className="btn main" href={to("contact")}>{t("Contact us", "যোগাযোগ")}</a>
         <button className="burger" aria-label={open ? t("Close the menu", "মেনু বন্ধ করুন") : t("Open the menu", "মেনু খুলুন")} aria-expanded={open} aria-controls="menu" onClick={() => set(!open)}><Icon name={open ? "x" : "list"} size={22} /></button>
       </div>
@@ -94,13 +94,13 @@ function Footer({ at }: { at: string }) {
       <div className="wrap">
         {!bare && <div className="ask">
           <div><h2>{t(LAST[at] ?? ["Tell us what you need. You get just that.", "কী দরকার বলুন, ঠিক সেটাই পাবেন"])}</h2><p>{t("Write or call. We show it with your own data, and that costs nothing.", "মেসেজ দিন বা ফোন করুন। আপনার নিজের তথ্য বসিয়ে দেখাব, কোনো টাকা লাগবে না।")}</p><Proof /></div>
-          <div className="row"><WhatsApp at={at} big /><a className="btn big clear" href={tel(CONTACT.phones[0]!)}><Icon name="phone" />{CONTACT.phones[0]}</a><a className="btn big clear" href={to(`contact${s ? `?need=${at}` : who ? `?for=${who.key}` : ""}`)}>{t("Ask us to call you", "আমাদের কল করতে বলুন")}</a></div>
+          <div className="row"><WhatsApp at={at} big />{CONTACT.phones.map((p, i) => <a key={p} className="btn big clear" href={tel(p)}><Icon name="phone" />{p}{i > 0 && <small>{t(CONTACT.who[i]!)}</small>}</a>)}<a className="btn big clear" href={to(`contact${s ? `?need=${at}` : who ? `?for=${who.key}` : ""}`)}>{t("Ask us to call you", "আমাদের কল করতে বলুন")}</a></div>
         </div>}
         <div className="columns">
           <div className="who"><Logo /><p>{t("Easy software, AI and websites for your business.", "আপনার ব্যবসার জন্য সহজ সফটওয়্যার, AI ও ওয়েবসাইট।")}</p><ul><li><Icon name="lifebuoy" />{t(CONTACT.help[0])}: {t(CONTACT.help[1])}</li><li><Icon name="pin" /><address>{t(CONTACT.street)}<br />{t(CONTACT.area)}</address></li>{CONTACT.hours.map(([d, h]) => <li key={d[0]}><Icon name="clock" />{t(d)}, {t(h)}</li>)}</ul></div>
           <nav aria-label={t("Software", "সফটওয়্যার")} className="far"><h3>{t("Software", "সফটওয়্যার")}</h3><div>{NAMES.map((n) => <a key={n.key} href={to(n.key)}>{t(n.name)}</a>)}</div></nav>
           <nav aria-label={t("Company", "কোম্পানি")} className="far"><h3>EzyDream</h3>{[...LINKS, ...MORE.filter(([k]) => !["terms", "refund", "privacy"].includes(k))].map(([k, name]) => <a key={k} href={to(k)}>{t(name)}</a>)}</nav>
-          <nav aria-label={t("Contact", "যোগাযোগ")} className="talk"><h3>{t("Talk to us", "কথা বলুন")}</h3>{CONTACT.phones.map((p) => <a key={p} href={tel(p)}><Icon name="phone" />{p}</a>)}<a href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp</a><a href={`mailto:${CONTACT.mail}`}><Icon name="mail" />{CONTACT.mail}</a><a href={`mailto:${CONTACT.support}`}><Icon name="lifebuoy" />{CONTACT.support}</a></nav>
+          <nav aria-label={t("Contact", "যোগাযোগ")} className="talk"><h3>{t("Talk to us", "কথা বলুন")}</h3>{CONTACT.phones.map((p, i) => <a key={p} href={tel(p)}><Icon name="phone" />{p}{i > 0 && ` (${t(CONTACT.who[i]!)})`}</a>)}<a href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp</a><a href={`mailto:${CONTACT.mail}`}><Icon name="mail" />{CONTACT.mail}</a><a href={`mailto:${CONTACT.support}`}><Icon name="lifebuoy" />{CONTACT.support}</a></nav>
         </div>
         <div className="last"><span>© {new Date().getFullYear()} EzyDream Limited, {t("Dhaka", "ঢাকা")}</span><nav aria-label={t("Rules", "নিয়ম")}><a className="only-m" href={to("about")}>{t("About us", "আমাদের কথা")}</a><a className="only-m" href={to("faq")}>{t("Questions", "প্রশ্ন ও উত্তর")}</a><a href={to("terms")}>{t("Terms and conditions", "শর্তাবলি")}</a><a href={to("refund")}>{t("Refund and cancelling", "টাকা ফেরত ও বাতিল")}</a><a href={to("privacy")}>{t("Privacy", "গোপনীয়তা")}</a><Lang at={at} /></nav></div>
       </div>

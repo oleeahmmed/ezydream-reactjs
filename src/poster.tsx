@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./icons";
 import { t, to } from "./lang";
 import { adIcon, adName, demoLink, nameOf, type Ad } from "./names";
+import { fromText, startOf } from "./price";
 import { art, Mark } from "./shared";
 
 export type Tone = "blue" | "sky" | "white";
@@ -14,7 +15,7 @@ export function Poster({ ad, tone, wide, foot }: { ad: Ad; tone: Tone; wide?: bo
       <div className="in">
         <div className="what"><p><Icon name={adIcon(ad)} size="1.5em" />{name}</p><h3><a href={to(ad.to ?? ad.key)}><Mark text={ad.head} /></a></h3><ul>{ad.ticks.map((x) => <li key={x[0]}><Icon name="tick" size="1.05em" weight="bold" />{t(x)}</li>)}</ul></div>
         <img {...art(ad.key)} sizes={wide ? "(max-width: 760px) 90vw, 620px" : "(max-width: 760px) 82vw, 400px"} alt="" loading={foot ? "eager" : "lazy"} decoding="async" />
-        {foot ?? <div className="foot">{demo && <a className="btn main" href={demoLink(ad.key)} target="_blank" rel="noreferrer" aria-label={t(`Open the demo: ${name}`, `ডেমো খুলুন: ${name}`)}><Icon name="play" size={15} weight="bold" />{t("Open the demo", "ডেমো খুলুন")}</a>}<span>{t("Read more", "বিস্তারিত")}<Icon name="right" size={15} /></span></div>}
+        {foot ?? <div className="foot">{demo && <a className="btn main" href={demoLink(ad.key)} target="_blank" rel="noreferrer" aria-label={t(`Open the demo: ${name}`, `ডেমো খুলুন: ${name}`)}><Icon name="play" size={15} weight="bold" />{t("Open the demo", "ডেমো খুলুন")}</a>}<span>{startOf(ad.key) ? t(fromText(startOf(ad.key))) : t("Read more", "বিস্তারিত")}<Icon name="right" size={15} /></span></div>}
       </div>
     </article>
   );

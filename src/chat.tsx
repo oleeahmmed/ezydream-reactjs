@@ -4,6 +4,7 @@ import { CHAT, CONTACT, QUESTIONS } from "./content";
 import { Icon } from "./icons";
 import { isBn, t, to, type W } from "./lang";
 import { demoLink, nameOf } from "./names";
+import { fromText, startOf } from "./price";
 import { chat, tel } from "./shared";
 
 /* The chat answers by itself with what is written here and in content.ts. It has no server and sends nothing: it looks for known words in the question.
@@ -13,18 +14,22 @@ interface Said { me?: boolean; text: string; /** A system: show its demo and pag
 /** Words that people write, in Bangla, in English and in Bangla with English letters. */
 const SYSTEMS: Record<string, string> = {
   school: "school madrasa madrasah college kindergarten student teacher guardian exam result admission স্কুল মাদ্রাসা মাদরাসা কলেজ কিন্ডারগার্টেন ছাত্র শিক্ষক অভিভাবক পরীক্ষা রেজাল্ট ভর্তি কোচিং coaching iskul",
-  pos: "pos shop dokan store supershop counter barcode retail pharmacy grocery দোকান সুপার কাউন্টার বারকোড ফার্মেসি মুদি",
+  pos: "pos shop dokan store supershop counter barcode retail grocery দোকান সুপার কাউন্টার বারকোড মুদি",
+  fashion: "fashion clothes cloth clothing shoe shoes boutique saree panjabi tailor size kapor juta shari kapod কাপড় কাপড় জুতা জুতো শাড়ি শাড়ি পাঞ্জাবি বুটিক দর্জি সাইজ ফ্যাশন", pharmacy: "pharmacy pharmacie medicine drug osudh oshudh farmesi generic expiry prescription ফার্মেসি ফার্মেসী ওষুধ ঔষধ মেয়াদ মেয়াদ প্রেসক্রিপশন জেনেরিক",
+  distribution: "dealer dealers distributor distribution sr dsr van route market paribeshok ডিলার ডিস্ট্রিবিউটর ডিস্ট্রিবিউশন এসআর পরিবেশক রুট মার্কেট",
   restaurant: "restaurant resturant cafe kitchen food রেস্টুরেন্ট ক্যাফে কিচেন হোটেলের খাবার খাবার", hotel: "hotel resort room booking হোটেল রিসোর্ট রুম বুকিং",
   build: "rod cement hardware brick sand tin tiles রড সিমেন্ট হার্ডওয়্যার হার্ডওয়্যার ইট বালু টিন টাইলস পাইপ", isp: "isp internet dish cable broadband mikrotik router ইন্টারনেট ডিশ ক্যাবল ব্রডব্যান্ড রাউটার আইএসপি", showroom: "showroom mobile phone electronics furniture bike motorcycle fridge kisti installment emi শোরুম মোবাইল ইলেকট্রনিক্স ফার্নিচার বাইক মোটরসাইকেল ফ্রিজ কিস্তি",
   hr: "hr hrm payroll salary attendance leave staff employee beton hajira chuti বেতন হাজিরা ছুটি কর্মী এইচআর", accounting: "account accounts accounting vat mushak hisab profit হিসাব ভ্যাট মূসক লাভ একাউন্ট অ্যাকাউন্ট",
   inventory: "stock inventory warehouse godown gudam purchase স্টক গুদাম মজুদ মাল কেনাকাটা পারচেজ", production: "production factory manufacturing bom প্রোডাকশন ফ্যাক্টরি কারখানা উৎপাদন",
-  crm: "crm sales lead customer quotation dealer wholesale সেলস কাস্টমার কোটেশন ডিলার পাইকারি", project: "project task kanban প্রজেক্ট টাস্ক", helpdesk: "helpdesk ticket complaint অভিযোগ টিকেট", fleet: "vehicle car truck fleet repair গাড়ি ট্রাক মেরামত", erp: "erp software company group ইআরপি কোম্পানি সফটওয়্যার",
+  crm: "crm sales lead customer quotation wholesale সেলস কাস্টমার কোটেশন পাইকারি", project: "project task kanban প্রজেক্ট টাস্ক", helpdesk: "helpdesk ticket complaint অভিযোগ টিকেট", fleet: "vehicle car truck fleet repair গাড়ি ট্রাক মেরামত", erp: "erp software company group ইআরপি কোম্পানি সফটওয়্যার",
 };
+const PRICE: W = ["Small software starts at Tk 500 or Tk 1,000 a month, a large ERP at Tk 20,000. More people, branches or parts cost a bit more. You get the whole price in writing.", "ছোট সফটওয়্যার মাসে ৫০০ বা ১,০০০ টাকা থেকে, বড় ERP ২০,০০০ টাকা থেকে শুরু। ইউজার, শাখা বা মডিউল বেশি হলে একটু বাড়ে। পুরো দাম লিখে জানাব।"];
 const ALL: { words: string; say: W; link?: [string, W]; human?: boolean }[] = [
-  { words: "price cost dam taka koto rate charge fee monthly package দাম খরচ টাকা কত প্যাকেজ মূল্য", say: ["You pay only for the parts you use. Pick them on the next page and you get the price in writing.", "যা চালাবেন শুধু তার দাম। পরের পাতায় বেছে দিন, দাম লিখে জানিয়ে দেব।"], link: ["pricing", ["Ask for a price", "দাম জেনে নিন"]] },
+  { words: "price cost dam taka koto rate charge fee monthly package দাম খরচ টাকা কত প্যাকেজ মূল্য", say: PRICE, link: ["pricing", ["See the prices", "সব দাম দেখুন"]] },
   { words: "garment garments গার্মেন্টস গার্মেন্ট poshak পোশাক textile টেক্সটাইল", say: ["We make ERP for garment factories. Tell us how many lines and people you have, and we show you how it fits.", "আমরা গার্মেন্টস ফ্যাক্টরির ERP বানাই। কয়টা লাইন আর কত মানুষ বলুন, আপনার কাজের সাথে কীভাবে মেলে দেখাব।"], human: true },
   { words: "demo try dekhte dekhao test ডেমো দেখতে দেখান চালিয়ে", say: ["Every system has a free demo. One click and you are in.", "সব সফটওয়্যারের ফ্রি ডেমো আছে। এক ক্লিকেই ঢুকে যাবেন।"], link: ["demo", ["Pick a demo", "ডেমো বেছে নিন"]] },
   { words: "address office where thikana kothay ঠিকানা অফিস কোথায় visit", say: [`${CONTACT.street[0]}, ${CONTACT.area[0]}. Call before you come.`, `${CONTACT.street[1]}, ${CONTACT.area[1]}। আসার আগে একটা ফোন দিন।`], link: ["contact", ["Open the map", "ম্যাপ দেখুন"]] },
+  { words: "open closed holiday friday saturday khola bondhodin chuti খোলা ছুটির শুক্রবার শনিবার", say: ["We are open 7 days a week, 9:00 to 18:00. Support by phone and WhatsApp is there day and night.", "সপ্তাহের ৭ দিনই খোলা, সকাল ৯টা থেকে সন্ধ্যা ৬টা। ফোন আর WhatsApp-এ সাপোর্ট দিনে-রাতে।"], link: ["contact", ["Phone and address", "ফোন ও ঠিকানা"]] },
   { words: "call phone number contact human person manush kotha ফোন নম্বর যোগাযোগ মানুষ কথা", say: ["You can talk to us right now.", "এখনই আমাদের সাথে কথা বলতে পারেন।"], human: true },
   { words: "facebook fraud fake cheat potarok bondho palabe company jachai why keno ফেসবুক প্রতারণা প্রতারক বন্ধ পালাবে উধাও যাচাই কেন", say: QUESTIONS.find((q) => q.q[0].startsWith("What if your company"))!.a, link: ["why", ["Check us first", "আগে যাচাই করুন"]] },
   { words: "missing feature add nei nai custom change customize modify bodlano ফিচার নেই যোগ কাস্টম কাস্টমাইজ বদলে বাড়তি", say: QUESTIONS.find((q) => q.q[0].startsWith("Something I need"))!.a, human: true }, { words: "guarantee warranty trust gurantee bissas গ্যারান্টি গ্যারান্টি ওয়ারেন্টি বিশ্বাস ভরসা", say: QUESTIONS.find((q) => q.q[0].startsWith("What do you guarantee"))!.a, link: ["refund", ["Read the rules", "নিয়মগুলো পড়ুন"]] },
@@ -44,7 +49,7 @@ function answer(text: string): Said {
   const [s, key] = best(Object.keys(SYSTEMS), (k) => SYSTEMS[k]!), [g, a] = best(ALL, (x) => x.words);
   if (!s && !g) return { text: t("I do not know that one. Our people do: send it on WhatsApp, the text is ready.", "এটা আমার জানা নেই, আমাদের মানুষ জানে। WhatsApp-এ পাঠান, লেখা তৈরি আছে।"), human: true };
   // "How much is the school software" gets the price, and the school next to it.
-  if (g >= s && g) return { text: t(a.say), ...(a.link ? { link: [a.link[0], t(a.link[1])] as [string, string] } : {}), ...(a.human ? { human: true } : {}), ...(s ? { show: key } : {}) };
+  if (g >= s && g) return { text: a.say === PRICE && s ? `${t(nameOf(key)!.name)}: ${t(fromText(startOf(key)))}${isBn() ? "।" : "."} ${t("The rest depends on people, branches and parts. You get it in writing.", "বাকিটা ইউজার, শাখা আর মডিউলের উপর। পুরো দাম লিখে জানাব।")}` : t(a.say), ...(a.link ? { link: [a.link[0], t(a.link[1])] as [string, string] } : {}), ...(a.human ? { human: true } : {}), ...(s ? { show: key } : {}) };
   return { text: t(`${nameOf(key)!.name[0]}: ${nameOf(key)!.line[0].toLowerCase()}. Open it and press every button.`, `"${nameOf(key)!.name[1]}" আপনার জন্য। ${nameOf(key)!.line[1]}। খুলে সব বাটন চেপে দেখুন।`), show: key };
 }
 const openNow = () => { const d = new Date(Date.now() + 6 * 36e5), h = CONTACT.open[d.getUTCDay()]; return !!h && d.getUTCHours() >= h[0] && d.getUTCHours() < h[1]; };

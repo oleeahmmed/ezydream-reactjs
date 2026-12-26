@@ -3,6 +3,7 @@ import { BUYERS, buyerOf } from "./buyers";
 import { Icon } from "./icons";
 import { t, to, type W } from "./lang";
 import { ADS, adIcon, adName, demoLink, nameOf, type Ad } from "./names";
+import { fromText, startOf } from "./price";
 import { art, calm, Mark } from "./shared";
 
 /* The website on a phone is an app of its own, like the ERP: one thing on each screen, everything within reach of the thumb.
@@ -36,7 +37,7 @@ export const Launcher = ({ at }: { at?: string }) => <ul className="launcher">{A
 /** Products under each other, as in a store for apps. With `open` the button starts the demo. */
 export const Rows = ({ ads, open }: { ads: Ad[]; open?: boolean }) => (
   <ul className="store only-m">{ads.map((a) => { const n = nameOf(a.key); return (
-    <li key={a.key}><a href={open ? demoLink(a.key) : to(a.to ?? a.key)} {...(open ? { target: "_blank", rel: "noreferrer" } : {})}><img {...art(a.key)} sizes="132px" alt="" loading="lazy" decoding="async" /><span><b>{adName(a)}</b>{n ? t(n.line) : t(a.ticks[0])}</span>{open ? <em>{t("Open", "খুলুন")}</em> : <Icon name="right" size={18} />}</a></li>
+    <li key={a.key}><a href={open ? demoLink(a.key) : to(a.to ?? a.key)} {...(open ? { target: "_blank", rel: "noreferrer" } : {})}><img {...art(a.key)} sizes="132px" alt="" loading="lazy" decoding="async" /><span><b>{adName(a)}</b>{n ? t(n.line) : t(a.ticks[0])}{n && <small>{t(fromText(startOf(a.key)))}</small>}</span>{open ? <em>{t("Open", "খুলুন")}</em> : <Icon name="right" size={18} />}</a></li>
   ); })}</ul>
 );
 

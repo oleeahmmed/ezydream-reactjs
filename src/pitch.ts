@@ -45,6 +45,33 @@ export const PITCHES: Record<string, Pitch> = {
     ],
     more: [["Your own approval steps", "নিজের নিয়মে অনুমোদনের ধাপ"], ["A report just as you draw it", "আপনার আঁকা ছকেই রিপোর্ট"], ["A link to software you already use", "এখনকার সফটওয়্যারের সাথে সংযোগ"], ["Your own forms and papers", "নিজের ফর্ম ও কাগজের নকশা"]],
   },
+  fashion: {
+    title: ["The shirt is there. *But is the size?*", "শার্ট তো আছে। *সাইজটা আছে?*"],
+    says: [
+      ["A customer likes a panjabi and asks for size 42. The boy goes to the store, looks for ten minutes and comes back without it. By then the customer is in the shop next door.", "কাস্টমারের পাঞ্জাবি পছন্দ, চাইলেন ৪২ সাইজ। দোকানের ছেলেটা গুদামে গিয়ে দশ মিনিট খুঁজে খালি হাতে ফিরল। ততক্ষণে কাস্টমার পাশের দোকানে।"],
+      ["An ordinary shop software says: 30 panjabis. It does not say that 20 of them are size 38.", "সাধারণ সফটওয়্যার বলে পাঞ্জাবি আছে ৩০টা। তার ২০টাই যে ৩৮ সাইজ, সেটা বলে না।"],
+      ["With ours you see the sizes and colours in one table. Each one has its own sticker, so the counter only scans. *And before Eid you know which size to buy more of.*", "আমাদেরটায় এক টেবিলে সব সাইজ আর রং। প্রতিটার আলাদা স্টিকার, কাউন্টারে শুধু স্ক্যান। *আর ঈদের আগেই জানবেন কোন সাইজ বেশি আনতে হবে।*"],
+    ],
+    more: [["Your shop on the internet", "অনলাইনেও আপনার দোকান"], ["Commission of each seller", "সেলসম্যানের কমিশন"], ["SMS when new goods arrive", "নতুন মাল এলে কাস্টমারকে SMS"], ["Your own design for the sticker", "নিজের ডিজাইনের স্টিকার"]],
+  },
+  pharmacy: {
+    title: ["You sell medicine. *Who watches the expiry?*", "ওষুধ বেচেন আপনি। *মেয়াদ দেখে কে?*"],
+    says: [
+      ["A pharmacy has thousands of medicines, and each box has another date. Nobody can keep that in mind, and nobody has the time to turn every box around.", "একটা ফার্মেসিতে হাজার হাজার ওষুধ, প্রতি বক্সের আলাদা তারিখ। এত কিছু মনে রাখা যায় না, প্রতিটা বক্স উল্টে দেখার সময়ও নেই।"],
+      ["So it is found when it is too late. The company does not take it back any more, and the loss is yours.", "তাই চোখে পড়ে যখন, তখন দেরি হয়ে গেছে। কোম্পানি আর ফেরত নেয় না, লোকসান আপনার।"],
+      ["Here you type the expiry once, when you buy. The batch that ends first is sold first, and you get a list of what has to go back. *An expired medicine does not go on a bill at all.*", "এখানে কেনার সময় একবার মেয়াদ লিখুন। যেটা আগে শেষ, সেটা আগে বিক্রি হয়, আর কোনটা ফেরত দেবেন তার তালিকা পাবেন। *মেয়াদ শেষ ওষুধ বিলেই উঠবে না।*"],
+    ],
+    more: [["Reminder for patients", "রোগীকে ওষুধ শেষের আগে মনে করানো"], ["Orders from home by phone", "বাসা থেকে ফোনে অর্ডার"], ["Bill by SMS", "SMS-এ বিল"], ["Discount card for customers", "কাস্টমারের ডিসকাউন্ট কার্ড"]],
+  },
+  distribution: {
+    title: ["Your goods are in the market. *Where is the money?*", "মাল মার্কেটে। *টাকা কোথায়?*"],
+    says: [
+      ["Five sales reps go out in the morning. In the evening you get five papers, two of them wet from the rain, and one rep who switched the phone off.", "সকালে পাঁচজন SR বের হলেন। সন্ধ্যায় হাতে পেলেন পাঁচটা কাগজ, দুইটা বৃষ্টিতে ভেজা, আর একজনের ফোন বন্ধ।"],
+      ["Then the van goes, some goods come back, some money is missing, and it takes until midnight to find out in which shop.", "এরপর গাড়ি গেল, কিছু মাল ফেরত এলো, কিছু টাকা কম। কোন দোকানে গরমিল, বের করতে রাত বারোটা।"],
+      ["With ours the order comes from the phone of the rep, the van gets its load sheet, and each shop is settled by itself. *You see at any time what every shop, every dealer and every rep still owes you.*", "আমাদেরটায় অর্ডার আসে SR-এর ফোন থেকে, গাড়ির লোড শিট তৈরি, আর প্রতি দোকানের হিসাব আলাদা মেলে। *কোন দোকান, কোন ডিলার, কোন SR-এর কাছে কত টাকা, যেকোনো সময় দেখবেন।*"],
+    ],
+    more: [["Sales reps live on a map", "ম্যাপে SR কোথায়, লাইভ"], ["Stock of each van", "প্রতি গাড়ির আলাদা স্টক"], ["Orders without internet", "নেট ছাড়া অর্ডার নেওয়া"], ["SMS to the shop with its due", "দোকানদারকে বাকির SMS"]],
+  },
   build: {
     title: ["The rod is sold. *Is the money in your hand?*", "রড তো বিক্রি হলো। *টাকা হাতে এলো?*"],
     says: [

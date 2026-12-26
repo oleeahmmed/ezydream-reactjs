@@ -3,6 +3,7 @@ import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
 import { adName, adOf } from "./names";
 import { ASKED, pitchOf, WORD } from "./pitch";
+import { fromText, startOf } from "./price";
 import { chat, Head, Mark } from "./shared";
 
 const go = (lines: string[]) => open(chat(lines.join("\n")), "_blank", "noopener");
@@ -41,6 +42,7 @@ export function Build({ at, has }: { at: string; has?: W[] }) {
           <h3>{t("Your list", "আপনার তালিকা")}</h3>
           <ul aria-live="polite">{take.map((x) => <li key={x[0]}><Icon name="tick" size={15} weight="bold" />{t(x)}</li>)}{add.map((x) => <li key={x[0]}><Icon name="wrench" size={15} />{t(x)}<em>{t("we build it", "বানিয়ে দেব")}</em></li>)}{note && <li><Icon name="wrench" size={15} /><span>{note}</span><em>{t("we talk about it", "কথা বলে নেব")}</em></li>}{!take.length && !add.length && !note && <li className="none">{t("Tick something on the list.", "তালিকা থেকে টিক দিন।")}</li>}</ul>
           {left > 0 && <p>{t(`You left out ${left}. They are not in your price.`, `${num(left)}টা বাদ দিয়েছেন। ওগুলোর দাম দিতে হবে না।`)}</p>}
+          {has && <p className="sum"><b>{t(fromText(startOf(at)))}</b><span>{t("More people or branches cost a bit more.", "ইউজার বা শাখা বেশি হলে একটু বাড়ে।")}</span></p>}
           <button className="btn big gold" type="submit"><Icon name="whatsapp" size={20} weight="bold" />{t("Send the list, get a price", "তালিকা পাঠান, দাম জানুন")}</button>
           <small>{t("WhatsApp opens with your list in it. Asking costs nothing.", "WhatsApp খুলবে, তালিকা লেখাই থাকবে। দাম জানতে টাকা লাগে না।")}</small>
         </div>

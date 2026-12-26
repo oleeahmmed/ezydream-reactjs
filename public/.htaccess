@@ -1,5 +1,6 @@
 # For web hosts with Apache, such as cPanel: /crm shows crm.html and /en shows en.html.
-DirectoryIndex index.html
+# Another program in its own folder, such as a Laravel project, starts with index.php.
+DirectoryIndex index.html index.php
 DirectorySlash Off
 Options -Indexes
 ErrorDocument 404 /404.html
@@ -7,6 +8,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# A folder without a page of the same name gets its slash: /shop becomes /shop/.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{DOCUMENT_ROOT}/$1.html !-f
+RewriteRule ^(.+[^/])$ /$1/ [L,R=301]
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ /$1.html [L]
 <IfModule mod_headers.c>

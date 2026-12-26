@@ -1,11 +1,11 @@
 import type { W } from "./lang";
 
 export const CONTACT = {
-  phones: ["+880 1711-757385", "+880 1953-664967"], mail: "info@ezydream.com", support: "support@ezydream.com", whatsapp: "8801711757385",
+  /** The first one talks with customers every day and answers WhatsApp. The second one is the chairman. */ phones: ["+880 1953-664967", "+880 1711-757385"], who: [["Talk to us", "কথা বলুন"], ["Chairman", "চেয়ারম্যান"]] as W[], mail: "info@ezydream.com", support: "support@ezydream.com", whatsapp: "8801953664967",
   street: ["FIZ Tower (Ground Floor), Plot 12, Road 01", "FIZ টাওয়ার (নিচতলা), প্লট ১২, রোড ০১"] as W, area: ["Section 7, Mirpur I/A, Dhaka 1216", "সেকশন ৭, মিরপুর আই/এ, ঢাকা ১২১৬"] as W, map: "https://www.google.com/maps/search/?api=1&query=FIZ+Tower+Mirpur+Dhaka+1216",
-  hours: [[["Monday to Friday", "সোম থেকে শুক্র"], ["9:00 to 18:00", "সকাল ৯টা থেকে সন্ধ্যা ৬টা"]], [["Saturday", "শনিবার"], ["10:00 to 14:00", "সকাল ১০টা থেকে দুপুর ২টা"]]] as [W, W][],
+  hours: [[["Open 7 days a week", "সপ্তাহের ৭ দিনই খোলা"], ["9:00 to 18:00", "সকাল ৯টা থেকে সন্ধ্যা ৬টা"]]] as [W, W][],
   /** Calls and WhatsApp when something does not work. The hours above are those of the office. */ help: [["Support by phone and WhatsApp", "ফোন ও WhatsApp সাপোর্ট"], ["24 hours, every day", "প্রতিদিন ২৪ ঘণ্টা"]] as [W, W],
-  /** The same hours for the chat: Sunday to Saturday, from and to in Dhaka. */ open: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [10, 14]] as ([number, number] | null)[],
+  /** The same hours for the chat: Sunday to Saturday, from and to in Dhaka. */ open: [[9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [9, 18]] as ([number, number] | null)[],
 };
 
 /** Pictures behind the list of all parts: public/sys. */
@@ -25,6 +25,7 @@ export const APPS: { group: W; list: [string, W, W, string?][] }[] = [
   { group: ["Office and more", "অফিস ও অন্যান্য"], list: [
     ["chart", ["Dashboard", "ড্যাশবোর্ড"], ["All shops on one page", "সব দোকান এক পাতায়"], "erp"], ["kanban", ["Projects", "প্রজেক্ট"], ["Who does what, by when", "কে কী করবে, কবে"], "project"], ["folder", ["Documents", "কাগজপত্র"], ["Papers in one safe place", "সব কাগজ নিরাপদ জায়গায়"]], ["pen", ["Sign", "ডিজিটাল সই"], ["Sign papers on the phone", "ফোনেই কাগজে সই"]],
     ["wall", ["Rod and cement", "রড ও সিমেন্ট"], ["Tons, trucks and sites", "টন, ট্রাক ও সাইট"], "build"], ["wifi", ["Internet and dish", "ইন্টারনেট ও ডিশ"], ["Bills, collectors, lines", "বিল, কালেক্টর, লাইন"], "isp"], ["bike", ["Showroom", "শোরুম"], ["Installments and warranty", "কিস্তি ও ওয়ারেন্টি"], "showroom"],
+    ["shirt", ["Clothes and shoes", "কাপড় ও জুতা"], ["Sizes, colours, exchange", "সাইজ, রং, বদল"], "fashion"], ["pill", ["Pharmacy", "ফার্মেসি"], ["Batch, expiry, strips", "ব্যাচ, মেয়াদ, পাতা"], "pharmacy"], ["route", ["Dealers and SR", "ডিলার ও SR"], ["Market orders and vans", "মার্কেটের অর্ডার ও গাড়ি"], "distribution"],
     ["student", ["School", "স্কুল"], ["Fees, roll call and results", "বেতন, হাজিরা ও রেজাল্ট"], "school"], ["pot", ["Kitchen screen", "কিচেন স্ক্রিন"], ["Orders for the cook", "শেফের কাছে অর্ডার"], "restaurant"], ["bed", ["Hotel rooms", "হোটেল রুম"], ["Booking and check-in", "বুকিং ও চেক-ইন"], "hotel"]] },
 ];
 
@@ -114,7 +115,7 @@ export const TEAM: { group: W; people: [string, W][] }[] = [
 export const TOPICS: [string, W][] = [["money", ["Price", "দাম"]], ["start", ["Starting", "শুরু করা"]], ["use", ["Daily use", "প্রতিদিনের ব্যবহার"]], ["trust", ["Data and support", "ডেটা ও সাপোর্ট"]]];
 /** "first" are the ones on the first page. "go" is the page with more about it. */
 export const QUESTIONS: { topic: string; first?: boolean; q: W; a: W; go?: [string, W] }[] = [
-  { topic: "money", first: true, q: ["What does it cost?", "দাম কত?"], a: ["You pay only for the parts you use, so a small shop pays less than a factory. Tell us which parts you need and how many people will use them, and you get the price in writing. The demo is free.", "যে অংশগুলো চালাবেন শুধু সেগুলোর দাম। তাই ছোট দোকানের খরচ ফ্যাক্টরির চেয়ে কম। কোন কোন অংশ লাগবে আর কতজন ব্যবহার করবে বলুন, দাম লিখে জানাব। ডেমো ফ্রি।"], go: ["pricing", ["Ask for a price", "দাম জেনে নিন"]] },
+  { topic: "money", first: true, q: ["What does it cost?", "দাম কত?"], a: ["Small software starts at Tk 500 or Tk 1,000 a month. A large one, such as an ERP, starts at Tk 20,000. It gets a bit more with a bigger team, more branches or more parts. You get the whole price in writing before we start. The demo is free.", "ছোট সফটওয়্যার মাসে ৫০০ বা ১,০০০ টাকা থেকে শুরু। ERP-র মতো বড় সফটওয়্যার ২০,০০০ টাকা থেকে। টিম, শাখা বা মডিউল বেশি হলে দাম একটু বাড়ে। কাজ শুরুর আগেই পুরো দাম লিখে জানাব। ডেমো ফ্রি।"], go: ["pricing", ["See the prices", "সব দাম দেখুন"]] },
   { topic: "money", first: true, q: ["Do I have to take the whole ERP?", "পুরো ERP কি নিতেই হবে?"], a: ["No. Start with one part, such as the shop counter or salary. Add the others later, and your data stays where it is.", "না। একটা অংশ দিয়ে শুরু করুন, যেমন দোকানের কাউন্টার বা বেতন। পরে বাকিগুলো যোগ করবেন, ডেটা আগের জায়গাতেই থাকবে।"], go: ["software", ["See all software", "সব সফটওয়্যার দেখুন"]] },
   { topic: "money", q: ["Do I have to buy new computers?", "নতুন কম্পিউটার কিনতে হবে?"], a: ["No. It opens in the browser of the computer or phone you already have. A shop counter can add a barcode scanner and a receipt printer.", "না। যে কম্পিউটার বা ফোন আছে, তার ব্রাউজারেই চলে। দোকানের কাউন্টারে চাইলে বারকোড স্ক্যানার ও রিসিট প্রিন্টার লাগাতে পারবেন।"] },
   { topic: "money", q: ["Do I have to pay to see it?", "দেখতে কি টাকা লাগে?"], a: ["No. Open the demo now, or ask us to show it with your own products. Both are free, and you do not have to buy.", "না। এখনই ডেমো খুলুন, বা আমাদের বলুন আপনার পণ্য দিয়ে দেখাতে। দুটোই ফ্রি, কিনতেই হবে এমন না।"], go: ["demo", ["Open the demo", "ডেমো খুলুন"]] },
@@ -134,6 +135,7 @@ export const QUESTIONS: { topic: string; first?: boolean; q: W; a: W; go?: [stri
   { topic: "trust", first: true, q: ["What if something goes wrong?", "সমস্যা হলে কী করব?"], a: ["Call or write on WhatsApp, day or night. You talk to our own team in Dhaka, who know the software from the inside.", "দিনে বা রাতে, ফোন দিন বা WhatsApp করুন। কথা হবে ঢাকায় আমাদের নিজের টিমের সাথে, যারা সফটওয়্যারটা ভিতর থেকে চেনে।"], go: ["support", ["How support works", "সাপোর্ট যেভাবে পাবেন"]] },
   { topic: "trust", q: ["We already use other software. Can they work together?", "আমাদের অন্য সফটওয়্যার আছে, একসাথে চলবে?"], a: ["Yes. We can connect it to your accounts software, your website, your payment service and your fingerprint machine.", "হ্যাঁ। আপনার হিসাবের সফটওয়্যার, ওয়েবসাইট, পেমেন্ট সার্ভিস আর ফিঙ্গারপ্রিন্ট মেশিনের সাথে যুক্ত করা যায়।"] },
   { topic: "trust", first: true, q: ["What do you guarantee?", "গ্যারান্টি কী?"], a: ["What the agreement says, the software does. If it does not, we correct it without extra money. And you check your own list before we call the work finished.", "চুক্তিতে যা লেখা, সফটওয়্যার তা করবে। না করলে বাড়তি টাকা ছাড়াই ঠিক করে দেব। আর কাজ শেষ বলার আগে আপনি নিজের তালিকা মিলিয়ে দেখবেন।"], go: ["refund", ["Read the rules", "নিয়মগুলো পড়ুন"]] },
+  { topic: "trust", q: ["When are you open?", "আপনারা কবে খোলা থাকেন?"], a: ["7 days a week, from 9:00 to 18:00, also on Friday and Saturday. Support by phone and WhatsApp is there day and night.", "সপ্তাহের ৭ দিনই, সকাল ৯টা থেকে সন্ধ্যা ৬টা। শুক্র-শনিবারেও খোলা। ফোন আর WhatsApp-এ সাপোর্ট দিনে-রাতে সব সময়।"], go: ["contact", ["Phone and address", "ফোন ও ঠিকানা"]] },
   { topic: "trust", q: ["Can I visit your office?", "আপনাদের অফিসে আসা যাবে?"], a: ["Yes. We are in Mirpur, Dhaka. Call before you come, so the right person is there.", "অবশ্যই। আমরা মিরপুরে, ঢাকায়। আসার আগে একটা ফোন দিন, যাতে ঠিক মানুষটা থাকেন।"], go: ["contact", ["Address and map", "ঠিকানা ও ম্যাপ"]] },
 ];
 

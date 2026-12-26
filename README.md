@@ -1,6 +1,6 @@
 # EzyDream website
 
-React 19, TypeScript, Vite and three.js. 45 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, one for each of the 16 systems, one for each of 14 kinds of business (such as `/for-shop`), and why, software, demo, pricing, ai-agents, websites, clients, about, contact, faq, support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
+React 19, TypeScript, Vite and three.js. 51 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, one for each of the 19 systems, one for each of 17 kinds of business (such as `/for-shop`), and why, software, demo, pricing, ai-agents, websites, clients, about, contact, faq, support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
 
 ```
 npm install
@@ -24,7 +24,8 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 - `src/buyers.ts`: the kinds of business, their problems and the software for them.
 - `src/names.ts`: the systems, and the headline and ticks of every thumbnail (`ADS`). `src/poster.tsx` draws the thumbnail.
 - `src/content.ts`: every text about products, clients, websites, team, contact and questions. Change it here.
-- `src/systems.ts`: the texts of the 16 systems.
+- `src/price.ts`: the starting prices, and which system has which. Every page, the chat and the offer read them from here.
+- `src/systems.ts`: the texts of the 19 systems.
 - `src/pitch.ts`: what we say about each product (`PITCHES`), what we add on request (`more`), what we guarantee (`WORD`, the same as on the page about refunds) and work we made that is on no list (`ASKED`). `src/talk.tsx` draws it: the talk, the list the buyer makes, the handover list and "not on our list". `LAST` in `src/names.ts` is the last line of each page.
 - `src/proof.tsx`: the warning about software from an ad (`Before`, on the first page and on `/why`) and the four facts next to the buttons (`Proof`). `src/pages/why.tsx`: the five questions, the old data, the office. `src/live.tsx`: the phone of the owner. `src/trust.css` is their look. They promise support for 24 hours: `CONTACT.help` in `src/content.ts` has the words.
 - `src/routes.ts`: the list of pages with their titles and descriptions for Google. `src/pages/`: the pages. `src/pages/home.tsx` has the order of the parts on the first page.

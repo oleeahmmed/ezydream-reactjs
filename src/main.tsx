@@ -5,6 +5,7 @@ import "./styles.css";
 import "./phone.css";
 import "./parts.css";
 import "./trust.css";
+import "./price.css";
 import { speak } from "./lang";
 import { Layout } from "./layout";
 import { motion } from "./motion";
