@@ -14,9 +14,9 @@ export default function Support() {
   return (
     <>
       <section className="help top-one pale"><div className="wrap">
-        <div><Head big title={["Something is not working?", "কোথাও আটকে গেছেন?"]} text={["Call us. If your shop cannot sell or your school cannot take a fee, always call, do not write.", "আমাদের ফোন দিন। দোকানে বিক্রি বা স্কুলে বেতন নেওয়া আটকে গেলে মেসেজ নয়, সোজা ফোন।"]} />
+        <div><Head big title={["Something is not working?", "কোথাও আটকে গেছেন?"]} text={["Call us, day or night. If your shop cannot sell or your school cannot take a fee, always call, do not write.", "দিনে বা রাতে, ফোন দিন। দোকানে বিক্রি বা স্কুলে বেতন নেওয়া আটকে গেলে মেসেজ নয়, সোজা ফোন।"]} />
           <div className="row"><a className="btn big main" href={tel(CONTACT.phones[0]!)}><Icon name="phone" />{CONTACT.phones[0]}</a><a className="btn big wa" href={chat(message)} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={22} weight="bold" />{t("Write on WhatsApp", "WhatsApp করুন")}</a><a className="btn big" href={`mailto:${CONTACT.support}`}><Icon name="mail" />{CONTACT.support}</a></div>
-          <ul className="when">{CONTACT.hours.map(([d, h]) => <li key={d[0]}><b>{t(d)}</b>{t(h)}</li>)}</ul></div>
+          <ul className="when"><li><b>{t(CONTACT.help[0])}</b>{t(CONTACT.help[1])}</li>{CONTACT.hours.map(([d, h]) => <li key={d[0]}><b>{t("Office", "অফিস")}, {t(d)}</b>{t(h)}</li>)}</ul></div>
         <div className="note-card"><h2>{t("Write this, and it goes faster", "এগুলো লিখলে তাড়াতাড়ি হবে")}</h2><ol>{WRITE.map((x) => <li key={x[0]}><Icon name="tick" size={16} weight="bold" />{t(x)}</li>)}</ol><p>{t("Never send a password, not even to us.", "পাসওয়ার্ড কাউকে পাঠাবেন না, আমাদেরও না।")}</p></div>
       </div></section>
       <section className="steps"><div className="wrap"><Head title={["What happens then", "এরপর যা হয়"]} /><ol className="ruled">{HOW.map(([a, b], i) => <li key={a[0]}><i>{num(i + 1)}</i><b>{t(a)}</b><span>{t(b)}</span></li>)}</ol></div></section>

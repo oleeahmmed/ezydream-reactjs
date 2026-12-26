@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8" />
+<!-- Only for making public/share/why-*.jpg and social/why.jpg, see README. /tools/warning.html?lang=bn, and &tall=1 for a post. -->
+<body><div id="root"></div>
+<style>
+  body { margin: 0; } .warn { box-sizing: border-box; display: flex; flex-direction: column; width: 1200px; height: 630px; padding: 62px 64px 54px; background: #0b1f45; color: #fff; font-family: "IBM Plex Sans Variable", "Anek Bangla Variable", sans-serif; }
+  .warn h1 { margin: 0; font-size: 78px; font-weight: 700; line-height: 1.16; letter-spacing: -0.02em; } .warn mark { white-space: nowrap; display: block; background: none; color: #ffd23f; }
+  .warn .calls { width: 640px; margin: 34px 0 0; } .calls > div { padding: 14px 20px !important; } .calls i { width: 48px !important; height: 48px !important; } .calls span { font-size: 20px !important; } .calls span b { font-size: 25px !important; } .calls em { font-size: 23px !important; } .warn .calls > div:nth-child(3) { display: none; }
+  .own { display: flex; align-items: center; gap: 16px; margin-top: auto; font-size: 30px; font-weight: 600; } .own img { height: 46px; } .own span { margin-left: auto; font-weight: 500; color: #dbe5f7; }
+  .facts4 { display: none; } .tall { width: 1080px; height: 1350px; padding: 84px 72px 70px; } .tall h1 { font-size: 96px; } .tall .calls { width: auto; margin-top: 52px; gap: 14px; } .tall .calls > div:nth-child(3) { display: flex; } .tall .calls > div { padding: 22px 28px !important; } .tall .calls span { font-size: 28px !important; } .tall .calls span b { font-size: 36px !important; } .tall .calls em { font-size: 33px !important; } .tall .calls i { width: 64px !important; height: 64px !important; }
+  .tall .facts4 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; margin: 56px 0 0; padding: 0; font-size: 37px; font-weight: 600; } .tall .facts4 li { display: flex; align-items: center; gap: 14px; } .tall .facts4 svg { width: 42px; height: 42px; color: #ffd23f; } .tall .own { font-size: 40px; } .tall .own img { height: 60px; }
+</style>
+<script type="module">
+  import "@fontsource-variable/ibm-plex-sans"; import "@fontsource-variable/anek-bangla"; import "/src/styles.css"; import "/src/trust.css";
+  import { createElement as h } from "react"; import { renderToStaticMarkup as html } from "react-dom/server"; import { speak, t } from "/src/lang.ts"; import { Before, Proof } from "/src/proof.tsx";
+  const q = new URLSearchParams(location.search); speak(q.get("lang") === "en" ? "en" : "bn");
+  const all = document.createElement("div"); all.innerHTML = html(h(Before, { big: true }));
+  document.body.className = "";
+  root.innerHTML = `<div class="warn before ${q.get("tall") ? "tall" : ""}">${all.querySelector("h1").outerHTML}${all.querySelector(".calls").outerHTML}<ul class="facts4">${html(h(Proof)).replace(/^<ul[^>]*>|<\/ul>$/g, "")}</ul><div class="own"><img src="/mark.webp" alt=""><b>EzyDream</b><span>${q.get("tall") ? "01711-757385" : t("Five questions before you pay", "টাকা দেওয়ার আগে ৫টা প্রশ্ন")}</span></div></div>`;
+</script></body>
+</html>

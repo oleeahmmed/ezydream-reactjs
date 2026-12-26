@@ -45,6 +45,33 @@ export const PITCHES: Record<string, Pitch> = {
     ],
     more: [["Your own approval steps", "নিজের নিয়মে অনুমোদনের ধাপ"], ["A report just as you draw it", "আপনার আঁকা ছকেই রিপোর্ট"], ["A link to software you already use", "এখনকার সফটওয়্যারের সাথে সংযোগ"], ["Your own forms and papers", "নিজের ফর্ম ও কাগজের নকশা"]],
   },
+  build: {
+    title: ["The rod is sold. *Is the money in your hand?*", "রড তো বিক্রি হলো। *টাকা হাতে এলো?*"],
+    says: [
+      ["A contractor takes two tons today, sends half of the money, and takes one more ton next week for another site. After a month, both of you have a different number.", "ঠিকাদার আজ দুই টন নিলেন, অর্ধেক টাকা দিলেন। পরের সপ্তাহে আরেক সাইটের জন্য আরও এক টন। মাস শেষে আপনার হিসাব এক, তাঁর হিসাব আরেক।"],
+      ["The software of a grocery shop does not help. It does not know a ton from a bundle, and the price of rod is another one every morning.", "মুদি দোকানের সফটওয়্যারে এর সমাধান নেই। সেটা টন আর বান্ডিলের তফাত বোঝে না, আর রডের দাম তো রোজ সকালে নতুন।"],
+      ["This one was made for rod and cement. *The price of the day, the weight, the truck and the due of each site come from one bill.* You ask for your money with the right number.", "এটা রড-সিমেন্টের ব্যবসার জন্যই বানানো। *দিনের দাম, ওজন, ট্রাক আর সাইটের বাকি, সব আসে এক বিল থেকে।* পাওনা চাইতে গেলে সংখ্যাটা নিয়ে আর তর্ক হয় না।"],
+    ],
+    more: [["SMS for dues", "বাকির SMS"], ["Numbers from your weighing scale", "ওজনের স্কেল থেকে সরাসরি সংখ্যা"], ["Orders of dealers by phone", "ডিলার ফোনেই অর্ডার দেবে"], ["Your own bill design", "নিজের নকশার বিল"]],
+  },
+  isp: {
+    title: ["The bill is due, the line is on. *Who pays for that?*", "বিল বাকি, লাইন চালু। *লোকসানটা কার?*"],
+    says: [
+      ["On the tenth, the collector goes out with a book. Some are not at home, some say they have paid. The line goes on for all of them.", "মাসের দশ তারিখ, কালেক্টর খাতা নিয়ে বের হলেন। কেউ বাসায় নেই, কেউ বলেন দিয়ে দিয়েছি। লাইন কিন্তু সবারই চলছে।"],
+      ["To cut one line, somebody opens the router and looks for the name. When the money comes, somebody has to do it again.", "একটা লাইন কাটতে রাউটার খুলে নাম খুঁজতে হয়। টাকা এলে আবার খুঁজে চালু করতে হয়।"],
+      ["Here the bills are made by themselves, and the collector takes the money on the phone. *Not paid: the line stops on the day that you choose. Paid: it is on again.* You see each area from your home.", "এখানে বিল নিজেই তৈরি হয়, কালেক্টর টাকা তোলেন ফোনে। *বাকি থাকলে আপনার ঠিক করা দিনে লাইন বন্ধ, টাকা এলে আবার চালু।* কোন এলাকায় কত উঠল, বাসায় বসেই দেখেন।"],
+    ],
+    more: [["Bills paid by bKash on the internet", "অনলাইনে বিকাশে বিল"], ["Accounts for your resellers", "রিসেলারের আলাদা হিসাব"], ["Link to your OLT", "OLT-র সাথে সংযোগ"], ["An app with your name", "আপনার নামে নিজের অ্যাপ"]],
+  },
+  showroom: {
+    title: ["You sold the fridge. *When does the last installment come?*", "ফ্রিজ তো দিলেন। *শেষ কিস্তিটা কবে পাবেন?*"],
+    says: [
+      ["Selling by installments brings customers. It also brings a book with forty names, and each of them pays on another day.", "কিস্তিতে দিলে কাস্টমার বাড়ে। সাথে বাড়ে একটা খাতা, চল্লিশটা নাম, আর চল্লিশজনের চল্লিশ রকম তারিখ।"],
+      ["Then somebody comes with a phone: it is under warranty, I bought it here. Now find the bill.", "এর মধ্যে একজন ফোন নিয়ে হাজির: ওয়ারেন্টি আছে, আপনার এখান থেকেই নিয়েছি। এবার বিল খুঁজুন।"],
+      ["Type the IMEI or the chassis number and you see the bill, the warranty and the installments. *In the morning you know who has to pay today, and who is late.*", "IMEI বা চেসিস নম্বর লিখলেই বিল, ওয়ারেন্টি আর কিস্তি সামনে। *সকালেই জানবেন আজ কার দেওয়ার কথা, আর কে দেরি করছেন।*"],
+    ],
+    more: [["SMS before the installment", "কিস্তির আগের দিন SMS"], ["Your products on a website", "ওয়েবসাইটে আপনার পণ্য"], ["Installments by bank card", "ব্যাংক কার্ডে EMI"], ["Commission of each seller", "সেলসম্যানের কমিশন"]],
+  },
   accounting: {
     title: ["Not at the end of the year. *Know today if you earn or lose.*", "বছর শেষে না, *আজই জানুন লাভ না লস*"],
     says: [

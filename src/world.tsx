@@ -22,4 +22,4 @@ export function World({ big, title, text, children }: { big?: boolean; title: W;
 }
 
 /** The logos of the customers in one line that moves slowly. */
-export const Logos = () => <section className="logos" aria-label={t("Some of our customers", "আমাদের কয়েকজন কাস্টমার")}><div>{[0, 1].map((k) => <ul key={k} aria-hidden={k > 0}>{CLIENTS.map((c) => <li key={c.name}><img src={`/clients/${c.logo}.webp`} alt={k ? "" : c.name} className={c.tall ? "tall" : ""} loading="lazy" decoding="async" /></li>)}</ul>)}</div></section>;
+export const Logos = () => <section className="logos" aria-label={t("Some of our customers", "আমাদের কয়েকজন কাস্টমার")}><p>{t("They checked us, and then they bought", "যাচাই করে তবেই নিয়েছেন যাঁরা")}</p><div>{[0, 1].map((k) => <ul key={k} aria-hidden={k > 0}>{CLIENTS.map((c) => <li key={c.name}><img src={`/clients/${c.logo}.webp`} alt={k ? "" : c.name} className={c.tall ? "tall" : ""} loading="lazy" decoding="async" /></li>)}</ul>)}</div></section>;

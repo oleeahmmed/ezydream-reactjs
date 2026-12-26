@@ -1,25 +1,26 @@
-import { Agent } from "../agent";
 import { Questions } from "../faq";
 import { Guide } from "../guide";
 import { t } from "../lang";
+import { Live } from "../live";
 import { Offer } from "../offer";
 import { Sites, Solutions } from "../parts";
 import { Finder, Launcher } from "../phone";
+import { Before } from "../proof";
 import { Ripple } from "../ripple";
-import { Fit, InWriting, Unlisted } from "../talk";
+import { InWriting, Unlisted } from "../talk";
 import { Top } from "../top";
 import { Logos } from "../world";
 import { AboutUs } from "./about";
 
-/** What is it, is it for me (and try it), who uses it, what does it solve, how does it work, what does it cost, what else, who are you, where do we start. */
+/** What is it, is it for me, can I trust you, who else does, what does it solve, what do I see, what does it cost, what do you promise, who are you, what is still open. */
 export default function Home() {
   return (
     <>
-      <Top at="" live picture="erp" title={["Software with *just what you need*", "আপনার যতটুকু দরকার, *ঠিক ততটুকু সফটওয়্যার*"]} text={["For a school, shop, restaurant, factory or office. Premium quality at a price you can afford, because you do not pay for features you never open. Try it here first.", "স্কুল, দোকান, রেস্টুরেন্ট, ফ্যাক্টরি বা অফিস। মান প্রিমিয়াম, দাম সাধ্যের মধ্যে, কারণ যে ফিচার খুলবেন না তার টাকা দিতে হয় না। আগে এখানেই চালিয়ে দেখুন।"]} />
-      <Finder /><Guide /><Logos />
-      <Solutions only={["erp", "pos", "school", "accounting", "production", "hr", "crm", "restaurant"]} />
+      <Top at="" live picture="erp" title={["Your whole business in one software, *with help day and night*", "পুরো ব্যবসার হিসাব এক সফটওয়্যারে, *পাশে আছি ২৪ ঘণ্টা*"]} text={["Sales, stock, dues, cash and staff, for a shop, showroom, school or factory. You take only what you need and pay only for that.", "বিক্রি, স্টক, বাকি, ক্যাশ আর স্টাফ। দোকান, শোরুম, স্কুল বা ফ্যাক্টরি, যতটুকু দরকার ততটুকুই নিন, দামও শুধু সেটুকুর।"]} />
+      <Finder /><Before /><Logos /><Guide />
+      <Solutions only={["erp", "pos", "school", "accounting", "build", "isp", "showroom", "production"]} />
       <section className="all only-m pale"><div className="wrap"><h2>{t("All software", "সব সফটওয়্যার")}</h2><Launcher /></div></section>
-      <Fit /><Ripple /><Unlisted /><Offer /><InWriting /><Agent /><Sites /><AboutUs /><Questions />
+      <Live /><Ripple /><Offer /><InWriting /><Unlisted /><AboutUs /><Sites /><Questions />
     </>
   );
 }

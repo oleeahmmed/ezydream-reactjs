@@ -1,7 +1,7 @@
 import { APPS, CLIENTS, SITES, STEPS, WALL } from "./content";
 import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
-import { ADS, adIcon, adName, NAMES } from "./names";
+import { ADS, adIcon, adName } from "./names";
 import { Posters } from "./poster";
 import { Head, screen } from "./shared";
 
@@ -36,22 +36,6 @@ export function Apps() {
   );
 }
 
-const ON_PHONE: W[] = [["See today's sales from home", "বাসা থেকে আজকের বিক্রি দেখুন"], ["Say yes or no to a leave request", "ছুটির আবেদনে হ্যাঁ বা না বলুন"], ["Sell from the phone at a fair or a market", "মেলা বা বাজারে ফোন দিয়েই বিক্রি করুন"], ["Call a customer with one tap", "এক চাপে কাস্টমারকে ফোন দিন"]];
-export function Phones() {
-  return (
-    <section className="phones">
-      <div className="wrap">
-        <div className="words">
-          <h2>{t("Your business on your phone", "আপনার ব্যবসা আপনার ফোনে")}</h2>
-          <p>{t("Big buttons and simple pages, made for one hand.", "বড় বাটন, সহজ পাতা, এক হাতেই চালানো যায়।")}</p>
-          <ul>{ON_PHONE.map((x) => <li key={x[0]}><Icon name="tick" size={16} weight="bold" />{t(x)}</li>)}</ul>
-        </div>
-        <div className="three" data-scroll>{["crm", "erp", "pos"].map((n) => <img key={n} src={`/sys/${n}-m-840.webp`} srcSet={`/sys/${n}-m-420.webp 420w, /sys/${n}-m-840.webp 840w`} sizes="(max-width: 900px) 44vw, 250px" width="420" height="909" alt={t(NAMES.find((s) => s.key === n)!.name)} loading="lazy" decoding="async" />)}</div>
-      </div>
-    </section>
-  );
-}
-
 export function Sites() {
   return (
     <section className="sites">
@@ -70,11 +54,11 @@ export function Sites() {
   );
 }
 
-export function Clients() {
+export function Clients({ title = ["Some of our customers", "আমাদের কয়েকজন কাস্টমার"], text = ["And what we made for them.", "আর তাদের জন্য যা বানিয়েছি।"] }: { title?: W; text?: W }) {
   return (
     <section className="clients pale">
       <div className="wrap">
-        <Head title={["Some of our customers", "আমাদের কয়েকজন কাস্টমার"]} text={["And what we made for them.", "আর তাদের জন্য যা বানিয়েছি।"]} />
+        <Head title={title} text={text} />
         <ul>{CLIENTS.map((c) => <li key={c.name}><span className="pic"><img src={`/clients/${c.logo}.webp`} alt="" className={c.tall ? "tall" : ""} loading="lazy" decoding="async" /></span><b>{c.name}</b><span>{t(c.work)}{c.place && `, ${t(c.place)}`}</span></li>)}</ul>
       </div>
     </section>

@@ -1,6 +1,6 @@
 # EzyDream website
 
-React 19, TypeScript, Vite and three.js. 38 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, one for each of the 13 systems, one for each of 11 kinds of business (such as `/for-shop`), and software, demo, pricing, ai-agents, websites, clients, about, contact, faq, support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
+React 19, TypeScript, Vite and three.js. 45 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, one for each of the 16 systems, one for each of 14 kinds of business (such as `/for-shop`), and why, software, demo, pricing, ai-agents, websites, clients, about, contact, faq, support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
 
 ```
 npm install
@@ -24,13 +24,14 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 - `src/buyers.ts`: the kinds of business, their problems and the software for them.
 - `src/names.ts`: the systems, and the headline and ticks of every thumbnail (`ADS`). `src/poster.tsx` draws the thumbnail.
 - `src/content.ts`: every text about products, clients, websites, team, contact and questions. Change it here.
-- `src/systems.ts`: the texts of the 13 systems.
+- `src/systems.ts`: the texts of the 16 systems.
 - `src/pitch.ts`: what we say about each product (`PITCHES`), what we add on request (`more`), what we guarantee (`WORD`, the same as on the page about refunds) and work we made that is on no list (`ASKED`). `src/talk.tsx` draws it: the talk, the list the buyer makes, the handover list and "not on our list". `LAST` in `src/names.ts` is the last line of each page.
+- `src/proof.tsx`: the warning about software from an ad (`Before`, on the first page and on `/why`) and the four facts next to the buttons (`Proof`). `src/pages/why.tsx`: the five questions, the old data, the office. `src/live.tsx`: the phone of the owner. `src/trust.css` is their look. They promise support for 24 hours: `CONTACT.help` in `src/content.ts` has the words.
 - `src/routes.ts`: the list of pages with their titles and descriptions for Google. `src/pages/`: the pages. `src/pages/home.tsx` has the order of the parts on the first page.
 - `src/pages/terms.tsx`, `privacy.tsx`, `refund.tsx`: the rules, drawn by `src/paper.tsx`. Change the date when you change the text.
 - `src/layout.tsx`: the menu, the bar at the bottom of a phone, and the footer.
 - `src/top.tsx`: the blue opening of a page. `src/studio.ts`: the 3D laptop, phone and things in it, live on the first page. `src/globe.ts`: the globe. `src/voice.ts`: the ball of dots of the voice agent. They load after the page.
-- The parts of the first page: `src/guide.tsx` (what do you do?), `src/ripple.tsx` (one sale and who hears about it), `src/offer.tsx` (the price form), `src/agent.tsx` (the calls of the AI), `src/faq.tsx` (questions). `src/parts.css` is their look.
+- The parts of the first page: `src/guide.tsx` (what do you do?), `src/ripple.tsx` (one sale and who hears about it), `src/offer.tsx` (the price form), `src/faq.tsx` (questions). `src/agent.tsx` has the calls of the AI, on its own page. `src/parts.css` is their look.
 - `src/ask.tsx`, `src/chat.tsx`: the chat.
 - `src/motion.ts`: what moves while you scroll. It all stands still for people who asked their device for less motion.
 - `src/styles.css`: the look. Colours, sizes and corners are the same as in the ERP (theme "Daylight").
@@ -58,6 +59,6 @@ In `src/content.ts`, `CHAT` has two settings, both empty now:
 
 ## New pictures
 
-While `npm run dev` runs, open `/tools/studio.html?key=pos` for the 3D picture, `/tools/poster.html?key=pos&lang=bn` for the picture of a link (1200 x 630) and `/tools/poster.html?key=pos&tall=1` for a post. After changing a headline, take the pictures again.
+While `npm run dev` runs, open `/tools/studio.html?key=pos` for the 3D picture, `/tools/poster.html?key=pos&lang=bn` for the picture of a link (1200 x 630) and `/tools/poster.html?key=pos&tall=1` for a post. After changing a headline, take the pictures again. `/tools/warning.html?lang=bn` and `&tall=1` make the pictures of the page `/why`.
 
 The contact form has no server. It opens WhatsApp or the email program with the message filled in.

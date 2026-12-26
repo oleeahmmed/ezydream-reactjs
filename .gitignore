@@ -5,3 +5,4 @@ dist
 .env*
 .claude/skills/taste-skill/assets
 *.tsbuildinfo
+*.zip

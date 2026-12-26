@@ -109,6 +109,23 @@ const marks = () => all(box(0.96, 1.26, 0.03, C.white, 0.02, 0.8), at(paper(0.92
 })), 0, 0, 0.019));
 const pencil = () => all(at(tube(0.06, 0.06, 0.9, C.gold, 0.4), 0, 0, 0), at(tube(0.06, 0.012, 0.17, "#efcf9f", 0.8), 0, -0.53, 0), at(tube(0.02, 0.002, 0.05, C.ink), 0, -0.6, 0), at(tube(0.063, 0.063, 0.08, C.grey, 0.3, 0.7), 0, 0.48, 0), at(tube(0.055, 0.06, 0.1, C.red, 0.7), 0, 0.56, 0));
 
+const cement = (color: string) => {
+  const t = drawn(300, 400, (c) => { c.fillStyle = "#f7f9fc"; c.fillRect(0, 0, 300, 400); c.fillStyle = color; c.fillRect(0, 0, 300, 70); c.fillRect(0, 330, 300, 70); c.font = "700 54px 'IBM Plex Sans Variable', sans-serif"; c.textAlign = "center"; c.fillText("CEMENT", 150, 190); c.fillStyle = "#1b2740"; c.font = "600 44px 'IBM Plex Sans Variable', sans-serif"; c.fillText("50 kg", 150, 262); });
+  return all(at(box(1.05, 0.34, 0.78, "#e9edf3", 0.15, 0.85), 0, 0.17, 0), at(paper(0.62, 0.86, t), 0, 0.345, 0, 0, -PI / 2, PI / 2));
+};
+const rods = () => { const g = new T.Group(); [[0, 0], [1, 0], [2, 0], [3, 0], [0.5, 1], [1.5, 1], [2.5, 1], [1, 2], [2, 2]].forEach(([x, y]) => { g.add(at(tube(0.075, 0.075, 2.1, "#7d8797", 0.4, 0.75), 0, 0.08 + y! * 0.135, (x! - 1.5) * 0.155, 0, 0, PI / 2)); for (let i = 0; i < 13; i++) g.add(at(ring(0.077, 0.012, "#657083", undefined, 0.45, 0.7), -0.96 + i * 0.16, 0.08 + y! * 0.135, (x! - 1.5) * 0.155, PI / 2)); }); for (const x of [-0.62, 0.62]) g.add(at(box(0.06, 0.47, 0.66, C.orange, 0.02), x, 0.23, 0)); return g; };
+const bricks = () => { const g = new T.Group(); for (let y = 0; y < 4; y++) for (let x = 0; x < 2; x++) g.add(at(box(0.44, 0.17, 0.42, (x + y) % 2 ? "#c65a3d" : "#b84f35", 0.025, 0.85), (x - 0.5) * 0.46, 0.09 + y * 0.18, 0, y % 2 ? 0.05 : -0.03)); return g; };
+const router = () => all(at(box(1.15, 0.2, 0.72, C.ink, 0.08, 0.35), 0, 0.14, 0), ...[-0.44, 0, 0.44].map((x) => at(tube(0.035, 0.045, 0.85, C.ink, 0.4), x * 1.08, 0.58, -0.26, 0, -0.12, -x * 0.35)), ...[0, 1, 2, 3].map((i) => at(ball(0.03, i === 3 ? C.orange : "#4ade80", 0.2), -0.24 + i * 0.16, 0.16, 0.362)));
+const waves = () => all(ball(0.09, C.orange, 0.3), ...[0.28, 0.5, 0.72].map((r) => at(ring(r, 0.055, r > 0.6 ? C.sky : C.white, PI / 2, 0.3), 0, 0, 0, 0, 0, PI / 4)));
+const dish = () => all(at(tube(0.3, 0.36, 0.08, C.grey, 0.4), 0, 0.04, 0), at(tube(0.05, 0.05, 0.75, C.grey, 0.3, 0.6), 0, 0.42, 0), at(all(turned([[0, 0], [0.25, 0.04], [0.5, 0.16], [0.66, 0.3], [0.69, 0.3]], C.white, 0.35), at(tube(0.02, 0.02, 0.62, C.ink), 0, 0.32, 0), at(ball(0.075, C.orange, 0.3), 0, 0.64, 0)), 0, 0.95, 0.1, 0, 0.95));
+const fridge = () => all(at(box(0.92, 0.66, 0.72, "#dfe6ef", 0.05, 0.25, 0.35), 0, 1.47, 0), at(box(0.92, 1.1, 0.72, "#dfe6ef", 0.05, 0.25, 0.35), 0, 0.57, 0), at(box(0.05, 0.36, 0.06, C.blue, 0.02), -0.33, 1.42, 0.38), at(box(0.05, 0.56, 0.06, C.blue, 0.02), -0.33, 0.74, 0.38), at(box(0.26, 0.1, 0.02, C.orange, 0.01), 0.22, 1.58, 0.362));
+const bike = () => {
+  const wheel = (x: number) => all(at(ring(0.36, 0.095, C.ink, undefined, 0.8), x, 0.45, 0), at(ring(0.25, 0.025, C.grey, undefined, 0.25, 0.8), x, 0.45, 0), at(tube(0.08, 0.08, 0.16, C.grey, 0.3, 0.7), x, 0.45, 0, 0, PI / 2), ...[0, 1, 2].map((i) => at(box(0.5, 0.025, 0.03, C.grey, 0.01, 0.3, 0.7), x, 0.45, 0, 0, 0, i * PI / 3)));
+  const bar = (x: number, y: number, x2: number, y2: number, z: number, r = 0.035, c: string = C.ink) => at(tube(r, r, Math.hypot(x2 - x, y2 - y), c, 0.35, 0.5), (x + x2) / 2, (y + y2) / 2, z, 0, 0, Math.atan2(x - x2, y2 - y));
+  const tank = new T.Mesh(new T.CapsuleGeometry(0.17, 0.3, 12, 32), mat(C.blue, 0.2, 0.15)); tank.scale.set(1, 1, 0.85);
+  return all(wheel(-0.78), wheel(0.78), bar(0.78, 0.45, 0.5, 1.2, 0.12, 0.035, C.grey), bar(0.78, 0.45, 0.5, 1.2, -0.12, 0.035, C.grey), bar(-0.78, 0.45, -0.1, 0.5, 0.1), bar(-0.78, 0.45, -0.1, 0.5, -0.1), bar(-0.7, 0.5, -0.5, 0.92, 0.12, 0.03, C.orange), bar(-0.7, 0.5, -0.5, 0.92, -0.12, 0.03, C.orange), bar(-0.1, 0.5, 0.52, 1.05, 0, 0.05), at(box(0.42, 0.36, 0.28, C.grey, 0.07, 0.3, 0.6), 0.05, 0.52, 0), at(tank, 0.18, 1.02, 0, 0, 0, PI / 2 - 0.12), at(box(0.72, 0.12, 0.26, C.ink, 0.06, 0.8), -0.42, 0.98, 0, 0, 0, -0.06), at(box(0.3, 0.1, 0.2, C.blue, 0.04, 0.25), -0.82, 1.02, 0, 0, 0, -0.35), at(tube(0.028, 0.028, 0.72, C.ink), 0.46, 1.26, 0, 0, PI / 2), at(ball(0.13, C.white, 0.15), 0.62, 1.1, 0), at(tube(0.05, 0.065, 0.75, C.grey, 0.2, 0.85), -0.4, 0.36, 0.17, 0, 0, PI / 2 - 0.08), at(box(0.42, 0.04, 0.2, C.blue, 0.02), 0.78, 0.94, 0, 0, 0, -0.15));
+};
+
 /** What stands around the two screens, and how far it floats up and down. The laptop is at 0, the phone right in front of it. */
 type Thing = [T.Object3D, number?];
 const SETS: Record<string, () => Thing[]> = {
@@ -116,6 +133,9 @@ const SETS: Record<string, () => Thing[]> = {
   crm: () => [[at(talk(C.orange), -2.2, 1.95, 0.35, 0.4), 0.1], [at(talk(C.blue), 2.35, 2.25, -0.35, -0.35), 0.12], [at(bars(), -2.05, 0, 1, 0.45)], [at(coins(3, 0.26), -0.85, 0, 1.85)]],
   pos: () => [[at(scanner(), -2.05, 0, 1, 0.9)], [at(bag(), 2.75, 0, -0.2, -0.35)], [at(receipt(), -2.35, 1.85, 0.1, 0.45, 0, 0.14), 0.09], [at(coins(3, 0.26), -0.95, 0, 1.85)]],
   school: () => [[at(books(), -2.1, 0, 0.9, 0.42)], [at(cap(), -2.1, 0.6, 0.9, 0.3, 0, -0.06)], [at(marks(), 2.5, 1.95, -0.35, -0.38, 0, -0.07), 0.08], [at(pencil(), -2.75, 2.15, -0.1, 0, 0.2, -0.6), 0.1], [at(book(C.blue, 0.9, 0.2), 2.85, 0, -0.1, -0.5)]],
+  build: () => [[at(cement(C.blue), -2.15, 0, 0.85, 0.35)], [at(cement(C.blue), -2.2, 0.33, 0.82, 0.25)], [at(cement(C.orange), -2.12, 0.66, 0.85, 0.42)], [at(rods(), -0.55, 0, 2.05, 0.12)], [at(bricks(), 2.85, 0, 0.05, -0.4)]],
+  isp: () => [[at(router(), -2.05, 0, 1.05, 0.4)], [at(waves(), -2.2, 1.75, 0.4, 0.4), 0.09], [at(dish(), 2.8, 0, -0.2, -0.55)], [at(coins(3, 0.26), -0.85, 0, 1.85)]],
+  showroom: () => [[at(bike(), -1.95, 0, 0.95, 0.42)], [at(fridge(), 2.75, 0, -0.35, -0.38)], [at(coin(0.26), -2.35, 2.15, 0.1, 0.4, 1.2, 0.3), 0.12]],
   accounting: () => [[at(calculator(), -2.1, 0.6, 0.95, 0.5, -0.22)], [at(coins(7), 2.5, 0, 0.1)], [at(coins(4), 2.95, 0, 0.5)], [at(coins(3), -0.9, 0, 1.8)], [at(coin(0.3), -2.3, 2.1, 0.2, 0.5, 1.1, 0.4), 0.12]],
   inventory: () => [[at(carton(0.95), -2.2, 0, 0.55, 0.45)], [at(carton(0.7), -2.15, 0.76, 0.5, 0.2)], [at(carton(0.62), -1.25, 0, 1.6, -0.3)], [at(carton(0.9), 2.8, 0, -0.3, -0.3)], [at(carton(0.55, "#e3ae72"), 2.72, 0.72, -0.3, 0.2)]],
   production: () => [[at(factory(), -2.25, 0, 0.55, 0.5)], [at(gear(0.52), 2.4, 2.05, -0.4, -0.35), 0.06], [at(gear(0.34, 8, C.orange), 2.95, 1.4, -0.25, -0.35, 0, 0.2), 0.06], [at(loaf(), -1, 0, 1.75, 0.3)], [at(carton(0.7), 2.75, 0, -0.1, -0.3)]],

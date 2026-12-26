@@ -24,7 +24,7 @@ export default function Contact() {
             <a className="card green" href={chat(hello("contact"))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={34} /><b>WhatsApp</b><span>{t("Write to us. The first line is already there.", "মেসেজ দিন, প্রথম লাইন লেখাই আছে।")}</span></a>
             <div className="card"><Icon name="phone" size={34} /><b>{t("Call", "ফোন করুন")}</b>{CONTACT.phones.map((p) => <a key={p} href={tel(p)}>{p}</a>)}</div>
             <div className="card"><Icon name="pin" size={34} /><b>{t("Visit us", "অফিসে আসুন")}</b><address>{t(CONTACT.street)}, {t(CONTACT.area)}</address><a href={CONTACT.map} target="_blank" rel="noreferrer">{t("Open the map", "ম্যাপ খুলুন")}</a></div>
-            <div className="card"><Icon name="clock" size={34} /><b>{t("We are here", "অফিসের সময়")}</b>{CONTACT.hours.map(([d, h]) => <span key={d[0]}>{t(d)}<br />{t(h)}</span>)}</div>
+            <div className="card"><Icon name="clock" size={34} /><b>{t(CONTACT.help[1])}</b><span>{t(CONTACT.help[0])}</span>{CONTACT.hours.map(([d, h]) => <span key={d[0]}>{t("Office", "অফিস")}, {t(d)}<br />{t(h)}</span>)}</div>
           </div>
           <form className="card" ref={form} onSubmit={send}>
             <h3>{t("Or let us call you", "অথবা আমরাই ফোন দেব")}</h3>
