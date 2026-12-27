@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Icon } from "./icons";
-import { num, t, to, type W } from "./lang";
+import { num, t, type W } from "./lang";
 import { adName, adOf, NAMES } from "./names";
-import { ASKED, pitchOf, WORD } from "./pitch";
+import { ASKED, pitchOf } from "./pitch";
 import { fromText, startOf } from "./price";
 import { Dots, Head, Mark, screen, send as post } from "./shared";
 
@@ -51,25 +51,6 @@ export function Build({ at, has }: { at: string; has?: W[] }) {
           <small>{t("WhatsApp opens with your list in it. Asking costs nothing.", "WhatsApp খুলবে, তালিকা লেখাই থাকবে। দাম জানতে টাকা লাগে না।")}</small>
         </div>
       </form>
-    </div></section>
-  );
-}
-
-/** The demo is the simple version. What is missing gets built, checked and then handed over, and we put that in writing. */
-export function InWriting({ at, own }: { at?: string; /** There is no live demo of it. */ own?: boolean }) {
-  const more = pitchOf(at ?? "")?.more ?? [["Your own report", "নিজের মতো একটা রিপোর্ট"], ["Your own approval steps", "নিজের নিয়মে অনুমোদন"]] as W[];
-  /** Websites and AI are made to order, so there is no demo to compare with. */
-  const demo = !own && !pitchOf(at ?? "")?.has;
-  const lines: W[] = [demo ? ["Everything you saw in the demo", "ডেমোতে যা দেখেছেন, সব"] : own ? ["Everything in the agreement", "চুক্তিতে যা লেখা, সব"] : pitchOf(at!)!.has![0]!, more[0]!, more[1]!, ["Old data brought over", "পুরোনো হিসাব তোলা হয়েছে"], ["Your people can use it", "আপনার লোকজন চালাতে পারছেন"]];
-  return (
-    <section className="word" id="promise"><div className="wrap">
-      <div className="open">
-        <div>{demo ? <Head title={["We kept the demo simple. Yours will be complete.", "ডেমো সহজ রেখেছি, আপনারটা হবে পুরো"]} text={["All features at once would only confuse you, so the demo has the work of every day. Something you need may be missing there. Tell us when you order. We build it, show it to you, and only then hand the software over.", "সব ফিচার একসাথে দেখালে মাথা ঘুরে যেত। তাই ডেমোতে রেখেছি শুধু রোজকার কাজ। আপনার দরকারি কিছু সেখানে না-ও থাকতে পারে। নেওয়ার সময় বলবেন। আমরা বানিয়ে, আপনাকে দেখিয়ে, তারপর বুঝিয়ে দেব।"]} /> : <Head title={["You check it. Then it is finished.", "আপনি মিলিয়ে নেবেন, তবেই কাজ শেষ"]} text={["We write down everything you ask for before we start. At the end we go through that list together, and you sign when every line is right.", "শুরুর আগে আপনার চাওয়াগুলো সব লিখে নিই। শেষে একসাথে বসে সেই তালিকা মেলাই। সব লাইন ঠিক থাকলে তবেই আপনি সই করবেন।"]} />}
-          <a className="more" href={to("refund")}>{t("Read the rules", "নিয়মগুলো পড়ুন")}<Icon name="right" size={16} /></a></div>
-        <figure className={at ? "" : "only-d"}><figcaption>{t("Sample", "নমুনা")}</figcaption><h3>{t("Handover list", "বুঝে নেওয়ার তালিকা")}</h3><ul>{lines.map((x, i) => <li key={x[0]}><i><Icon name="tick" size={14} weight="bold" /></i>{t(x)}{(i === 1 || i === 2) && <em>{t("made for you", "আপনার জন্য বানানো")}</em>}</li>)}</ul><p><span>{t("You sign last", "সবার শেষে আপনার সই")}</span></p></figure>
-      </div>
-      <h3 className="sure">{t("Four things that we guarantee in writing", "চারটা কথার গ্যারান্টি, লিখিত")}</h3>
-      <ul className="four">{WORD.map((x) => <li key={x.name[0]}><Icon name={x.icon} size={24} /><b>{t(x.name)}</b><span>{t(x.text)}</span></li>)}</ul>
     </div></section>
   );
 }

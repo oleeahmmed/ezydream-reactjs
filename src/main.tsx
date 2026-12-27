@@ -7,6 +7,7 @@ import "./trust.css";
 import "./price.css";
 import "./erp.css";
 import "./fresh.css";
+import "./depth.css";
 import { speak } from "./lang";
 import { Layout } from "./layout";
 import { measure } from "./measure";

@@ -43,7 +43,7 @@ export const GarmentBand = () => (
       <ul>{([["Costing and TNA", "কস্টিং ও TNA"], ["LC and back-to-back", "LC ও ব্যাক-টু-ব্যাক"], ["Cutting and sewing", "কাটিং ও সেলাই"], ["AQL inspection", "AQL ইন্সপেকশন"], ["Shipment papers", "শিপমেন্টের কাগজ"], ["Profit of each order", "প্রতি অর্ডারের লাভ"]] as W[]).map((x) => <li key={x[0]}><Icon name="tick" size={15} weight="bold" />{t(x)}</li>)}</ul>
       <div className="row"><a className="btn big gold" href={chat(hello(GARMENTS))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={20} weight="bold" />{t("I want to see the demo", "ডেমো দেখতে চাই")}</a><a className="btn big line" href={to(GARMENTS)}>{t("See what is inside", "ভিতরে কী আছে দেখুন")}<Icon name="right" size={17} /></a></div>
     </div>
-    <a className="shots" href={to(GARMENTS)} aria-label={t("Garments ERP", "গার্মেন্টস ERP")}><img {...screen("garments", 1)} sizes="(max-width: 1080px) 92vw, 760px" width="1440" height="900" alt={t("The dashboard of a garment factory", "গার্মেন্টস ফ্যাক্টরির ড্যাশবোর্ড")} loading="lazy" decoding="async" /><img src="/sys/garments-m3-420.webp" width="420" height="909" alt="" loading="lazy" decoding="async" /></a>
+    <a className="shots" data-scroll data-tilt href={to(GARMENTS)} aria-label={t("Garments ERP", "গার্মেন্টস ERP")}><img {...screen("garments", 1)} sizes="(max-width: 1080px) 92vw, 760px" width="1440" height="900" alt={t("The dashboard of a garment factory", "গার্মেন্টস ফ্যাক্টরির ড্যাশবোর্ড")} loading="lazy" decoding="async" /><img src="/sys/garments-m3-420.webp" width="420" height="909" alt="" loading="lazy" decoding="async" /></a>
   </div></div></section>
 );
 

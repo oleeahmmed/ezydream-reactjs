@@ -12,11 +12,13 @@ export function motion() {
 
   // The place of the whole section is enough. Asking each card would lay out everything at once.
   const far = (e: Element) => (e.closest("main > section") ?? e).getBoundingClientRect().top > innerHeight;
-  const late = [...document.querySelectorAll<HTMLElement>("main :is(.ads > *, .doors > *, .way li, .shelf > *, .groups > *, .pair > *, .ruled > li, .years > li, .others > *)")].filter((e) => !e.closest(".slide") || innerWidth > 760).filter((e) => far(e) || e.getBoundingClientRect().top > innerHeight);
+  const late = [...document.querySelectorAll<HTMLElement>("main :is(.built-for > *, .tiles > *, .phases li, .journey ol > li, .needs li, .platforms .two, .ads > *, .doors > *, .way li, .shelf > *, .groups > *, .pair > *, .ruled > li, .years > li, .others > *)")].filter((e) => !e.closest(".slide") || innerWidth > 760).filter((e) => far(e) || e.getBoundingClientRect().top > innerHeight);
   const see = new IntersectionObserver((all) => { let n = 0; for (const { isIntersecting, target } of all) if (isIntersecting) { const e = target as HTMLElement; see.unobserve(e); e.style.setProperty("--wait", `${n++ * 70}ms`); e.dataset.in = "yes"; e.addEventListener("animationend", () => { delete e.dataset.in; e.style.removeProperty("--wait"); }, { once: true }); } }, { rootMargin: "0px 0px -8% 0px" });
   late.forEach((e) => { e.dataset.in = "wait"; see.observe(e); });
 
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  // Cards lean towards the mouse.
+  document.querySelectorAll<HTMLElement>("main :is(.built-for > *, .tile, .site, .doors a, .needs li)").forEach((e) => { e.dataset.tilt = "card"; });
   let now: HTMLElement | null = null;
   const rest = () => { now?.style.removeProperty("--x"); now?.style.removeProperty("--y"); now = null; };
   addEventListener("pointermove", (e) => {

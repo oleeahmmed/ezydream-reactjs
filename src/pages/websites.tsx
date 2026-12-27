@@ -3,7 +3,8 @@ import { t, type W } from "../lang";
 import { adOf } from "../names";
 import { Sites } from "../parts";
 import { Head } from "../shared";
-import { Build, InWriting, Talk } from "../talk";
+import { InWriting } from "../promise";
+import { Build, Talk } from "../talk";
 import { Top } from "../top";
 
 const KINDS: { icon: string; name: W; text: W }[] = [

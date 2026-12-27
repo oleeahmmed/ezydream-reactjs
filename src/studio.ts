@@ -198,8 +198,8 @@ function laptop(map: T.Texture) {
 }
 const phone = (map: T.Texture) => all(box(0.98, 2.05, 0.1, C.ink, 0.13, 0.25, 0.4), at(lit(0.9, 1.948, 0.1, map), 0, 0, 0.053));
 
-export interface Stage { play(on: boolean): void; size(): void; point(x: number, y: number): void; stop(): void }
-export async function mount(canvas: HTMLCanvasElement, name: string, still = false): Promise<Stage> {
+export interface Stage { play(on: boolean): void; size(): void; point(x: number, y: number): void; /** Somebody turns it by hand. */ turn(by: number): void; stop(): void }
+export async function mount(canvas: HTMLCanvasElement, name: string, still = false, /** Called when this computer is too slow for it. */ slow?: () => void): Promise<Stage> {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: still });
   renderer.setPixelRatio(still ? 1 : Math.min(devicePixelRatio, 1.75)); renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.06; renderer.shadowMap.enabled = true;
   const scene = new T.Scene(), room = new T.PMREMGenerator(renderer); scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.75;
@@ -212,16 +212,19 @@ export async function mount(canvas: HTMLCanvasElement, name: string, still = fal
   const ground = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: "#0b2556", opacity: 0.26 })); ground.rotation.x = -PI / 2; ground.receiveShadow = true; scene.add(ground);
   world.traverse((o) => { const m = o as T.Mesh; if (m.isMesh && !(m.material instanceof T.MeshBasicMaterial)) { m.castShadow = true; m.receiveShadow = true; } });
   const camera = new T.PerspectiveCamera(17.2, 1, 0.1, 60); camera.position.set(-1.5, 3.5, 12.4); camera.lookAt(0.08, 0.98, 0);
-  const rest = things.map(([o]) => o.position.y); let raf = 0, on = false, px = 0, py = 0, x = 0, y = 0;
+  const rest = things.map(([o]) => o.position.y), side = things.map(([o]) => o.rotation.y); let raf = 0, on = false, px = 0, py = 0, x = 0, y = 0, hand = 0, by = 0, begin = 0, last = 0, seen = 0, late = 0;
   const draw = (now = 0) => {
-    x += (px - x) * 0.06; y += (py - y) * 0.06; world.rotation.set(y * 0.05, x * 0.16, 0);
-    things.forEach(([o, far], i) => { if (far) o.position.y = rest[i]! + Math.sin(now / 1300 + i * 1.7) * far; });
+    x += (px - x) * 0.06; y += (py - y) * 0.06; hand += (by - hand) * 0.09;
+    // It starts exactly like the picture that was there, and then begins to sway.
+    if (on) { begin ||= now; const gap = now - last; last = now; if (gap < 1000 && ++seen <= 60) { if (gap > 45) late++; if (seen === 60 && late > 30 && slow) return slow(); } }
+    const sway = on ? Math.min(1, (now - begin) / 2500) : 0; world.rotation.set(y * 0.07, x * 0.2 + hand + Math.sin((now - begin) / 2600) * 0.07 * sway, 0);
+    things.forEach(([o, far], i) => { if (far) { o.position.y = rest[i]! + Math.sin(now / 1300 + i * 1.7) * far * 1.4 * sway; o.rotation.y = side[i]! + Math.sin(now / 1700 + i) * 0.22 * sway; } });
     renderer.render(scene, camera); if (on) raf = requestAnimationFrame(draw);
   };
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (!on) draw(); };
   size();
   return {
-    size, play(v) { if (v === on) return; on = v; if (on) raf = requestAnimationFrame(draw); else cancelAnimationFrame(raf); }, point(a2, b2) { px = a2; py = b2; },
+    size, play(v) { if (v === on) return; on = v; if (on) raf = requestAnimationFrame(draw); else cancelAnimationFrame(raf); }, point(a2, b2) { px = a2; py = b2; }, turn(v) { by = Math.max(-0.75, Math.min(0.75, v)); },
     stop() { on = false; cancelAnimationFrame(raf); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); if (m.material) [m.material].flat().forEach((k) => { (k as M).map?.dispose(); k.dispose(); }); }); room.dispose(); renderer.dispose(); },
   };
 }

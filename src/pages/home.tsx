@@ -14,7 +14,7 @@ import { Finder, Launcher } from "../phone";
 import { Before } from "../proof";
 import { Head } from "../shared";
 import { Ripple } from "../ripple";
-import { InWriting } from "../talk";
+import { InWriting } from "../promise";
 import { Logos } from "../world";
 import { AboutUs } from "./about";
 

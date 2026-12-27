@@ -1,11 +1,11 @@
-import { Asks, BigTop, Phases } from "../company";
+import { BigTop, Phases } from "../company";
 import { CLIENTS } from "../content";
 import { GarmentRooms, Journey } from "../garments";
 import { Icon } from "../icons";
 import { num, t, to, type W } from "../lang";
 import { Meet } from "../meet";
 import { Fixes } from "../parts";
-import { InWriting } from "../talk";
+import { Asks, InWriting } from "../promise";
 
 const HURTS: [W, W][] = [
   [["You hear that an order is late when the shipment is near", "অর্ডার যে পিছিয়ে, জানা যায় শিপমেন্টের আগে আগে"], ["The TNA counts back from the shipment, and shows early what is behind.", "শিপমেন্টের তারিখ ধরে TNA চলে, পিছিয়ে পড়া কাজ আগেই চোখে পড়ে।"]],
@@ -13,13 +13,13 @@ const HURTS: [W, W][] = [
   [["What a line made today is known in the evening", "কোন লাইনে কত হলো, জানা যায় সন্ধ্যায়"], ["Target, pieces and efficiency of every line, hour by hour.", "ঘণ্টায় ঘণ্টায় প্রতি লাইনের টার্গেট, পিস আর এফিসিয়েন্সি।"]],
   [["The dates of LCs and payments are kept in the head", "LC আর পেমেন্টের তারিখ মাথায় রাখতে হয়"], ["The limit of the LC, the back-to-back and the day to pay, on one page.", "LC-র লিমিট, ব্যাক-টু-ব্যাক আর পেমেন্টের দিন, এক পাতায়।"]],
 ];
-const ASKS: { q: W; a: W }[] = [
-  { q: ["Where can I open the demo?", "ডেমোটা কোথায় খুলব?"], a: ["This one we show ourselves, because every factory works in its own way. Tell us your kind of garments and the number of lines. We show it online, at your office or at ours in Mirpur.", "এটা আমরা নিজেরাই দেখাই, কারণ একেক ফ্যাক্টরির কাজ একেক রকম। কী পোশাক বানান আর কয়টা লাইন, জানান। অনলাইনে, আপনার অফিসে বা মিরপুরে আমাদের অফিসে দেখাব।"] },
-  { q: ["Are salary and attendance in it?", "বেতন আর হাজিরা কি এর ভিতরে?"], a: ["They are a separate system of ours, HR and salary. You can take both together, or only the one you need.", "ওটা আমাদের আলাদা সফটওয়্যার, HR ও বেতন। দুটো একসাথে নিতে পারেন, আবার যেটা দরকার শুধু সেটাও।"] },
-  { q: ["Can we start with one department?", "এক বিভাগ দিয়ে শুরু করা যাবে?"], a: ["Yes. Begin with merchandising, for example, and add the store and the floor later. The data stays where it is.", "যাবে। যেমন আগে মার্চেন্ডাইজিং, পরে স্টোর আর ফ্লোর। আগের ডেটা জায়গাতেই থাকবে।"] },
-  { q: ["Can we choose who sees what?", "কে কোনটা দেখবে, সেটা কি ঠিক করা যায়?"], a: ["Yes, by job. The floor, the store and quality see no prices of buyers and no profit.", "যায়, পদ অনুযায়ী। ফ্লোর, স্টোর আর কোয়ালিটির লোকজন বায়ারের দাম বা লাভ দেখতে পায় না।"] },
-  { q: ["Our factory has rules of its own. Can you build them?", "আমাদের নিজস্ব নিয়ম আছে, বানিয়ে দেবেন?"], a: ["Yes. We write it into the agreement, build it, show it to you, and then you check your own list.", "হ্যাঁ। চুক্তিতে লিখে নিই, বানিয়ে দেখাই, তারপর আপনি তালিকা মিলিয়ে বুঝে নেন।"] },
-  { q: ["What does it cost?", "খরচ কত?"], a: ["It depends on the lines, the people and what we build for you. After we have seen your work, you get the whole price in writing, before you pay.", "কয়টা লাইন, কতজন ব্যবহার করবে আর কী কী বানাতে হবে, তার উপর। কাজ দেখার পর পুরো দাম লিখে জানাই, টাকা দেওয়ার আগেই।"] },
+const ASKS: { icon: string; q: W; a: W }[] = [
+  { icon: "monitor", q: ["Where can I open the demo?", "ডেমোটা কোথায় খুলব?"], a: ["This one we show ourselves, because every factory works in its own way. Tell us your kind of garments and the number of lines. We show it online, at your office or at ours in Mirpur.", "এটা আমরা নিজেরাই দেখাই, কারণ একেক ফ্যাক্টরির কাজ একেক রকম। কী পোশাক বানান আর কয়টা লাইন, জানান। অনলাইনে, আপনার অফিসে বা মিরপুরে আমাদের অফিসে দেখাব।"] },
+  { icon: "wallet", q: ["Are salary and attendance in it?", "বেতন আর হাজিরা কি এর ভিতরে?"], a: ["They are a separate system of ours, HR and salary. You can take both together, or only the one you need.", "ওটা আমাদের আলাদা সফটওয়্যার, HR ও বেতন। দুটো একসাথে নিতে পারেন, আবার যেটা দরকার শুধু সেটাও।"] },
+  { icon: "route", q: ["Can we start with one department?", "এক বিভাগ দিয়ে শুরু করা যাবে?"], a: ["Yes. Begin with merchandising, for example, and add the store and the floor later. The data stays where it is.", "যাবে। যেমন আগে মার্চেন্ডাইজিং, পরে স্টোর আর ফ্লোর। আগের ডেটা জায়গাতেই থাকবে।"] },
+  { icon: "shield", q: ["Can we choose who sees what?", "কে কোনটা দেখবে, সেটা কি ঠিক করা যায়?"], a: ["Yes, by job. The floor, the store and quality see no prices of buyers and no profit.", "যায়, পদ অনুযায়ী। ফ্লোর, স্টোর আর কোয়ালিটির লোকজন বায়ারের দাম বা লাভ দেখতে পায় না।"] },
+  { icon: "wrench", q: ["Our factory has rules of its own. Can you build them?", "আমাদের নিজস্ব নিয়ম আছে, বানিয়ে দেবেন?"], a: ["Yes. We write it into the agreement, build it, show it to you, and then you check your own list.", "হ্যাঁ। চুক্তিতে লিখে নিই, বানিয়ে দেখাই, তারপর আপনি তালিকা মিলিয়ে বুঝে নেন।"] },
+  { icon: "tag", q: ["What does it cost?", "খরচ কত?"], a: ["It depends on the lines, the people and what we build for you. After we have seen your work, you get the whole price in writing, before you pay.", "কয়টা লাইন, কতজন ব্যবহার করবে আর কী কী বানাতে হবে, তার উপর। কাজ দেখার পর পুরো দাম লিখে জানাই, টাকা দেওয়ার আগেই।"] },
 ];
 const FIRST = CLIENTS.find((c) => c.work[0] === "Garment ERP")!;
 

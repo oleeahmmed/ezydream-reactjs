@@ -7,7 +7,8 @@ import { Jump, Rows } from "../phone";
 import { Tiles } from "../tiles";
 import { Dots, Head, screen } from "../shared";
 import { systemOf } from "../systems";
-import { Build, InWriting, Talk } from "../talk";
+import { InWriting } from "../promise";
+import { Build, Talk } from "../talk";
 import { Top } from "../top";
 
 /** One system: what it does, how it looks, and how to try it. */

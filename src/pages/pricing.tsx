@@ -5,7 +5,8 @@ import { Steps } from "../parts";
 import { NAMES } from "../names";
 import { LARGE, SMALL, startOf, taka } from "../price";
 import { chat, Head, hello } from "../shared";
-import { Fit, InWriting } from "../talk";
+import { InWriting } from "../promise";
+import { Fit } from "../talk";
 
 const MAKES: [W, W, W][] = [
   [["Which parts you take", "কোন কোন অংশ নেবেন"], ["Only the shop counter", "শুধু দোকানের কাউন্টার"], ["Counter, stock, accounts and salary", "কাউন্টার, স্টক, হিসাব আর বেতন"]],

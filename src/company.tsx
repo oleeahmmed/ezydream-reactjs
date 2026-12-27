@@ -3,6 +3,7 @@ import { CLIENTS, CONTACT, TEAM } from "./content";
 import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
 import { demoLink } from "./names";
+import { Asks } from "./promise";
 import { BIG, Head, screen, tel } from "./shared";
 
 /* What we mostly do: the ERP of a large company. The parts look like the ERP itself: its cover, its tabs, its window and its table. */
@@ -21,14 +22,14 @@ const ROOMS: Room[] = [
 
 /** The ERP on the page: pick a department and see its real screen. */
 export function Rooms({ rooms = ROOMS, note }: { rooms?: Room[]; /** Instead of a link to the live demo. */ note?: W }) {
-  const [at, set] = useState(0), [seen, see] = useState([0]), pick = (i: number) => { set(i); see((s) => (s.includes(i) ? s : [...s, i])); }, room = rooms[at]!;
+  const [at, set] = useState(0), [was, leave] = useState(-1), [seen, see] = useState([0]), pick = (i: number) => { if (i === at) return; leave(at); set(i); see((s) => (s.includes(i) ? s : [...s, i])); }, room = rooms[at]!;
   return (
     <div className="rooms">
       <div className="seg" role="group" aria-label={t("Departments", "বিভাগ")}>{rooms.map((r, i) => <button key={r.name[0]} aria-pressed={i === at} onClick={() => pick(i)} onPointerEnter={() => see((s) => (s.includes(i) ? s : [...s, i]))}><Icon name={r.icon} size={18} />{t(r.name)}</button>)}</div>
       <p aria-live="polite">{t(room.says)}{note ? <span>{t(note)}</span> : <a href={demoLink(room.key)} target="_blank" rel="noreferrer">{t("Open this page live", "এই পাতাটা লাইভ দেখুন")}<Icon name="out" size={15} /></a>}</p>
-      <div className="window">{rooms.map((r, i) => seen.includes(i) && (
-        <picture key={r.name[0]} className={i === at ? "on" : ""}><source media="(max-width: 760px)" srcSet={`/sys/${r.key}-${r.phone ?? "m"}-420.webp 420w, /sys/${r.key}-${r.phone ?? "m"}-840.webp 840w`} sizes="min(72vw, 300px)" /><img {...screen(r.key, r.n)} sizes="(max-width: 1240px) 96vw, 1200px" width="1440" height="900" alt={i === at ? t(`EzyDream ERP, the page for ${r.name[0].toLowerCase()}`, `EzyDream ERP-র ${r.name[1]} পাতা`) : ""} aria-hidden={i !== at} fetchPriority={i ? "auto" : "high"} /></picture>
-      ))}</div>
+      <div className="window" data-scroll data-tilt>{rooms.map((r, i) => seen.includes(i) && (
+        <picture key={r.name[0]} className={i === at ? "on" : i === was ? "gone" : ""}><source media="(max-width: 760px)" srcSet={`/sys/${r.key}-${r.phone ?? "m"}-420.webp 420w, /sys/${r.key}-${r.phone ?? "m"}-840.webp 840w`} sizes="min(72vw, 300px)" /><img {...screen(r.key, r.n)} sizes="(max-width: 1240px) 96vw, 1200px" width="1440" height="900" alt={i === at ? t(`EzyDream ERP, the page for ${r.name[0].toLowerCase()}`, `EzyDream ERP-র ${r.name[1]} পাতা`) : ""} aria-hidden={i !== at} fetchPriority={i ? "auto" : "high"} /></picture>
+      ))}{[rooms[1]!, rooms[2]!, rooms[5]!].map((r) => <span key={r.name[0]} className="cube only-d" aria-hidden>{[0, 1, 2, 3, 4, 5].map((n) => <i key={n}><Icon name={r.icon} size={34} /></i>)}</span>)}</div>
     </div>
   );
 }
@@ -114,12 +115,11 @@ export const Crew = () => (
 );
 
 /** Questions of a large company, answered with what we already promise elsewhere on the website. */
-export const BIG_ASKS: { q: W; a: W }[] = [
-  { q: ["Which ERP do you work with?", "আপনারা কোন ERP নিয়ে কাজ করেন?"], a: ["Mostly Odoo, because it is open source and can be changed to fit your work. We also work with SAP Business One, ERPNext and QuickBooks.", "বেশির ভাগ Odoo, কারণ এটা ওপেন সোর্স আর আপনার কাজের মতো করে বদলানো যায়। SAP Business One, ERPNext আর QuickBooks নিয়েও কাজ করি।"] },
-  { q: ["How long does an ERP project take?", "ERP চালু করতে কত দিন লাগে?"], a: ["3 to 12 months for a whole company. It depends on the number of departments and on what has to be built. The first part starts early.", "পুরো কোম্পানির জন্য ৩ থেকে ১২ মাস। কয়টা বিভাগ, আর কতটুকু নতুন করে বানাতে হবে, তার উপর নির্ভর করে। প্রথম অংশ আগেই চালু হয়।"] },
-  { q: ["What does an ERP cost for a large company?", "বড় কোম্পানির ERP-র খরচ কত?"], a: ["It depends on the people, the branches and what we build for you. After the survey you get the whole price in writing, before you pay.", "ইউজার, শাখা আর আপনার জন্য কী কী বানাতে হবে, তার উপর। সার্ভের পর পুরো দাম লিখে জানাই, টাকা দেওয়ার আগেই।"] },
-  { q: ["We already use other software. Do we have to throw it away?", "আমাদের তো সফটওয়্যার আছে। সেটা কি ফেলে দিতে হবে?"], a: ["No. We can connect the ERP to it, or bring your data over and replace it later, one part at a time.", "না। ERP-র সাথে সেটা যুক্ত করা যায়। চাইলে ডেটা এনে ধীরে ধীরে এক এক অংশ বদলানো যায়।"] },
-  { q: ["Can you build a process that only we have?", "আমাদের নিজস্ব নিয়মের কাজ বানিয়ে দিতে পারবেন?"], a: ["Yes, much of our work is like that. It goes into the agreement, we build it and show it to you, and you check your own list before we call it finished.", "হ্যাঁ, আমাদের বেশির ভাগ কাজই এমন। চুক্তিতে লেখা থাকে, বানিয়ে দেখাই, আপনি নিজের তালিকা মিলিয়ে বুঝে নেন।"] },
+export const BIG_ASKS: { icon: string; q: W; a: W }[] = [
+  { icon: "stack", q: ["Which ERP do you work with?", "আপনারা কোন ERP নিয়ে কাজ করেন?"], a: ["Mostly Odoo, because it is open source and can be changed to fit your work. We also work with SAP Business One, ERPNext and QuickBooks.", "বেশির ভাগ Odoo, কারণ এটা ওপেন সোর্স আর আপনার কাজের মতো করে বদলানো যায়। SAP Business One, ERPNext আর QuickBooks নিয়েও কাজ করি।"] },
+  { icon: "clock", q: ["How long does an ERP project take?", "ERP চালু করতে কত দিন লাগে?"], a: ["3 to 12 months for a whole company. It depends on the number of departments and on what has to be built. The first part starts early.", "পুরো কোম্পানির জন্য ৩ থেকে ১২ মাস। কয়টা বিভাগ, আর কতটুকু নতুন করে বানাতে হবে, তার উপর নির্ভর করে। প্রথম অংশ আগেই চালু হয়।"] },
+  { icon: "tag", q: ["What does an ERP cost for a large company?", "বড় কোম্পানির ERP-র খরচ কত?"], a: ["It depends on the people, the branches and what we build for you. After the survey you get the whole price in writing, before you pay.", "ইউজার, শাখা আর আপনার জন্য কী কী বানাতে হবে, তার উপর। সার্ভের পর পুরো দাম লিখে জানাই, টাকা দেওয়ার আগেই।"] },
+  { icon: "repeat", q: ["We already use other software. Do we have to throw it away?", "আমাদের তো সফটওয়্যার আছে। সেটা কি ফেলে দিতে হবে?"], a: ["No. We can connect the ERP to it, or bring your data over and replace it later, one part at a time.", "না। ERP-র সাথে সেটা যুক্ত করা যায়। চাইলে ডেটা এনে ধীরে ধীরে এক এক অংশ বদলানো যায়।"] },
+  { icon: "wrench", q: ["Can you build a process that only we have?", "আমাদের নিজস্ব নিয়মের কাজ বানিয়ে দিতে পারবেন?"], a: ["Yes, much of our work is like that. It goes into the agreement, we build it and show it to you, and you check your own list before we call it finished.", "হ্যাঁ, আমাদের বেশির ভাগ কাজই এমন। চুক্তিতে লেখা থাকে, বানিয়ে দেখাই, আপনি নিজের তালিকা মিলিয়ে বুঝে নেন।"] },
 ];
-export const Asks = ({ title, list }: { title: W; list: { q: W; a: W }[] }) => <section className="big-asks"><div className="wrap"><Head title={title} /><div>{list.map((x, i) => <details key={x.q[0]} open={!i}><summary>{t(x.q)}<Icon name="down" size={18} weight="bold" /></summary><p>{t(x.a)}</p></details>)}</div></div></section>;
 export const BigAsks = () => <Asks title={["Questions before an ERP project", "ERP শুরুর আগে যা জানতে চান"]} list={BIG_ASKS} />;

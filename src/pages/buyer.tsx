@@ -6,7 +6,8 @@ import { Fixes, Steps } from "../parts";
 import { Jump } from "../phone";
 import { Tiles } from "../tiles";
 import { Dots, Head, screen } from "../shared";
-import { InWriting, Unlisted } from "../talk";
+import { InWriting } from "../promise";
+import { Unlisted } from "../talk";
 import { Top } from "../top";
 
 /** One kind of business: its problems, three steps with real pages, and the software for it. */

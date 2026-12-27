@@ -5,7 +5,7 @@ import { Live } from "../live";
 import { Clients } from "../parts";
 import { Before } from "../proof";
 import { Head } from "../shared";
-import { InWriting } from "../talk";
+import { InWriting } from "../promise";
 
 /** Good for any company, us too. The answers can all be checked. */
 const CHECK: { q: W; why: W; a: W; go: [string, W] }[] = [

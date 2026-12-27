@@ -5,7 +5,7 @@ import { t } from "../lang";
 import { Meet } from "../meet";
 import { demoLink } from "../names";
 import { Apps } from "../parts";
-import { InWriting } from "../talk";
+import { InWriting } from "../promise";
 
 /** For large companies: what we do most. */
 export default function Company() {

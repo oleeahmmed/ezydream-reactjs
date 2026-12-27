@@ -4,7 +4,8 @@ import { Icon } from "../icons";
 import { t, type W } from "../lang";
 import { adOf } from "../names";
 import { Head } from "../shared";
-import { Build, InWriting, Talk } from "../talk";
+import { InWriting } from "../promise";
+import { Build, Talk } from "../talk";
 import { Top } from "../top";
 
 const COLUMNS: W[] = [["The job", "কাজ"], ["What it does", "AI যা করে"], ["What you do", "আপনি যা করেন"]];
