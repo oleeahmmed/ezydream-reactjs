@@ -1,13 +1,14 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "@fontsource-variable/ibm-plex-sans";
-import "@fontsource-variable/anek-bangla";
+import "./font.css";
 import "./styles.css";
 import "./phone.css";
 import "./parts.css";
 import "./trust.css";
 import "./price.css";
+import "./erp.css";
 import { speak } from "./lang";
 import { Layout } from "./layout";
+import { measure } from "./measure";
 import { motion } from "./motion";
 import { isEnglish, pageAt, ROUTES } from "./routes";
 
@@ -17,3 +18,4 @@ const app = <Layout at={at}><Page at={at} /></Layout>;
 // The build already wrote the page into the file. While developing it is made here.
 if (root.firstElementChild) hydrateRoot(root, app); else createRoot(root).render(app);
 motion();
+measure();

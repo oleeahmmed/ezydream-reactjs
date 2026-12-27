@@ -16,7 +16,7 @@ export function Ripple() {
   return (
     <section className="ripple pale">
       <div className="wrap">
-        <Head title={["Sell one thing, and the whole company knows", "একটা বিক্রি হলেই পুরো কোম্পানি জেনে যায়"]} text={["Press the yellow button. Watch who hears about it.", "হলুদ বাটনটা চাপুন। দেখুন কে কে সাথে সাথে জেনে যায়।"]}>
+        <Head title={["Sell one thing, and the whole company knows", "একটা বিক্রি হলেই পুরো কোম্পানি জেনে যায়"]} text={["Press the button. Watch who hears about it.", "বাটনটা চাপুন। দেখুন কে কে সাথে সাথে জেনে যায়।"]}>
           <div className="tabs" role="group" aria-label={t("Kind of business", "ব্যবসার ধরন")}>{RIPPLES.map((x, i) => <button key={x.key} aria-pressed={i === at} onClick={() => pick(i)}><Icon name={x.icon} size={18} />{t(x.tab)}</button>)}</div>
         </Head>
         <div className="flow" ref={box} key={r.key}>

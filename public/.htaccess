@@ -5,9 +5,25 @@ DirectorySlash Off
 Options -Indexes
 ErrorDocument 404 /404.html
 RewriteEngine On
+# One address: www goes to the one without.
+RewriteCond %{HTTP_HOST} ^www\.ezydream\.com$ [NC]
+RewriteRule ^ https://ezydream.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Pages of the old website that Google still knows.
+RewriteRule ^contactus(\.html)?/?$ /contact [L,R=301]
+RewriteRule ^aboutus(\.html)?/?$ /about [L,R=301]
+RewriteRule ^(solutions?|shop)(\.html)?/?$ /software [L,R=301]
+RewriteRule ^blog(/.*)?$ /guides [L,R=301]
+RewriteRule ^t&c(\.html)?/?$ /terms [L,R=301]
+RewriteRule ^cv(/.*)?$ - [G]
+# /about.html, as Google knows it, goes to /about.
+RewriteCond %{THE_REQUEST} \s/(about|clients|faq)\.html[\s?]
+RewriteRule ^ /%1 [L,R=301]
+# /crm/ goes to /crm, so each page has one address.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [L,R=301]
 # A folder without a page of the same name gets its slash: /shop becomes /shop/.
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteCond %{DOCUMENT_ROOT}/$1.html !-f
@@ -15,6 +31,9 @@ RewriteRule ^(.+[^/])$ /$1/ [L,R=301]
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ /$1.html [L]
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>

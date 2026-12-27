@@ -5,7 +5,8 @@ import { Icon } from "../icons";
 import { t, type W } from "../lang";
 import { ADS, adName, adOf } from "../names";
 import { Questions } from "../faq";
-import { chat, Head, hello, tel } from "../shared";
+import { count } from "../measure";
+import { chat, Head, hello, send as post, tel } from "../shared";
 
 const OTHER: W = ["Something else", "অন্য কিছু"];
 export default function Contact() {
@@ -13,8 +14,8 @@ export default function Contact() {
   // /contact?need=crm comes from the page of a system, /contact?for=shop from the page of a business.
   useEffect(() => { const q = new URLSearchParams(location.search), field = (n: string) => form.current!.elements.namedItem(n) as HTMLSelectElement, ad = adOf(q.get("need") ?? ""), b = BUYERS.find((x) => x.key === q.get("for")); if (ad) field("need").value = adName(ad); if (b) { field("business").value = t(b.name); field("need").value = adName(adOf(b.use[0]!)!); } }, []);
   const text = () => { const f = new FormData(form.current!), v = (k: string) => String(f.get(k) ?? "").trim(); return [t("Hello EzyDream.", "হ্যালো EzyDream,"), `${t("Name", "নাম")}: ${v("name")}`, `${t("Phone", "ফোন")}: ${v("phone")}`, `${t("Business", "ব্যবসা")}: ${v("business")}`, `${t("I need", "দরকার")}: ${v("need")}`, v("more")].filter(Boolean).join("\n"); };
-  const send = (e: FormEvent) => { e.preventDefault(); open(chat(text()), "_blank", "noopener"); };
-  const mail = () => { if (form.current!.reportValidity()) location.href = `mailto:${CONTACT.mail}?subject=${encodeURIComponent(t("I want to see a demo", "ডেমো দেখতে চাই"))}&body=${encodeURIComponent(text())}`; };
+  const send = (e: FormEvent) => { e.preventDefault(); post(text()); };
+  const mail = () => { if (!form.current!.reportValidity()) return; count("form"); location.href = `mailto:${CONTACT.mail}?subject=${encodeURIComponent(t("I want to see a demo", "ডেমো দেখতে চাই"))}&body=${encodeURIComponent(text())}`; };
   return (
     <>
       <section className="contact pale">

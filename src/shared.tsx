@@ -3,6 +3,7 @@ import { buyerOf } from "./buyers";
 import { CONTACT } from "./content";
 import { Icon } from "./icons";
 import { t, type W } from "./lang";
+import { count } from "./measure";
 import { adName, adOf } from "./names";
 
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10,6 +11,8 @@ export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 export const screen = (key: string, n: number) => ({ src: `/sys/${key}-${n}-1440.webp`, srcSet: [720, 1440, 2400].map((w) => `/sys/${key}-${n}-${w}.webp ${w}w`).join(", ") });
 export const art = (key: string) => ({ src: `/art/${key}-1200.webp`, srcSet: `/art/${key}-640.webp 640w, /art/${key}-1200.webp 1200w`, width: 1200, height: 675 });
 export const chat = (text?: string) => `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+/** A form: opens WhatsApp with the message in it. */
+export const send = (text: string) => { count("form"); open(chat(text), "_blank", "noopener"); };
 export const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, "")}`;
 /** The first message on WhatsApp. It already says what the page was about. */
 export const hello = (at: string) => {

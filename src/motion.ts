@@ -7,10 +7,12 @@ import { calm } from "./shared";
 export function motion() {
   if (calm()) return;
   const parts = [...document.querySelectorAll<HTMLElement>("[data-scroll]")]; let asked = false;
-  const roll = () => { asked = false; for (const e of parts) { const r = e.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) e.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75))).toFixed(3)); } };
+  const roll = () => { asked = false; for (const e of parts) { const s = e.closest("main > section")?.getBoundingClientRect(); if (s && (s.top > innerHeight + 200 || s.bottom < -200)) continue; const r = e.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) e.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75))).toFixed(3)); } };
   if (parts.length) { roll(); addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(roll); } }, { passive: true }); addEventListener("resize", roll); }
 
-  const late = [...document.querySelectorAll<HTMLElement>("main :is(.ads > *, .doors > *, .way li, .shelf > *, .groups > *, .pair > *, .ruled > li, .years > li, .others > *)")].filter((e) => !e.closest(".slide") || innerWidth > 760).filter((e) => e.getBoundingClientRect().top > innerHeight);
+  // The place of the whole section is enough. Asking each card would lay out everything at once.
+  const far = (e: Element) => (e.closest("main > section") ?? e).getBoundingClientRect().top > innerHeight;
+  const late = [...document.querySelectorAll<HTMLElement>("main :is(.ads > *, .doors > *, .way li, .shelf > *, .groups > *, .pair > *, .ruled > li, .years > li, .others > *)")].filter((e) => !e.closest(".slide") || innerWidth > 760).filter((e) => far(e) || e.getBoundingClientRect().top > innerHeight);
   const see = new IntersectionObserver((all) => { let n = 0; for (const { isIntersecting, target } of all) if (isIntersecting) { const e = target as HTMLElement; see.unobserve(e); e.style.setProperty("--wait", `${n++ * 70}ms`); e.dataset.in = "yes"; e.addEventListener("animationend", () => { delete e.dataset.in; e.style.removeProperty("--wait"); }, { once: true }); } }, { rootMargin: "0px 0px -8% 0px" });
   late.forEach((e) => { e.dataset.in = "wait"; see.observe(e); });
 

@@ -4,9 +4,9 @@ import { num, t, to, type W } from "./lang";
 import { adName, adOf } from "./names";
 import { ASKED, pitchOf, WORD } from "./pitch";
 import { fromText, startOf } from "./price";
-import { chat, Head, Mark } from "./shared";
+import { Head, Mark, send as post } from "./shared";
 
-const go = (lines: string[]) => open(chat(lines.join("\n")), "_blank", "noopener");
+const go = (lines: string[]) => post(lines.join("\n"));
 /** What to say about one product before showing it: the buyer's own thoughts, then our answer. */
 export function Talk({ at, good }: { at: string; good?: W[] }) {
   const p = pitchOf(at)!, [know, wrong, ours] = p.says;

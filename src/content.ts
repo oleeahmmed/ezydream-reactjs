@@ -168,7 +168,14 @@ export const BELIEFS: { name: W; text: W }[] = [
 /** The chat on the website. It answers by itself from src/chat.tsx and costs nothing.
     messenger: the name of the Facebook page, such as "ezydream". When it is here, the chat also shows Messenger.
     chatwoot: the address of your Chatwoot and the token of its website inbox. When both are here, "talk to a person" opens Chatwoot, and the page Privacy says so. */
-export const CHAT: { messenger: string; chatwoot: { url: string; token: string } } = { messenger: "", chatwoot: { url: "", token: "" } };
+export const CHAT: { messenger: string; chatwoot: { url: string; token: string } } = { messenger: "ezydreambd", chatwoot: { url: "https://app.chatwoot.com", token: "88Nd34fjgpHwd3St87tFEwxk" } };
+
+/** Our pages elsewhere. In the footer. index.html has them too, for Google (sameAs). */
+export const SOCIAL: { icon: string; name: string; url: string }[] = [{ icon: "facebook", name: "Facebook", url: "https://www.facebook.com/ezydreambd" }, { icon: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/company/ezydream-com/" }];
+
+/** Counting visitors. Empty means: nothing is loaded, and the page Privacy says so. With a number, that page changes by itself.
+    google: Google Analytics, such as "G-XXXXXXX". pixel: the number of the Meta Pixel. linkedin: the partner ID of the Insight Tag. proof: the code of Google Search Console (the part in content="..."). */
+export const MEASURE = { google: "G-HQQ4506CQQ", pixel: "787428447589246", linkedin: "", proof: "" };
 
 /** Where our customers are. The number of companies comes from CLIENTS. */
 export const PLACES: { name: W; lat: number; lon: number }[] = [

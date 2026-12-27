@@ -1,3 +1,4 @@
+import { BIG, BIG_ASKS } from "./company";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { BUYERS, buyerOf } from "./buyers";
 import { CHAT, CONTACT, QUESTIONS } from "./content";
@@ -26,6 +27,7 @@ const SYSTEMS: Record<string, string> = {
 const PRICE: W = ["Small software starts at Tk 500 a month, a large ERP at Tk 20,000. More people, branches or parts cost a bit more. You get the whole price in writing.", "ছোট সফটওয়্যার মাসে ৫০০ টাকা থেকে, বড় ERP ২০,০০০ টাকা থেকে শুরু। ইউজার, শাখা বা মডিউল বেশি হলে একটু বাড়ে। পুরো দাম লিখে জানাব।"];
 const ALL: { words: string; say: W; link?: [string, W]; human?: boolean }[] = [
   { words: "price cost dam taka koto rate charge fee monthly package দাম খরচ টাকা কত প্যাকেজ মূল্য", say: PRICE, link: ["pricing", ["See the prices", "সব দাম দেখুন"]] },
+  { words: "odoo sap erpnext quickbooks opensource platform ওডু ওডো স্যাপ কুইকবুকস", say: BIG_ASKS[0]!.a, link: [BIG, ["ERP for large companies", "বড় কোম্পানির ERP"]] },
   { words: "garment garments গার্মেন্টস গার্মেন্ট poshak পোশাক textile টেক্সটাইল", say: ["We make ERP for garment factories. Tell us how many lines and people you have, and we show you how it fits.", "আমরা গার্মেন্টস ফ্যাক্টরির ERP বানাই। কয়টা লাইন আর কত মানুষ বলুন, আপনার কাজের সাথে কীভাবে মেলে দেখাব।"], human: true },
   { words: "demo try dekhte dekhao test ডেমো দেখতে দেখান চালিয়ে", say: ["Every system has a free demo. One click and you are in.", "সব সফটওয়্যারের ফ্রি ডেমো আছে। এক ক্লিকেই ঢুকে যাবেন।"], link: ["demo", ["Pick a demo", "ডেমো বেছে নিন"]] },
   { words: "address office where thikana kothay ঠিকানা অফিস কোথায় visit", say: [`${CONTACT.street[0]}, ${CONTACT.area[0]}. Call before you come.`, `${CONTACT.street[1]}, ${CONTACT.area[1]}। আসার আগে একটা ফোন দিন।`], link: ["contact", ["Open the map", "ম্যাপ দেখুন"]] },
@@ -55,33 +57,34 @@ function answer(text: string): Said {
 const openNow = () => { const d = new Date(Date.now() + 6 * 36e5), h = CONTACT.open[d.getUTCDay()]; return !!h && d.getUTCHours() >= h[0] && d.getUTCHours() < h[1]; };
 
 type Woot = { toggle(v: string): void };
-/** Loads Chatwoot when somebody asks for a person, not before. */
-function person() {
+/** Loads Chatwoot when somebody asks for a person, not before. Our own box closes when it is there. If it cannot load, WhatsApp opens. */
+function person(close: () => void, message: string) {
   const w = window as unknown as { $chatwoot?: Woot; chatwootSettings?: object; chatwootSDK?: { run(o: object): void } }, { url, token } = CHAT.chatwoot;
-  if (w.$chatwoot) return w.$chatwoot.toggle("open");
-  w.chatwootSettings = { hideMessageBubble: true, position: "right", locale: isBn() ? "bn" : "en" }; addEventListener("chatwoot:ready", () => w.$chatwoot!.toggle("open"), { once: true });
-  const s = document.createElement("script"); s.src = `${url}/packs/js/sdk.js`; s.async = true; s.onload = () => w.chatwootSDK!.run({ websiteToken: token, baseUrl: url }); document.head.append(s);
+  if (w.$chatwoot) { w.$chatwoot.toggle("open"); return close(); }
+  w.chatwootSettings = { hideMessageBubble: true, position: "right", locale: isBn() ? "bn" : "en" }; addEventListener("chatwoot:ready", () => { w.$chatwoot!.toggle("open"); close(); }, { once: true });
+  const s = document.createElement("script"); s.src = `${url}/packs/js/sdk.js`; s.async = true; s.onload = () => w.chatwootSDK!.run({ websiteToken: token, baseUrl: url }); s.onerror = () => { s.remove(); location.href = chat(message); }; document.head.append(s);
 }
 
 const KEEP = "chat";
 export default function Chat({ at, first, close }: { at: string; first: string; close: () => void }) {
-  const here = nameOf(at) ?? nameOf(buyerOf(at)?.use[0] ?? ""), [said, set] = useState<Said[]>(() => { try { return JSON.parse(sessionStorage.getItem(KEEP) ?? "[]"); } catch { return []; } }), [text, type] = useState(""), end = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), done = useRef("");
+  const here = nameOf(at) ?? nameOf(buyerOf(at)?.use[0] ?? ""), [said, set] = useState<Said[]>(() => { try { return JSON.parse(sessionStorage.getItem(KEEP) ?? "[]"); } catch { return []; } }), [text, type] = useState(""), end = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), done = useRef(""), [waits, wait] = useState(false);
   const send = (q: string) => { if (q.trim()) set((x) => [...x, { me: true, text: q.trim() }, answer(q)]); };
   useEffect(() => { if (first && done.current !== first) { done.current = first; send(first); } }, [first]);
   useEffect(() => { try { sessionStorage.setItem(KEEP, JSON.stringify(said.slice(-30))); } catch { /* A private window: nothing is kept. */ } end.current?.scrollIntoView({ block: "end" }); }, [said]);
   useEffect(() => { if (matchMedia("(hover: hover)").matches) field.current?.focus(); const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); }; addEventListener("keydown", key); return () => removeEventListener("keydown", key); }, [close]);
   const asked = said.filter((x) => x.me).map((x) => x.text), message = [t("Hello EzyDream.", "হ্যালো EzyDream,"), ...(here ? [`${t("About", "বিষয়")}: ${t(here.name)}`] : []), ...(asked.length ? [t("I want to know:", "আমি জানতে চাই:"), ...asked.slice(-5).map((x) => `- ${x}`)] : [t("I want to talk.", "আমি কথা বলতে চাই।")])].join("\n");
+  const ask = () => { wait(true); person(close, message); };
   const live = !!CHAT.chatwoot.url && !!CHAT.chatwoot.token, on = openNow();
   const quick: [string, () => void][] = here ? [[t("What does it cost?", "দাম কত?"), () => send(t("What does it cost?", "দাম কত?"))], [t("How long does it take?", "চালু করতে কত দিন?"), () => send(t("How long does it take?", "চালু করতে কত দিন লাগে?"))], [t("Will you teach my staff?", "আমার লোককে শেখাবেন?"), () => send(t("Is there training for my staff?", "আমার কর্মীদের কি ট্রেনিং দেবেন?"))]] : BUYERS.map((b) => [t(b.name), () => set((x) => [...x, { me: true, text: t(b.name) }, { text: t(b.text), show: b.use[0]! }])]);
   const Bubble = ({ x }: { x: Said }): ReactNode => { const n = x.show ? nameOf(x.show) : undefined; return (
     <li className={x.me ? "me" : ""}><p>{x.text}</p>
-      {(n || x.link || x.human) && <div>{x.link && <a className="btn main" href={to(x.link[0])}>{x.link[1]}</a>}{n && <a className={x.link ? "btn" : "btn main"} href={demoLink(n.key)} target="_blank" rel="noreferrer"><Icon name="play" size={14} weight="bold" />{t("Open the demo", "ডেমো খুলুন")}</a>}{n && at !== n.key && <a className="btn" href={to(n.key)}>{t("Read more", "বিস্তারিত")}</a>}{x.human && (live ? <button className="btn main" onClick={person}>{t("Talk to a person", "মানুষের সাথে কথা বলুন")}</button> : <a className="btn wa" href={chat(message)} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={16} weight="bold" />{t("Send on WhatsApp", "WhatsApp-এ পাঠান")}</a>)}</div>}
+      {(n || x.link || x.human) && <div>{x.link && <a className="btn main" href={to(x.link[0])}>{x.link[1]}</a>}{n && <a className={x.link ? "btn" : "btn main"} href={demoLink(n.key)} target="_blank" rel="noreferrer"><Icon name="play" size={14} weight="bold" />{t("Open the demo", "ডেমো খুলুন")}</a>}{n && at !== n.key && <a className="btn" href={to(n.key)}>{t("Read more", "বিস্তারিত")}</a>}{x.human && (live ? <button className="btn main" disabled={waits} onClick={ask}>{waits ? t("Opening…", "খুলছে…") : t("Talk to a person", "মানুষের সাথে কথা বলুন")}</button> : <a className="btn wa" href={chat(message)} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={16} weight="bold" />{t("Send on WhatsApp", "WhatsApp-এ পাঠান")}</a>)}</div>}
     </li>); };
   return (
     <div className="chat" role="dialog" aria-label={t("Chat with EzyDream", "EzyDream চ্যাট")}>
       <header><img src="/mark.webp" alt="" /><p><b>EzyDream</b><span className={on ? "on" : ""}>{on ? t("Our office is open now", "এখন অফিস খোলা") : t("Office closed, support is open 24 hours", "অফিস বন্ধ, সাপোর্ট ২৪ ঘণ্টা খোলা")}</span></p><button onClick={close} aria-label={t("Close the chat", "চ্যাট বন্ধ করুন")}><Icon name="x" size={20} /></button></header>
       <nav aria-label={t("Talk to a person", "মানুষের সাথে কথা বলুন")}>
-        {live && <button onClick={person}><Icon name="chat" size={18} />{t("A person", "মানুষ")}</button>}
+        {live && <button disabled={waits} onClick={ask}><Icon name="chat" size={18} />{waits ? t("Opening…", "খুলছে…") : t("A person", "মানুষ")}</button>}
         <a href={chat(message)} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={18} weight="bold" />WhatsApp</a>
         {CHAT.messenger && <a href={`https://m.me/${CHAT.messenger}`} target="_blank" rel="noreferrer"><Icon name="messenger" size={18} weight="bold" />Messenger</a>}
         <a href={tel(CONTACT.phones[0]!)}><Icon name="phone" size={18} />{t("Call", "ফোন")}</a>

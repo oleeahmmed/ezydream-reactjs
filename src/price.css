@@ -1,8 +1,8 @@
 /* Prices (src/price.ts) and the two phone numbers. */
 .call-us > span { display: grid; gap: 1px; } .call-us a { color: var(--text-2); font-size: 13px; line-height: 1.35; } .call-us a b { margin-right: 6px; color: var(--text); font-size: 14px; } .call-us a:hover, .call-us a:hover b { color: var(--link); }
 .btn small { margin-left: 2px; font-size: 14px; font-weight: 500; opacity: 0.85; } .ways a small { margin-left: 8px; color: var(--text-2); font-size: 14px; font-weight: 400; }
-.hero .from { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: -10px 0 24px; font-size: 16px; } .from b { color: #ffd23f; font-size: 21px; font-weight: 700; } .from a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.sum { margin: 0 0 18px; padding: 14px 0; border-block: 1px solid #ffffff40; } .sum b { display: block; color: #ffd23f; font-size: 24px; font-weight: 700; line-height: 1.25; } .sum span { font-size: 15px; } .mine .sum { margin-top: 14px; border-bottom: 0; padding-bottom: 0; }
+.hero .from { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: -10px 0 24px; font-size: 16px; } .from b { color: var(--gold); font-size: 21px; font-weight: 700; } .from a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.sum { margin: 0 0 18px; padding: 14px 0; border-block: 1px solid #ffffff40; } .sum b { display: block; color: var(--gold); font-size: 24px; font-weight: 700; line-height: 1.25; } .sum span { font-size: 15px; } .mine .sum { margin-top: 14px; border-bottom: 0; padding-bottom: 0; }
 .doors small { margin-top: 8px; font-size: 14px; font-weight: 600; } .store span small { display: block; margin-top: 2px; color: var(--text); font-size: 13.5px; font-weight: 600; }
 .plans .wrap > div:not(.head) { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); border-radius: 16px; background: #fff; box-shadow: var(--ring); }
 .plans article { display: flex; flex-direction: column; padding: 28px 28px 24px; } .plans article + article { border-left: 1px solid var(--hairline); } .plans h2 { display: flex; align-items: center; gap: 10px; font-size: 19px; } .plans h2 svg, .plans li svg { color: var(--accent); }
@@ -17,7 +17,7 @@
 @media (min-width: 1181px) { .table-top { grid-template-columns: 470px minmax(0, 1fr); } .who-list ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; } .who-list button { gap: 10px; padding-inline: 10px; font-size: 15px; } .answer { grid-template-columns: minmax(0, 1fr) 330px; } .hurts { padding-inline: 30px 24px; } .hurts h3 { font-size: 26px; } .yours { padding-inline: 22px; } .yours img { width: 330px; } }
 @media (min-width: 761px) and (max-width: 1180px) { .table-top { grid-template-columns: none; } .who-list { border-right: 0; border-bottom: 1px solid var(--hairline); } .who-list ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 4px; } }
 @media (max-width: 760px) {
-  .ask-who { display: flex; align-items: center; justify-content: space-between; margin: -4px 8px 6px 16px; } .ask-who h2 { margin: 0 !important; } .ask-who button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; border: 0; background: none; color: #ffd23f; font-size: 15px; font-weight: 600; }
+  .ask-who { display: flex; align-items: center; justify-content: space-between; margin: -4px 8px 6px 16px; } .ask-who h2 { margin: 0 !important; } .ask-who button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--gold); font-size: 15px; font-weight: 600; }
   .chips.all { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 2px; overflow: visible; } .solutions .rest { margin-top: 12px; } .load { width: 100%; margin-top: 16px; }
 }
 @media (min-width: 761px) { .ad .foot span { white-space: nowrap; } .ad.wide .foot { width: max-content; } }

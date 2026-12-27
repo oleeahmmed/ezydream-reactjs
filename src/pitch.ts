@@ -37,11 +37,11 @@ export const PITCHES: Record<string, Pitch> = {
     more: [["SMS to guardians", "অভিভাবককে SMS"], ["Fees by bKash on the internet", "অনলাইনে বিকাশে বেতন"], ["Library", "লাইব্রেরি"], ["School bus and routes", "স্কুল বাস ও রুট"]],
   },
   erp: {
-    title: ["An ERP for a giant *comes with the bill of a giant*", "বড় কোম্পানির ERP-র সাথে *বড় কোম্পানির বিলও আসে*"],
+    title: ["An ERP that follows your company, *not the other way round*", "কোম্পানি ERP-র নিয়মে নয়, *ERP চলবে কোম্পানির নিয়মে*"],
     says: [
-      ["The famous ERP programs are truly strong. Companies with thousands of people run on them, and they keep a whole department only to look after the software.", "বিশ্বের নামকরা ERP গুলো সত্যিই শক্তিশালী। হাজার লোকের কোম্পানি ওগুলো দিয়ে চলে, আর শুধু সফটওয়্যার সামলাতেই আলাদা একটা বিভাগ রাখে।"],
-      ["You may have three branches, one warehouse and one accountant. You want to open your phone in the morning and see: what did we sell, what is in the bank, where is something wrong?", "আপনার হয়তো তিনটা শাখা, একটা গুদাম, একজন হিসাবরক্ষক। আপনি চান সকালে ফোন খুলে দেখতে: কাল কত বিক্রি, ব্যাংকে কত, কোথায় গোলমাল।"],
-      ["So we do not put a whole ERP on your shoulders. *We start with the part that hurts most today.* Sales, stock, factory, accounts and salary come when you need them, and you pay for them then.", "তাই পুরো ERP আপনার ঘাড়ে চাপাই না। *আজ যেটা সবচেয়ে ভোগাচ্ছে, শুরু সেটা দিয়ে।* বিক্রি, স্টক, ফ্যাক্টরি, হিসাব, বেতন, যেটা যখন লাগবে তখন যোগ হবে। টাকাও তখন।"],
+      ["The well-known ERP programs are strong, but your people have to learn their way of working. In a factory or a group with its own rules, that is where most of the trouble starts.", "নামকরা ERP গুলো শক্তিশালী, কিন্তু আপনার লোককে তাদের নিয়মে কাজ শিখতে হয়। নিজের নিয়মে চলা ফ্যাক্টরি বা গ্রুপে ঝামেলার শুরু সেখানেই।"],
+      ["We begin at your place. We sit with production, store, accounts and HR, and write down how a purchase is approved, how cost is counted and which report the management reads.", "আমরা শুরু করি আপনার অফিস থেকে। প্রোডাকশন, স্টোর, হিসাব আর HR-এর সাথে বসে লিখে নিই কেনাকাটা কে অনুমোদন করেন, খরচ কীভাবে ধরা হয়, ম্যানেজমেন্ট কোন রিপোর্ট দেখে।"],
+      ["Then the ERP is set up that way. *It goes live one department after the other,* so the work never stops. And if you have three branches and one accountant, you start with just the part that hurts most.", "তারপর ERP সাজাই সেভাবে। *এক এক বিভাগ করে চালু হয়,* তাই কাজ থামে না। আর আপনার যদি তিনটা শাখা আর একজন হিসাবরক্ষক থাকে, তাহলে যেটা সবচেয়ে ভোগাচ্ছে শুধু সেটা দিয়ে শুরু করুন।"],
     ],
     more: [["Your own approval steps", "নিজের নিয়মে অনুমোদনের ধাপ"], ["A report just as you draw it", "আপনার আঁকা ছকেই রিপোর্ট"], ["A link to software you already use", "এখনকার সফটওয়্যারের সাথে সংযোগ"], ["Your own forms and papers", "নিজের ফর্ম ও কাগজের নকশা"]],
   },

@@ -49,7 +49,9 @@ In **Meta Business Suite → Inbox → Automations**:
 
 Then put the name of the page into `CHAT.messenger` in `src/content.ts`, and the website shows a Messenger button.
 
-## Later: Chatwoot
+## Chatwoot
+
+Since 27 December 2026 the website chat uses Chatwoot's cloud (app.chatwoot.com, account of info@ezydream.com). The steps below are for moving it to our own server later.
 
 Chatwoot puts the website chat, WhatsApp and Messenger into one inbox for the team. The Community Edition is free on your own server.
 

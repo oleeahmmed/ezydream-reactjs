@@ -1,6 +1,5 @@
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/ibm-plex-sans";
-import "@fontsource-variable/anek-bangla";
+import "../src/font.css";
 import "../src/styles.css";
 import { CONTACT } from "../src/content";
 import { Icon } from "../src/icons";

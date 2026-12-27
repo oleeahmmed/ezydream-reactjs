@@ -1,26 +1,33 @@
 import { Questions } from "../faq";
 import { Guide } from "../guide";
-import { t } from "../lang";
+import { t, to } from "../lang";
 import { Live } from "../live";
 import { Offer } from "../offer";
-import { Sites, Solutions } from "../parts";
+import { BIG, BigTop, Phases, Platforms, Projects, TalkErp } from "../company";
+import { Icon } from "../icons";
+import { Sites } from "../parts";
+import { Catalogue } from "../tiles";
 import { Finder, Launcher } from "../phone";
 import { Before } from "../proof";
 import { Ripple } from "../ripple";
-import { InWriting, Unlisted } from "../talk";
-import { Top } from "../top";
+import { InWriting } from "../talk";
 import { Logos } from "../world";
 import { AboutUs } from "./about";
 
-/** What is it, is it for me, can I trust you, who else does, what does it solve, what do I see, what does it cost, what do you promise, who are you, what is still open. */
+/** First the large companies: what we do, the ERP, who has it, how it goes. Then the small ones: what do you do, all systems, on the phone, the price. Then trust. */
 export default function Home() {
   return (
     <>
-      <Top at="" live picture="erp" title={["Your whole business in one software, *with help day and night*", "পুরো ব্যবসার হিসাব এক সফটওয়্যারে, *পাশে আছি ২৪ ঘণ্টা*"]} text={["Sales, stock, dues, cash and staff, for a shop, showroom, school or factory. You take only what you need and pay only for that.", "বিক্রি, স্টক, বাকি, ক্যাশ আর স্টাফ। দোকান, শোরুম, স্কুল বা ফ্যাক্টরি, যতটুকু দরকার ততটুকুই নিন, দামও শুধু সেটুকুর।"]} />
-      <Finder /><Before /><Logos /><Guide />
-      <Solutions only={["erp", "pos", "school", "fashion", "pharmacy", "distribution", "accounting", "build", "isp", "showroom", "production"]} />
+      <BigTop title={["ERP for large companies. Software for small ones.", "বড় কোম্পানির ERP চালু করি, ছোট ব্যবসার সফটওয়্যারও বানাই"]} text={["Factories, groups and companies with many branches get their production, stock, accounts and salary into one system. We have done this in Dhaka since 2015, with our own team.", "ফ্যাক্টরি, গ্রুপ আর অনেক শাখার কোম্পানির উৎপাদন, স্টক, হিসাব ও বেতন এক সিস্টেমে আনি। ২০১৫ থেকে ঢাকায়, নিজেদের টিম দিয়ে।"]}>
+        <TalkErp /><a className="btn big clear" href="#small">{t("I have a small business", "আমার ছোট ব্যবসা")}<Icon name="down" size={16} weight="bold" /></a>
+      </BigTop>
+      <Logos /><Projects short /><Platforms />
+      <Phases />
+      <section className="to-big pale"><div className="wrap"><a className="btn main big" href={to(BIG)}>{t("More about ERP for large companies", "বড় কোম্পানির ERP নিয়ে বিস্তারিত")}<Icon name="right" size={17} /></a></div></section>
+      <div id="small"><Finder /><Guide /></div>
+      <Catalogue />
       <section className="all only-m pale"><div className="wrap"><h2>{t("All software", "সব সফটওয়্যার")}</h2><Launcher /></div></section>
-      <Live /><Ripple /><Offer /><InWriting /><Unlisted /><AboutUs /><Sites /><Questions />
+      <Live /><Ripple /><Offer /><Before /><InWriting /><AboutUs /><Sites /><Questions />
     </>
   );
 }

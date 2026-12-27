@@ -3,7 +3,7 @@ import { APPS, CLIENTS, SITES, STEPS, WALL } from "./content";
 import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
 import { ADS } from "./names";
-import { Posters } from "./poster";
+import { Tiles } from "./tiles";
 import { Head, screen } from "./shared";
 
 /** The wall of thumbnails: all of them, or some first and a button for the others. The others are in the page from the start, so that Google sees them too. */
@@ -12,9 +12,9 @@ export function Solutions({ only, big }: { only?: string[]; big?: boolean }) {
   return (
     <section className="solutions pale">
       <div className="wrap">
-        <Head big={big} title={["Which problem shall we take away?", "কোন ঝামেলাটা আগে দূর করবেন?"]} text={["Take one part or all of them. They work together, so nothing is typed twice.", "একটা নিন বা সব নিন। সব একসাথে চলে, তাই এক জিনিস দুইবার লিখতে হয় না।"]} />
-        <Posters ads={shown} lead />
-        {rest.length > 0 && <><div className="rest" id="rest" hidden={!all}><Posters ads={rest} lead /></div>
+        <Head big={big} title={big ? ["Business software for every kind of work", "সব ধরনের ব্যবসার সফটওয়্যার"] : ["Which problem shall we take away?", "কোন ঝামেলাটা আগে দূর করবেন?"]} text={["Take one part or all of them. They work together, so nothing is typed twice.", "একটা নিন বা সব নিন। সব একসাথে চলে, তাই এক জিনিস দুইবার লিখতে হয় না।"]} />
+        <Tiles ads={shown} />
+        {rest.length > 0 && <><div className="rest" id="rest" hidden={!all}><Tiles ads={rest} /></div>
           <button className="btn big load" aria-expanded={all} aria-controls="rest" onClick={() => open(!all)}>{all ? t("Show less", "কম দেখান") : t(`Show ${rest.length} more`, `আরও ${num(rest.length)}টা দেখুন`)}<Icon name="down" size={18} weight="bold" /></button></>}
       </div>
     </section>

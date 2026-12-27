@@ -1,6 +1,6 @@
 # EzyDream website
 
-React 19, TypeScript, Vite and three.js. 53 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, one for each of the 19 systems, one for each of 19 kinds of business (such as `/for-shop`), and why, software, demo, pricing, ai-agents, websites, clients, about, contact, faq, support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
+React 19, TypeScript, Vite and three.js. 57 pages, each in Bangla (`/crm`) and in English (`/en/crm`): the first page, ERP for large companies (`/erp-implementation`), one for each of the 19 systems, one for each of 19 kinds of business (such as `/for-shop`), and why, software, demo, pricing, ai-agents, websites, clients, about, contact, faq, guides (and one page for each guide), support, terms, refund and privacy. The build writes every page as its own HTML file, so no server is needed and a page loads only its own code.
 
 ```
 npm install
@@ -20,10 +20,16 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 
 ## Where things are
 
+- We are first a company that puts ERP into large companies, and also make small software. `src/company.tsx` has those parts (departments with real screens, projects, the five steps, what large companies ask), used on the first page and on `/erp-implementation`.
+- The look is the ERP's own: `src/erp.css` (loaded last) has the header, the menus, the blue cover, tables and cards. `src/tiles.tsx` draws the software as cards and as the list with a page beside it. No yellow on the website; only the Facebook pictures in `tools/` keep it.
+- `src/font.css`: Google Sans, one font for Bangla and English, only the three alphabets we need.
+- The top bar says "EzyDream" without "Limited". The full name stays in the footer and the legal pages.
+- Search engines: titles and descriptions in `src/routes.ts`, the data for Google (JSON-LD) in `dataOf` of `src/server.tsx` and in `index.html`, the sitemap in `pages.mjs`. A title has at most 65 letters, a description 70 to 165. Skills for it: `.claude/skills/seo-*` and `openseo-*` (the last need the OpenSEO service for live numbers).
 - Every text is written twice, next to each other: `["English", "বাংলা"]`. See `src/lang.ts`.
 - `src/buyers.ts`: the kinds of business, their problems and the software for them.
 - `src/names.ts`: the systems, and the headline and ticks of every thumbnail (`ADS`). `src/poster.tsx` draws the thumbnail.
 - `src/content.ts`: every text about products, clients, websites, team, contact and questions. Change it here.
+- `src/guides.ts`: the guides (articles). One entry is one page, and the list on `/guides` follows. Look here when a price changes.
 - `src/price.ts`: the starting prices, and which system has which. Every page, the chat and the offer read them from here.
 - `src/systems.ts`: the texts of the 19 systems.
 - `src/pitch.ts`: what we say about each product (`PITCHES`), what we add on request (`more`), what we guarantee (`WORD`, the same as on the page about refunds) and work we made that is on no list (`ASKED`). `src/talk.tsx` draws it: the talk, the list the buyer makes, the handover list and "not on our list". `LAST` in `src/names.ts` is the last line of each page.
@@ -31,7 +37,7 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 - `src/routes.ts`: the list of pages with their titles and descriptions for Google. `src/pages/`: the pages. `src/pages/home.tsx` has the order of the parts on the first page.
 - `src/pages/terms.tsx`, `privacy.tsx`, `refund.tsx`: the rules, drawn by `src/paper.tsx`. Change the date when you change the text.
 - `src/layout.tsx`: the menu, the bar at the bottom of a phone, and the footer.
-- `src/top.tsx`: the blue opening of a page. `src/studio.ts`: the 3D laptop, phone and things in it, live on the first page. `src/globe.ts`: the globe. `src/voice.ts`: the ball of dots of the voice agent. They load after the page.
+- `src/top.tsx`: the blue opening of a page. `src/studio.ts`: the 3D laptop, phone and things in it, only for making pictures in `tools/`. `src/globe.ts`: the globe. `src/voice.ts`: the ball of dots of the voice agent. They load after the page.
 - The parts of the first page: `src/guide.tsx` (what do you do?), `src/ripple.tsx` (one sale and who hears about it), `src/offer.tsx` (the price form), `src/faq.tsx` (questions). `src/agent.tsx` has the calls of the AI, on its own page. `src/parts.css` is their look.
 - `src/ask.tsx`, `src/chat.tsx`: the chat.
 - `src/motion.ts`: what moves while you scroll. It all stands still for people who asked their device for less motion.
@@ -45,12 +51,16 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 
 The chat answers by itself, inside the browser: it looks for known words in the question (`SYSTEMS` and `ALL` in `src/chat.tsx`, in Bangla, English and Bangla with English letters). Add a word or an answer there. What it does not know goes to WhatsApp with the questions already in the message.
 
-In `src/content.ts`, `CHAT` has two settings, both empty now:
+In `src/content.ts`, `CHAT` has two settings, both are set:
 
 - `messenger`: the name of the Facebook page (`facebook.com/THIS`). Then the chat has a Messenger button.
-- `chatwoot`: the address of your Chatwoot and the token of its website inbox. Then "Talk to a person" opens Chatwoot inside the website. Nothing is loaded from it before that.
+- `chatwoot`: the address of your Chatwoot and the token of its website inbox. Then "Talk to a person" opens Chatwoot inside the website and our own box closes; if Chatwoot cannot load, WhatsApp opens. Nothing is loaded from it before that. We use the cloud, app.chatwoot.com, account of info@ezydream.com; greeting, office hours and notifications are set there, not in the code.
 
 [docs/auto-reply.md](docs/auto-reply.md) has the texts for automatic answers in WhatsApp Business and Messenger.
+
+## Counting visitors
+
+`MEASURE` in `src/content.ts` holds the numbers of Google Analytics, the Meta Pixel, LinkedIn and Search Console. Empty means nothing is loaded. With a number, `src/measure.ts` counts pages and presses on WhatsApp, phone, Messenger, email, demo and forms, and the page Privacy says so. Build again after a change. `public/.htaccess` and `nginx.conf` send the addresses of the old website to the new pages.
 
 ## Add a system
 

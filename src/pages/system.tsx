@@ -4,7 +4,7 @@ import { t } from "../lang";
 import { adOf } from "../names";
 import { Pairs } from "../parts";
 import { Jump, Rows } from "../phone";
-import { Posters } from "../poster";
+import { Tiles } from "../tiles";
 import { Dots, Head, screen } from "../shared";
 import { systemOf } from "../systems";
 import { Build, InWriting, Talk } from "../talk";
@@ -43,7 +43,7 @@ export default function System({ at }: { at: string }) {
         <div className="wrap">
           <Head title={["Works together with", "এর সাথে ভালো চলে"]} text={["Add one of these later. Your data stays where it is.", "পরে যোগ করতে পারবেন। ডেটা আগের জায়গাতেই থাকবে।"]} />
           <Rows ads={s.next.map((k) => adOf(k)!)} />
-          <div className="only-d"><Posters ads={s.next.map((k) => adOf(k)!)} /></div>
+          <div className="only-d"><Tiles ads={s.next.map((k) => adOf(k)!)} /></div>
         </div>
       </section>
 
