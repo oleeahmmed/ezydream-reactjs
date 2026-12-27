@@ -1,3 +1,4 @@
+import { Large } from "../garments";
 import { Icon } from "../icons";
 import { t, to, type W } from "../lang";
 import { adOf, DEMO, demoLink, NAMES, password } from "../names";
@@ -20,6 +21,7 @@ export default function Demo() {
     <section className="demo">
       <div className="wrap">
         <Head big title={["Pick one and look inside", "একটা বেছে নিন, ভিতরে ঢুকে দেখুন"]} text={["One click and you are in. No account, no payment.", "এক ক্লিকেই ঢুকে যাবেন। অ্যাকাউন্ট বা টাকা, কিছুই লাগে না।"]} />
+        <Large />
         <Rows open ads={NAMES.map((s) => adOf(s.key)!)} />
         <ul className="doors only-d">{NAMES.map((s) => <li key={s.key}><a href={demoLink(s.key)} target="_blank" rel="noreferrer"><img {...art(s.key)} sizes="290px" alt="" loading="lazy" decoding="async" /><b>{t(s.name)}</b><span>{t(s.line)}</span><small>{t(fromText(startOf(s.key)))}</small><em><Icon name="play" size={14} weight="bold" />{t("Open", "খুলুন")}</em></a></li>)}<li className="not-sure" style={{ "--four": 4 - (n % 4), "--three": 3 - (n % 3) } as React.CSSProperties}><button onClick={() => ask()}><Icon name="chat" size={30} /><b>{t("Which one is for me?", "কোনটা আমার জন্য?")}</b><span>{t("Tell the chat what you do. It opens the right one.", "চ্যাটে বলুন আপনি কী করেন, ঠিকটা খুলে দেবে।")}</span></button></li></ul>
         <ul className="ruled services notes">{NOTES.map((n) => <li key={n.name[0]}><Icon name={n.icon} size={22} /><b>{t(n.name)}</b><span>{t(n.text)}</span></li>)}</ul>

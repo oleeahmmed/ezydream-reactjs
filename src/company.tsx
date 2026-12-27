@@ -3,14 +3,14 @@ import { CLIENTS, CONTACT, TEAM } from "./content";
 import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
 import { demoLink } from "./names";
-import { chat, Head, screen, tel } from "./shared";
+import { BIG, Head, screen, tel } from "./shared";
 
 /* What we mostly do: the ERP of a large company. The parts look like the ERP itself: its cover, its tabs, its window and its table. */
-export const BIG = "erp-implementation";
-const HELLO: W = ["Hello EzyDream. We are a company and want to talk about an ERP.", "হ্যালো EzyDream, আমাদের কোম্পানির ERP নিয়ে কথা বলতে চাই।"];
+export { BIG };
 
-/** One department, one real page of the ERP. The key is the system, the number its picture. */
-const ROOMS: { key: string; n: number; icon: string; name: W; says: W }[] = [
+/** One department, one real page of the ERP. The key is the system, the number its picture, and "phone" its picture on a phone. */
+export interface Room { key: string; n: number; phone?: string; icon: string; name: W; says: W }
+const ROOMS: Room[] = [
   { key: "erp", n: 1, icon: "chart", name: ["Management", "ম্যানেজমেন্ট"], says: ["Sales, profit, cash and every branch, on one page.", "বিক্রি, লাভ, ক্যাশ আর প্রতিটা শাখা, এক পাতায়।"] },
   { key: "production", n: 1, icon: "factory", name: ["Production", "প্রোডাকশন"], says: ["What to make today, what is being made, and what is short.", "আজ কী বানাতে হবে, কী চলছে, কোন কাঁচামাল কম।"] },
   { key: "inventory", n: 1, icon: "package", name: ["Stock", "স্টক ও গুদাম"], says: ["Every warehouse, with the lowest level and the value.", "প্রতিটা গুদামের মাল, সর্বনিম্ন সীমা আর দাম।"] },
@@ -20,41 +20,38 @@ const ROOMS: { key: string; n: number; icon: string; name: W; says: W }[] = [
 ];
 
 /** The ERP on the page: pick a department and see its real screen. */
-export function Rooms() {
-  const [at, set] = useState(0), [seen, see] = useState([0]), pick = (i: number) => { set(i); see((s) => (s.includes(i) ? s : [...s, i])); }, room = ROOMS[at]!;
+export function Rooms({ rooms = ROOMS, note }: { rooms?: Room[]; /** Instead of a link to the live demo. */ note?: W }) {
+  const [at, set] = useState(0), [seen, see] = useState([0]), pick = (i: number) => { set(i); see((s) => (s.includes(i) ? s : [...s, i])); }, room = rooms[at]!;
   return (
     <div className="rooms">
-      <div className="seg" role="group" aria-label={t("Departments", "বিভাগ")}>{ROOMS.map((r, i) => <button key={r.key} aria-pressed={i === at} onClick={() => pick(i)} onPointerEnter={() => see((s) => (s.includes(i) ? s : [...s, i]))}><Icon name={r.icon} size={18} />{t(r.name)}</button>)}</div>
-      <p aria-live="polite">{t(room.says)}<a href={demoLink(room.key)} target="_blank" rel="noreferrer">{t("Open this page live", "এই পাতাটা লাইভ দেখুন")}<Icon name="out" size={15} /></a></p>
-      <div className="window">{ROOMS.map((r, i) => seen.includes(i) && (
-        <picture key={r.key} className={i === at ? "on" : ""}><source media="(max-width: 760px)" srcSet={`/sys/${r.key}-m-420.webp 420w, /sys/${r.key}-m-840.webp 840w`} sizes="min(72vw, 300px)" /><img {...screen(r.key, r.n)} sizes="(max-width: 1240px) 96vw, 1200px" width="1440" height="900" alt={i === at ? t(`EzyDream ERP, the page for ${r.name[0].toLowerCase()}`, `EzyDream ERP-র ${r.name[1]} পাতা`) : ""} aria-hidden={i !== at} fetchPriority={i ? "auto" : "high"} /></picture>
+      <div className="seg" role="group" aria-label={t("Departments", "বিভাগ")}>{rooms.map((r, i) => <button key={r.name[0]} aria-pressed={i === at} onClick={() => pick(i)} onPointerEnter={() => see((s) => (s.includes(i) ? s : [...s, i]))}><Icon name={r.icon} size={18} />{t(r.name)}</button>)}</div>
+      <p aria-live="polite">{t(room.says)}{note ? <span>{t(note)}</span> : <a href={demoLink(room.key)} target="_blank" rel="noreferrer">{t("Open this page live", "এই পাতাটা লাইভ দেখুন")}<Icon name="out" size={15} /></a>}</p>
+      <div className="window">{rooms.map((r, i) => seen.includes(i) && (
+        <picture key={r.name[0]} className={i === at ? "on" : ""}><source media="(max-width: 760px)" srcSet={`/sys/${r.key}-${r.phone ?? "m"}-420.webp 420w, /sys/${r.key}-${r.phone ?? "m"}-840.webp 840w`} sizes="min(72vw, 300px)" /><img {...screen(r.key, r.n)} sizes="(max-width: 1240px) 96vw, 1200px" width="1440" height="900" alt={i === at ? t(`EzyDream ERP, the page for ${r.name[0].toLowerCase()}`, `EzyDream ERP-র ${r.name[1]} পাতা`) : ""} aria-hidden={i !== at} fetchPriority={i ? "auto" : "high"} /></picture>
       ))}</div>
     </div>
   );
 }
 
 /** The opening: the words on top, the ERP under it. */
-export function BigTop({ title, text, children }: { title: W; text: W; children?: ReactNode }) {
+export function BigTop({ title, text, rooms, children }: { title: W; text: W; rooms?: ReactNode; children?: ReactNode }) {
   return (
     <section className="hero big-top"><div className="wrap">
       <div className="opening"><h1>{t(title)}</h1><div><p>{t(text)}</p><div className="row">{children}</div></div></div>
-      <Rooms />
+      {rooms ?? <Rooms />}
     </div></section>
   );
 }
-export const TalkErp = () => <a className="btn big gold" href={chat(t(HELLO))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={20} weight="bold" />{t("Talk about your ERP", "ERP নিয়ে কথা বলুন")}</a>;
+export const TalkErp = () => <a className="btn big gold" href="#meet"><Icon name="monitor" size={19} />{t("Ask for an ERP demo", "ERP-র ডেমো চাই")}</a>;
 
-/** The companies with an ERP or another system for a whole company, as a table of the ERP. */
+/** The companies with an ERP or another system for a whole company, each with what we made. */
 const WORK = ["Industrial ERP", "Garment ERP", "Production ERP", "Manufacturing ERP", "Construction ERP", "Billing", "Retail POS and CRM", "Courier software"];
 export function Projects({ short }: { short?: boolean }) {
   const list = WORK.map((w) => CLIENTS.find((c) => c.work[0] === w)!).slice(0, short ? 6 : 8);
   return (
     <section className="projects"><div className="wrap">
       <Head title={["Companies we built it for", "যেসব প্রতিষ্ঠানের কাজ করেছি"]} text={["Factories, a garment maker, a construction company in Saudi Arabia and the power board. Each one works in its own way, so each one got its own system.", "ফ্যাক্টরি, গার্মেন্টস, সৌদি আরবের কনস্ট্রাকশন কোম্পানি, বিদ্যুৎ উন্নয়ন বোর্ড। একেকজনের কাজের ধরন একেক রকম, তাই সিস্টেমও যার যার মতো।"]}>{short && <a className="btn" href={to("clients")}>{t("All clients", "সব ক্লায়েন্ট")}<Icon name="right" size={15} /></a>}</Head>
-      <div className="sheet-table" role="table" aria-label={t("Our projects", "আমাদের কাজ")}>
-        <div className="th" role="row"><span role="columnheader">{t("Company", "প্রতিষ্ঠান")}</span><span role="columnheader">{t("What we made", "যা বানিয়েছি")}</span><span role="columnheader">{t("Country", "দেশ")}</span><span role="columnheader">{t("Year", "সাল")}</span></div>
-        {list.map((c) => <div role="row" key={c.name}><b role="cell"><i><img src={`/clients/${c.logo}.webp`} alt="" loading="lazy" decoding="async" /></i>{c.name}</b><span role="cell"><em>{t(c.work)}</em></span><span role="cell">{t(c.place ?? ["Bangladesh", "বাংলাদেশ"])}</span><span role="cell">{c.year ? num(c.year) : ""}</span></div>)}
-      </div>
+      <ul className={list.length > 6 ? "built-for four" : "built-for"}>{list.map((c) => <li key={c.name}><i><img src={`/clients/${c.logo}.webp`} alt="" loading="lazy" decoding="async" /></i><h3>{t(c.work)}</h3><p><b>{c.name}</b>{[t(c.place ?? ["Bangladesh", "বাংলাদেশ"]), c.year && num(c.year)].filter(Boolean).join(", ")}</p></li>)}</ul>
     </div></section>
   );
 }
@@ -67,9 +64,9 @@ const PHASES: { name: W; text: W; out: W }[] = [
   { name: ["Old data and training", "পুরোনো ডেটা ও ট্রেনিং"], text: ["We bring the data from Excel or the old software. You check the totals next to each other. Everybody learns their own job.", "এক্সেল বা পুরোনো সফটওয়্যার থেকে ডেটা আনি, দুই হিসাব পাশাপাশি মিলিয়ে নেন। যার যা কাজ, সে সেটুকুই শেখে।"], out: ["Totals that match", "মিলে যাওয়া হিসাব"] },
   { name: ["Go live and support", "চালু ও সাপোর্ট"], text: ["One part after the other goes live. After that we are there day and night, by phone and WhatsApp.", "একটার পর একটা অংশ চালু হয়। এরপর ফোনে আর WhatsApp-এ দিনে-রাতে পাশে থাকি।"], out: ["Support 24 hours", "২৪ ঘণ্টা সাপোর্ট"] },
 ];
-export const Phases = () => (
+export const Phases = ({ more }: { more?: boolean }) => (
   <section className="phases pale"><div className="wrap">
-    <Head title={["How we put an ERP into a large company", "বড় কোম্পানিতে ERP যেভাবে চালু করি"]} text={["The ERP of a whole company takes 3 to 12 months. We go part by part, so the first department starts early.", "পুরো কোম্পানির ERP চালু হতে ৩ থেকে ১২ মাস লাগে। এক এক অংশ করে এগোই, তাই প্রথম বিভাগ আগেই কাজ শুরু করতে পারে।"]} />
+    <Head title={["How we put an ERP into a large company", "বড় কোম্পানিতে ERP যেভাবে চালু করি"]} text={["The ERP of a whole company takes 3 to 12 months. We go part by part, so the first department starts early.", "পুরো কোম্পানির ERP চালু হতে ৩ থেকে ১২ মাস লাগে। এক এক অংশ করে এগোই, তাই প্রথম বিভাগ আগেই কাজ শুরু করতে পারে।"]}>{more && <a className="btn" href={to(BIG)}>{t("More about it", "বিস্তারিত")}<Icon name="right" size={15} /></a>}</Head>
     <ol>{PHASES.map((p, i) => <li key={p.name[0]}><i>{num(i + 1)}</i><b>{t(p.name)}</b><span>{t(p.text)}</span><em><Icon name="tick" size={15} weight="bold" />{t(p.out)}</em></li>)}</ol>
   </div></section>
 );
@@ -111,7 +108,7 @@ export const Platforms = () => (
 /** Who does the work, and the way to them. */
 export const Crew = () => (
   <section className="crew pale"><div className="wrap">
-    <div><Head title={["Our own engineers do the work", "কাজটা করেন আমাদের নিজস্ব ইঞ্জিনিয়াররা"]} text={["Survey, building, training and support are done by our own team in Dhaka. When you call, you talk to people who know the software from the inside.", "সার্ভে, ডেভেলপমেন্ট, ট্রেনিং আর সাপোর্ট, সব করে ঢাকায় আমাদের নিজের টিম। ফোন দিলে কথা হবে এমন মানুষের সাথে, যাঁরা সফটওয়্যারটা ভেতর থেকে চেনেন।"]} /><div className="row"><a className="btn main big" href={to("contact")}>{t("Ask for a meeting", "মিটিং ঠিক করুন")}</a><a className="btn big" href={tel(CONTACT.phones[1]!)}><Icon name="phone" />{CONTACT.phones[1]}<small>{t(CONTACT.who[1]!)}</small></a></div></div>
+    <div><Head title={["Our own engineers do the work", "কাজটা করেন আমাদের নিজস্ব ইঞ্জিনিয়াররা"]} text={["Survey, building, training and support are done by our own team in Dhaka. When you call, you talk to people who know the software from the inside.", "সার্ভে, ডেভেলপমেন্ট, ট্রেনিং আর সাপোর্ট, সব করে ঢাকায় আমাদের নিজের টিম। ফোন দিলে কথা হবে এমন মানুষের সাথে, যাঁরা সফটওয়্যারটা ভেতর থেকে চেনেন।"]} /><div className="row"><a className="btn main big" href="#meet">{t("Ask for a meeting", "মিটিং ঠিক করুন")}</a><a className="btn big" href={tel(CONTACT.phones[1]!)}><Icon name="phone" />{CONTACT.phones[1]}<small>{t(CONTACT.who[1]!)}</small></a></div></div>
     <ul className="sheet-table">{TEAM[0]!.people.slice(0, 6).map(([name, role]) => <li key={name}><i>{name.replace(/^(Md\.|Muhammad|Mohammad)\s+/, "").split(" ").map((x) => x[0]).slice(0, 2).join("")}</i><b>{name}</b><span>{t(role)}</span></li>)}</ul>
   </div></section>
 );
@@ -124,4 +121,5 @@ export const BIG_ASKS: { q: W; a: W }[] = [
   { q: ["We already use other software. Do we have to throw it away?", "আমাদের তো সফটওয়্যার আছে। সেটা কি ফেলে দিতে হবে?"], a: ["No. We can connect the ERP to it, or bring your data over and replace it later, one part at a time.", "না। ERP-র সাথে সেটা যুক্ত করা যায়। চাইলে ডেটা এনে ধীরে ধীরে এক এক অংশ বদলানো যায়।"] },
   { q: ["Can you build a process that only we have?", "আমাদের নিজস্ব নিয়মের কাজ বানিয়ে দিতে পারবেন?"], a: ["Yes, much of our work is like that. It goes into the agreement, we build it and show it to you, and you check your own list before we call it finished.", "হ্যাঁ, আমাদের বেশির ভাগ কাজই এমন। চুক্তিতে লেখা থাকে, বানিয়ে দেখাই, আপনি নিজের তালিকা মিলিয়ে বুঝে নেন।"] },
 ];
-export const BigAsks = () => <section className="big-asks"><div className="wrap"><Head title={["Questions before an ERP project", "ERP শুরুর আগে যা জানতে চান"]} /><dl>{BIG_ASKS.map((x) => <div key={x.q[0]}><dt>{t(x.q)}</dt><dd>{t(x.a)}</dd></div>)}</dl></div></section>;
+export const Asks = ({ title, list }: { title: W; list: { q: W; a: W }[] }) => <section className="big-asks"><div className="wrap"><Head title={title} /><div>{list.map((x, i) => <details key={x.q[0]} open={!i}><summary>{t(x.q)}<Icon name="down" size={18} weight="bold" /></summary><p>{t(x.a)}</p></details>)}</div></div></section>;
+export const BigAsks = () => <Asks title={["Questions before an ERP project", "ERP শুরুর আগে যা জানতে চান"]} list={BIG_ASKS} />;

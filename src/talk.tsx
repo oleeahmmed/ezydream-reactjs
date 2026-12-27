@@ -1,22 +1,26 @@
 import { useState, type FormEvent } from "react";
 import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
-import { adName, adOf } from "./names";
+import { adName, adOf, NAMES } from "./names";
 import { ASKED, pitchOf, WORD } from "./pitch";
 import { fromText, startOf } from "./price";
-import { Head, Mark, send as post } from "./shared";
+import { Dots, Head, Mark, screen, send as post } from "./shared";
 
 const go = (lines: string[]) => post(lines.join("\n"));
-/** What to say about one product before showing it: the buyer's own thoughts, then our answer. */
+/** What to say about one product before showing it: the buyer's own thoughts on the left, and our answer beside a real page of the software. */
 export function Talk({ at, good }: { at: string; good?: W[] }) {
-  const p = pitchOf(at)!, [know, wrong, ours] = p.says;
+  const p = pitchOf(at)!, [know, wrong, ours] = p.says, page = NAMES.some((s) => s.key === at) ? screen(at, 2) : null;
   return (
-    <section className="say" id="why"><div className="wrap">
-      <h2><Mark text={p.title} /></h2>
-      <div><p>{t(know)}</p><p>{t(wrong)}</p><p className="ours"><Mark text={ours} /></p>
-        <a className="btn big main" href="#build">{t("Choose what you need", "কী কী লাগবে বেছে নিন")}<Icon name="down" size={17} weight="bold" /></a>
+    <section className="pitch" id="why"><div className="wrap">
+      <div className="pitch-top"><h2>{t(p.title).split("*").map((x, i) => (i % 2 ? <mark key={i}>{x}</mark> : x.trim() && <span key={i}>{x}</span>))}</h2>
+        {good && <p className="whom"><b>{t("Made for", "যাদের জন্য")}</b>{good.map((x) => <span key={x[0]}>{t(x)}</span>)}</p>}</div>
+      <div className="turns">
+        <div className="yet"><p>{t(know)}</p><p>{t(wrong)}</p></div>
+        <div className={page ? "now" : "now bare"}><i className="to" aria-hidden><Icon name="right" size={22} weight="bold" /></i>
+          <div><p><Mark text={ours} /></p><a className="btn big main" href="#build">{t("Choose what you need", "কী কী লাগবে বেছে নিন")}<Icon name="down" size={17} weight="bold" /></a></div>
+          {page && <div className="page" aria-hidden><Dots /><img {...page} sizes="(max-width: 760px) 150vw, 900px" width="1440" height="900" alt="" loading="lazy" decoding="async" /></div>}
+        </div>
       </div>
-      {good && <p className="whom"><b>{t("Made for", "যাদের জন্য")}</b>{good.map((x) => <span key={x[0]}>{t(x)}</span>)}</p>}
     </div></section>
   );
 }
@@ -52,11 +56,11 @@ export function Build({ at, has }: { at: string; has?: W[] }) {
 }
 
 /** The demo is the simple version. What is missing gets built, checked and then handed over, and we put that in writing. */
-export function InWriting({ at }: { at?: string }) {
+export function InWriting({ at, own }: { at?: string; /** There is no live demo of it. */ own?: boolean }) {
   const more = pitchOf(at ?? "")?.more ?? [["Your own report", "নিজের মতো একটা রিপোর্ট"], ["Your own approval steps", "নিজের নিয়মে অনুমোদন"]] as W[];
   /** Websites and AI are made to order, so there is no demo to compare with. */
-  const demo = !pitchOf(at ?? "")?.has;
-  const lines: W[] = [demo ? ["Everything you saw in the demo", "ডেমোতে যা দেখেছেন, সব"] : pitchOf(at!)!.has![0]!, more[0]!, more[1]!, ["Old data brought over", "পুরোনো হিসাব তোলা হয়েছে"], ["Your people can use it", "আপনার লোকজন চালাতে পারছেন"]];
+  const demo = !own && !pitchOf(at ?? "")?.has;
+  const lines: W[] = [demo ? ["Everything you saw in the demo", "ডেমোতে যা দেখেছেন, সব"] : own ? ["Everything in the agreement", "চুক্তিতে যা লেখা, সব"] : pitchOf(at!)!.has![0]!, more[0]!, more[1]!, ["Old data brought over", "পুরোনো হিসাব তোলা হয়েছে"], ["Your people can use it", "আপনার লোকজন চালাতে পারছেন"]];
   return (
     <section className="word" id="promise"><div className="wrap">
       <div className="open">

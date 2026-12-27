@@ -19,7 +19,8 @@
   .call-us { position: relative; margin: 0 4px 0 0; } .call-us > button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; } .call-us > button:hover, .call-us > button[aria-expanded="true"] { background: var(--hover); } .drop.call { top: 52px; right: -60px; left: auto; width: 290px; padding: 8px; translate: none; } .drop.call a:hover { background: var(--hover); } .drop.call span { display: grid; color: var(--text-2); font-size: 13px; font-weight: 400; } .drop.call b { color: var(--text); font-size: 16px; } .drop.call i svg { color: var(--accent); }
   .top .btn.main { height: 40px; padding: 0 18px; border-radius: 10px; font-size: 15px; font-weight: 600; }
 }
-@media (min-width: 1100px) and (max-width: 1230px) { .bar > a, .bar > div > button { padding: 0 10px; font-size: 14px; } .top .lang { padding: 0 6px; } }
+@media (min-width: 1100px) and (max-width: 1380px) { .bar > a, .bar > div > button { padding: 0 10px; font-size: 14px; } .top .lang { padding: 0 6px; } .top .logo { flex: none; } }
+@media (min-width: 1100px) and (max-width: 1180px) { .bar > a, .bar > div > button { gap: 4px; padding: 0 7px; } .top .lang { padding: 0 2px; } .top .btn.main { padding-inline: 13px; } }
 html { scroll-padding-top: 84px; }
 
 /* The cover */

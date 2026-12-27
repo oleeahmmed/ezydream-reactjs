@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Icon } from "../icons";
 import { t } from "../lang";
 import { adOf } from "../names";
-import { Pairs } from "../parts";
+import { Fixes } from "../parts";
 import { Jump, Rows } from "../phone";
 import { Tiles } from "../tiles";
 import { Dots, Head, screen } from "../shared";
@@ -22,7 +22,7 @@ export default function System({ at }: { at: string }) {
       <Top at={at} kind={s.name} icon={s.icon} title={adOf(at)!.head} text={s.text} picture={at} demo={at} also={s.also} />
       <Jump tabs={[["why", ["For you?", "কেন নেবেন"]], ["problems", ["Problems", "সমস্যা"]], ["look", ["Look inside", "ভিতরে দেখুন"]], ["build", ["Your list", "আপনার তালিকা"]], ["promise", ["In writing", "লিখিত কথা"]]]} />
       <Talk at={at} good={s.good} />
-      <section className="solves pale" id="problems"><div className="wrap"><Head title={["Problems it takes away", "যে সমস্যাগুলো আর থাকবে না"]} /><Pairs pairs={s.solves} name={name} /></div></section>
+      <Fixes at={at} title={["Problems it takes away", "যে সমস্যাগুলো আর থাকবে না"]} pairs={s.solves} />
       <section className="look" id="look">
         <div className="wrap">
           <Head title={["Look inside", "ভিতরটা দেখুন"]} text={["These are real pages of the software. Click a picture to make it bigger.", "এগুলো সফটওয়্যারের আসল পাতা। ছবিতে ক্লিক করলে বড় হবে।"]} />

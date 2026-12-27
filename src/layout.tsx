@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouse, type PointerEvent as ReactPointer, type ReactNode } from "react";
 import { Ask } from "./ask";
+import { Welcome } from "./welcome";
 import { BUYERS, buyerOf, pageOf } from "./buyers";
 import { CONTACT, SOCIAL } from "./content";
 import { Icon } from "./icons";
 import { isBn, other, t, to, type W } from "./lang";
-import { BIG } from "./company";
 import { demoLink, LAST, nameOf, NAMES } from "./names";
 import { Back, Launcher } from "./phone";
 import { Proof } from "./proof";
-import { ask, chat, hello, tel, WhatsApp } from "./shared";
+import { ask, BIG, chat, GARMENTS, hello, tel, WhatsApp } from "./shared";
 
 const Logo = () => <a className="logo" href={to()} aria-label={t("EzyDream, first page", "EzyDream, প্রথম পাতা")}><img src="/mark.webp" alt="" width="192" height="127" /><span>Ezy<b>Dream</b></span></a>;
 const LINKS: [string, W, string][] = [["pricing", ["Price", "দাম"], "tag"], ["demo", ["Live demo", "লাইভ ডেমো"], "monitor"]];
-const LARGE: W = ["ERP for companies", "বড় কোম্পানির ERP"];
+const LARGE: W = ["ERP for companies", "বড় কোম্পানির ERP"], SEWN: W = ["Garments ERP", "গার্মেন্টস ERP"], ERPS = [[BIG, LARGE, "buildings"], [GARMENTS, SEWN, "shirt"]] as const;
 /** The third menu: who we are, help and the rules. */
 const MORE: [string, W, W, string][] = [["about", ["About us", "আমাদের কথা"], ["Who we are and how we work", "আমরা কারা, কীভাবে কাজ করি"], "buildings"], ["clients", ["Clients", "ক্লায়েন্ট"], ["Who works with us", "যাঁরা আমাদের সাথে আছেন"], "handshake"], ["why", ["Why us", "কেন আমরা"], ["What to check before you buy", "কেনার আগে যা যাচাই করবেন"], "shield"], ["ai-agents", ["AI agents", "AI এজেন্ট"], ["It answers your phone", "কাস্টমারের ফোন ধরবে"], "headset"], ["websites", ["Websites", "ওয়েবসাইট"], ["Sites and online shops", "ওয়েবসাইট ও অনলাইন শপ"], "globe"], ["faq", ["Questions", "প্রশ্ন ও উত্তর"], ["Price, time, training, data", "দাম, সময়, ট্রেনিং, ডেটা"], "question"], ["guides", ["Guides", "গাইড"], ["Read before you buy", "কেনার আগে পড়ুন"], "pen"], ["support", ["Support", "সাপোর্ট"], ["When something does not work", "কিছু কাজ না করলে"], "lifebuoy"], ["contact", ["Contact us", "যোগাযোগ"], ["Phone, WhatsApp, address", "ফোন, WhatsApp, ঠিকানা"], "chat"], ["terms", ["Terms and conditions", "শর্তাবলি"], ["The rules for our work", "আমাদের কাজের নিয়ম"], "clipboard"], ["refund", ["Refund and cancelling", "টাকা ফেরত ও বাতিল"], ["When you change your mind", "মত বদলালে কী হবে"], "repeat"], ["privacy", ["Privacy", "গোপনীয়তা"], ["What we know about you", "আপনার তথ্য নিয়ে নিয়ম"], "shield"]];
 const Lang = ({ at }: { at: string }) => <a className="lang" href={other(at)} hrefLang={isBn() ? "en" : "bn"} lang={isBn() ? "en" : "bn"}><Icon name="globe" size={16} />{t("বাংলা", "English")}</a>;
@@ -36,7 +36,7 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
         {at && <Back at={at} />}
         <Logo />
         <nav className="bar" aria-label={t("Main", "মেনু")}>
-          <a href={to(BIG)} {...(at === BIG ? { className: "on", "aria-current": "page" as const } : {})}>{t(LARGE)}</a>
+          {ERPS.map(([k, name]) => <a key={k} href={to(k)} {...(at === k ? { className: "on", "aria-current": "page" as const } : {})}>{t(name)}</a>)}
           {menu("soft", t("Software", "সফটওয়্যার"), at === "software" || !!nameOf(at), <>
             <a className="promo" href={to(BIG)}><b>{t("A large company?", "বড় কোম্পানি?")}</b><span>{t("We put the whole ERP in, department by department.", "এক এক বিভাগ করে পুরো ERP চালু করে দিই।")}</span><em>{t("See how it goes", "কীভাবে হয় দেখুন")}<Icon name="right" size={15} /></em><img src="/sys/erp-1-720.webp" alt="" width="720" height="450" loading="lazy" decoding="async" /></a>
             <div><div className="cols">{NAMES.map((s) => link(s.key, s.icon, s.name, s.line))}</div><p><span>{t("Each one has a live demo. You need no account.", "সবগুলোর লাইভ ডেমো আছে। অ্যাকাউন্ট লাগে না।")}</span><a href={to("software")}>{t("See all software", "সব সফটওয়্যার দেখুন")}<Icon name="right" size={14} /></a></p></div></>)}
@@ -57,7 +57,7 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
           <h2>{t("Software", "সফটওয়্যার")}</h2>
           <Launcher at={at} />
           <h2>EzyDream</h2>
-          <div className="rows">{[[BIG, LARGE, "buildings"] as const, ...LINKS, ...MORE.filter(([k]) => k !== "websites" && k !== "ai-agents").map(([k, name, , icon]) => [k, name, icon] as const)].map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={at === k ? "page" : undefined}><Icon name={icon} size={20} />{t(name)}<Icon name="right" size={16} /></a>)}</div>
+          <div className="rows">{[...ERPS, ...LINKS, ...MORE.filter(([k]) => k !== "websites" && k !== "ai-agents").map(([k, name, , icon]) => [k, name, icon] as const)].map(([k, name, icon]) => <a key={k} href={to(k)} aria-current={at === k ? "page" : undefined}><Icon name={icon} size={20} />{t(name)}<Icon name="right" size={16} /></a>)}</div>
           <p><Lang at={at} /></p>
         </div>
       </nav>
@@ -67,12 +67,12 @@ function Header({ at, open, set }: { at: string; open: boolean; set: (v: boolean
 
 /** The bar at the bottom of a phone. On the page of a product or a business it holds the next step: the demo, WhatsApp or a call. */
 function Tabs({ at, open, set }: { at: string; open: boolean; set: (v: boolean) => void }) {
-  const demo = nameOf(at)?.key ?? buyerOf(at)?.use[0];
-  if (demo && !open) return (
+  const demo = nameOf(at)?.key ?? buyerOf(at)?.use[0], large = at === BIG || at === GARMENTS;
+  if ((demo || large) && !open) return (
     <nav className="act" aria-label={t("Next step", "পরের ধাপ")}>
       <button onClick={() => ask()}><Icon name="chat" size={24} />{t("Ask", "প্রশ্ন")}</button>
       <a className="wa-tab" href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={24} />WhatsApp</a>
-      <a className="btn gold" href={demoLink(demo)} target="_blank" rel="noreferrer"><Icon name="play" size={18} weight="bold" />{t("Free demo", "ফ্রি ডেমো দেখুন")}</a>
+      {demo ? <a className="btn gold" href={demoLink(demo)} target="_blank" rel="noreferrer"><Icon name="play" size={18} weight="bold" />{t("Free demo", "ফ্রি ডেমো দেখুন")}</a> : <a className="btn gold" href="#meet"><Icon name="monitor" size={18} />{t("Ask for a demo", "ডেমোর সময় নিন")}</a>}
       <button aria-expanded={open} aria-controls="menu" onClick={() => set(true)}><Icon name="list" size={24} />{t("Menu", "মেনু")}</button>
     </nav>
   );
@@ -98,7 +98,7 @@ function Footer({ at }: { at: string }) {
         <div className="columns">
           <div className="who"><Logo /><p>{t("ERP for large companies, and easy software, AI and websites for small ones.", "বড় কোম্পানির ERP, আর ছোট ব্যবসার জন্য সহজ সফটওয়্যার, AI ও ওয়েবসাইট।")}</p><ul><li><Icon name="lifebuoy" />{t(CONTACT.help[0])}: {t(CONTACT.help[1])}</li><li><Icon name="pin" /><address>{t(CONTACT.street)}<br />{t(CONTACT.area)}</address></li>{CONTACT.hours.map(([d, h]) => <li key={d[0]}><Icon name="clock" />{t(d)}, {t(h)}</li>)}</ul></div>
           <nav aria-label={t("Software", "সফটওয়্যার")} className="far"><h3>{t("Software", "সফটওয়্যার")}</h3><div>{NAMES.map((n) => <a key={n.key} href={to(n.key)}>{t(n.name)}</a>)}</div></nav>
-          <nav aria-label={t("Company", "কোম্পানি")} className="far"><h3>EzyDream</h3>{[[BIG, LARGE] as const, ...LINKS, ...MORE.filter(([k]) => !["terms", "refund", "privacy"].includes(k))].map(([k, name]) => <a key={k} href={to(k)}>{t(name)}</a>)}</nav>
+          <nav aria-label={t("Company", "কোম্পানি")} className="far"><h3>EzyDream</h3>{[...ERPS, ...LINKS, ...MORE.filter(([k]) => !["terms", "refund", "privacy"].includes(k))].map(([k, name]) => <a key={k} href={to(k)}>{t(name)}</a>)}</nav>
           <nav aria-label={t("Contact", "যোগাযোগ")} className="talk"><h3>{t("Talk to us", "কথা বলুন")}</h3>{CONTACT.phones.map((p, i) => <a key={p} href={tel(p)}><Icon name="phone" />{p}{i > 0 && ` (${t(CONTACT.who[i]!)})`}</a>)}<a href={chat(hello(at))} target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp</a><a href={`mailto:${CONTACT.mail}`}><Icon name="mail" />{CONTACT.mail}</a><a href={`mailto:${CONTACT.support}`}><Icon name="lifebuoy" />{CONTACT.support}</a>{SOCIAL.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noreferrer"><Icon name={s.icon} />{s.name}</a>)}</nav>
         </div>
         <div className="last"><span>© {new Date().getFullYear()} EzyDream Limited, {t("Dhaka", "ঢাকা")}</span><nav aria-label={t("Rules", "নিয়ম")}><a className="only-m" href={to("about")}>{t("About us", "আমাদের কথা")}</a><a className="only-m" href={to("faq")}>{t("Questions", "প্রশ্ন ও উত্তর")}</a><a className="only-m" href={to("guides")}>{t("Guides", "গাইড")}</a>{SOCIAL.map((s) => <a key={s.name} className="only-m" href={s.url} target="_blank" rel="noreferrer">{s.name}</a>)}<a href={to("terms")}>{t("Terms and conditions", "শর্তাবলি")}</a><a href={to("refund")}>{t("Refund and cancelling", "টাকা ফেরত ও বাতিল")}</a><a href={to("privacy")}>{t("Privacy", "গোপনীয়তা")}</a><Lang at={at} /></nav></div>
@@ -109,6 +109,6 @@ function Footer({ at }: { at: string }) {
 
 export function Layout({ at, children }: { at: string; children: ReactNode }) {
   const [open, set] = useState(false);
-  return <><a className="skip" href="#main">{t("Skip to the content", "মূল লেখায় যান")}</a><Header at={at} open={open} set={set} /><main id="main">{children}</main><Footer at={at} /><Ask at={at} /><Tabs at={at} open={open} set={set} /></>;
+  return <><a className="skip" href="#main">{t("Skip to the content", "মূল লেখায় যান")}</a><Header at={at} open={open} set={set} /><main id="main">{children}</main><Footer at={at} /><Ask at={at} /><Welcome at={at} /><Tabs at={at} open={open} set={set} /></>;
 }
 

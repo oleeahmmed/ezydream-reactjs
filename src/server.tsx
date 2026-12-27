@@ -20,6 +20,7 @@ function dataOf(key: string): object[] {
   list.push({ "@type": "BreadcrumbList", itemListElement: steps.map(([k, name], i) => ({ "@type": "ListItem", position: i + 1, name, item: full(k!) })) });
   if (s) list.push({ "@type": "SoftwareApplication", name: `EzyDream ${s.name[0]}`, applicationCategory: "BusinessApplication", operatingSystem: "Web, Android, iOS", url: full(key), description: t(ROUTES[key]!.text), inLanguage: lang(), provider: company, offers: { "@type": "Offer", price: startOf(key), priceCurrency: "BDT", url: full("pricing") } });
   if (key === "erp-implementation") list.push({ "@type": "Service", name: title, serviceType: ["ERP implementation", "Odoo implementation", "SAP Business One", "ERPNext", "QuickBooks"], description: t(ROUTES[key]!.text), areaServed: { "@type": "Country", name: "Bangladesh" }, provider: company, url: full(key) });
+  if (key === "garments-erp") list.push({ "@type": "SoftwareApplication", name: "EzyDream Garments ERP", applicationCategory: "BusinessApplication", operatingSystem: "Web, Android, iOS", url: full(key), description: t(ROUTES[key]!.text), inLanguage: "en", provider: company });
   return list;
 }
 const lang = () => t("en", "bn");

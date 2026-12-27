@@ -10,6 +10,8 @@ export function count(what: "whatsapp" | "phone" | "messenger" | "email" | "demo
   w.gtag?.("event", `${what}_click`, { page_path: page });
   if (what === "demo") w.fbq?.("trackCustom", "DemoOpen", { page }); else w.fbq?.("track", what === "form" ? "Lead" : "Contact", { content_name: what, page });
 }
+/** Counts something that was only seen, in Google Analytics alone. */
+export const note = (name: string) => { if (on) (window as unknown as Win).gtag?.("event", name, { page_path: location.pathname }); };
 const kind = (href: string) => href.startsWith("tel:") ? "phone" : href.startsWith("mailto:") ? "email" : href.startsWith("https://wa.me/") ? "whatsapp" : href.startsWith("https://m.me/") ? "messenger" : href.startsWith("https://erp.ezydream.com") ? "demo" : undefined;
 
 /** Loads only what has a number in MEASURE. Nothing while developing, in Europe (the law there asks first) or for people whose browser says no. */

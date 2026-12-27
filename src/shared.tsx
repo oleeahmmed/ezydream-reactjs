@@ -6,6 +6,8 @@ import { t, type W } from "./lang";
 import { count } from "./measure";
 import { adName, adOf } from "./names";
 
+/** The two pages for large companies. We show these ERPs ourselves, so their message asks for a demo. */
+export const BIG = "erp-implementation", GARMENTS = "garments-erp";
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** Picture number `n` of a system, in three sizes. */
 export const screen = (key: string, n: number) => ({ src: `/sys/${key}-${n}-1440.webp`, srcSet: [720, 1440, 2400].map((w) => `/sys/${key}-${n}-${w}.webp ${w}w`).join(", ") });
@@ -17,6 +19,8 @@ export const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, "")}`;
 /** The first message on WhatsApp. It already says what the page was about. */
 export const hello = (at: string) => {
   const ad = adOf(at), who = buyerOf(at);
+  if (at === GARMENTS) return t("Hello EzyDream. We have a garment factory and want to see a demo of the garments ERP.", "হ্যালো EzyDream, আমাদের গার্মেন্টস ফ্যাক্টরি আছে। গার্মেন্টস ERP-র ডেমো দেখতে চাই।");
+  if (at === BIG) return t("Hello EzyDream. We are a company and want to see a demo of the ERP.", "হ্যালো EzyDream, আমাদের কোম্পানির জন্য ERP-র ডেমো দেখতে চাই।");
   if (who) return t(`Hello EzyDream. My business: ${who.name[0]}. I want to see a demo.`, `হ্যালো EzyDream, আমার ব্যবসা: ${who.name[1]}। আমি একটা ডেমো দেখতে চাই।`);
   if (ad) { const n = adName(ad); return t(`Hello EzyDream. I want to know more about: ${n}.`, `হ্যালো EzyDream, আমি "${n}" সম্পর্কে জানতে চাই।`); }
   return t("Hello EzyDream. I want to see a demo for my business.", "হ্যালো EzyDream, আমার ব্যবসার জন্য একটা ডেমো দেখতে চাই।");

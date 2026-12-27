@@ -4,16 +4,25 @@ import { num, t, to, type W } from "../lang";
 import { NAMES } from "../names";
 import { Steps } from "../parts";
 import { People } from "../people";
-import { Head } from "../shared";
+import { Head, tel } from "../shared";
 
 const FACTS: [number, W][] = [[2015, ["Our first year", "আমাদের শুরু"]], [LEADERS.length + TEAM.reduce((n, g) => n + g.people.length, 0), ["People in the team", "জনের টিম"]], [PLACES.length, ["Countries we work for", "দেশে আমাদের কাজ"]], [NAMES.length, ["Systems you can try now", "সফটওয়্যার, এখনই চালিয়ে দেখা যায়"]]];
 const Facts = () => <dl className="facts">{FACTS.map(([n, x]) => <div key={x[0]}><dd>{num(n)}</dd><dt>{t(x)}</dt></div>)}</dl>;
-/** The part about us on the first page. */
+/** The part about us on the first page: who we are, where the office is, and the number to call. */
 export const AboutUs = () => (
-  <section className="story us"><div className="wrap">
-    <div><Head title={["In Mirpur since 2015, a phone call away", "২০১৫ থেকে মিরপুরে, এক ফোনের দূরত্বে"]} text={["We are a team in Dhaka. We have made software for factories, shops, the power board, a courier and a farm. You know who made your software, where our office is, and who picks up.", "আমরা ঢাকার একটা টিম। ফ্যাক্টরি, দোকান, বিদ্যুৎ উন্নয়ন বোর্ড, কুরিয়ার, এমনকি খামারের সফটওয়্যারও বানিয়েছি। কে বানাল, অফিস কোথায়, ফোন কে ধরবে, সবই আপনার জানা থাকবে।"]} />
-      <p className="lead-by">{LEADERS.slice(0, 3).map((p) => <span key={p.name}><b>{p.name}</b>{t(p.role)}</span>)}</p><a className="btn main big" href={to("about")}>{t("Meet the team", "আমাদের টিম দেখুন")}</a></div>
-    <Facts />
+  <section className="here"><div className="wrap">
+    <div className="we">
+      <Head title={["In Mirpur since 2015, a phone call away", "২০১৫ থেকে মিরপুরে, এক ফোনের দূরত্বে"]} text={["We are a team in Dhaka. We have made software for factories, shops, the power board, a courier and a farm. You know who made your software, where our office is, and who picks up.", "আমরা ঢাকার একটা টিম। ফ্যাক্টরি, দোকান, বিদ্যুৎ উন্নয়ন বোর্ড, কুরিয়ার, এমনকি খামারের সফটওয়্যারও বানিয়েছি। কে বানাল, অফিস কোথায়, ফোন কে ধরবে, সবই আপনার জানা থাকবে।"]} />
+      <ul>{LEADERS.slice(0, 3).map((p) => <li key={p.name}><i aria-hidden>{p.name.split(" ").map((x) => x[0]).join("")}</i><b>{p.name}</b><span>{t(p.role)}</span></li>)}</ul>
+      <a className="btn main big" href={to("about")}>{t("Meet the team", "আমাদের টিম দেখুন")}<Icon name="right" size={17} weight="bold" /></a>
+    </div>
+    <a className="spot" href={CONTACT.map} target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden><g className="blocks"><path d="M-10-10h150v84H-10zM166-10h128v84H166zM320-10h210v52L320 74zM-10 100h150v70H-10zM166 100h128v70H166zM320 102l210-34v102H320zM-10 196h150v80H-10zM166 196h128v80H166zM320 196h210v80H320z" /></g><path className="park" d="M178 112h104v46H178z" /></svg>
+      <i className="pin" aria-hidden><Icon name="pin" size={26} weight="bold" /></i>
+      <span><b>{t(CONTACT.street)}</b>{t(CONTACT.area)}<em>{t("Open the map", "ম্যাপ খুলুন")}<Icon name="out" size={16} weight="bold" /></em></span>
+    </a>
+    <a className="ring" href={tel(CONTACT.phones[0]!)}><i aria-hidden><Icon name="phone" size={26} weight="bold" /></i><span>{t(CONTACT.help[0])}<b>{CONTACT.phones[0]}</b>{t(CONTACT.help[1])}</span></a>
+    <dl>{FACTS.slice(1).map(([n, x]) => <div key={x[0]}><dd>{num(n)}</dd><dt>{t(x)}</dt></div>)}</dl>
   </div></section>
 );
 export default function About() {

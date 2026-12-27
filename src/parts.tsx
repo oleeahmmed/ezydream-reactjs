@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { APPS, CLIENTS, SITES, STEPS, WALL } from "./content";
 import { Icon } from "./icons";
 import { num, t, to, type W } from "./lang";
 import { ADS } from "./names";
 import { Tiles } from "./tiles";
-import { Head, screen } from "./shared";
+import { chat, Head, hello, screen, useSeen } from "./shared";
 
 /** The wall of thumbnails: all of them, or some first and a button for the others. The others are in the page from the start, so that Google sees them too. */
 export function Solutions({ only, big }: { only?: string[]; big?: boolean }) {
@@ -72,6 +72,13 @@ export function Steps() {
 }
 
 /** Today, and with the software. */
-export const Pairs = ({ pairs, name }: { pairs: [W, W][]; name: string }) => (
-  <div className="card pairs" role="table" aria-label={t("Problems and what the software does", "সমস্যা ও সমাধান")}><div className="th" role="row"><span role="columnheader">{t("Today", "এখন")}</span><span role="columnheader">{name}</span></div>{pairs.map(([a, b]) => <div role="row" key={a[0]}><span role="cell"><Icon name="x" size={18} weight="bold" />{t(a)}</span><b role="cell"><Icon name="tick" size={18} weight="bold" />{t(b)}</b></div>)}</div>
-);
+export function Fixes({ title, pairs, at }: { title: W; pairs: [W, W][]; at: string }) {
+  const box = useRef<HTMLElement>(null), seen = useSeen(box, "-25% 0px"), [on, set] = useState(false);
+  useEffect(() => { if (seen) set(true); }, [seen]);
+  return (
+    <section className={on ? "fixes on" : "fixes"} id="problems" ref={box}><div className="wrap">
+      <Head title={title}><a className="btn big gold" href={chat(`${hello(at)} ${t("My problem is: ", "আমার সমস্যা: ")}`)} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={20} weight="bold" />{t("Tell us your own problem", "আপনার সমস্যাটা লিখুন")}</a></Head>
+      <ul className={pairs.length % 2 ? "by3" : undefined}>{pairs.map(([a, b]) => <li key={a[0]}><p><Icon name="x" size={17} weight="bold" /><span><s>{t(a)}</s></span></p><b><Icon name="tick" size={17} weight="bold" /><span>{t(b)}</span></b></li>)}</ul>
+    </div></section>
+  );
+}

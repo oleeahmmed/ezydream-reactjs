@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8" />
+<!-- Only for making public/share/garments-bn.jpg and -en.jpg (1200 x 630), while "npm run dev" runs: /tools/garments.html?lang=bn -->
+<style>
+  body { margin: 0; } .poster { position: relative; box-sizing: border-box; width: 1200px; height: 630px; overflow: hidden; padding: 54px; background: #0f3d2e; color: #fff; } h1 { width: 600px; font-size: 56px; font-weight: 700; line-height: 1.22; } mark { display: block; background: none; color: #ffc91f !important; } ul { display: grid; gap: 14px; margin-top: 26px !important; } li { font-size: 28px; }
+  .shot { position: absolute; top: 74px; left: 640px; width: 780px; border-radius: 16px; box-shadow: 0 0 0 1px #ffffff40, 0 30px 70px -10px #000c; } .phone { position: absolute; right: 44px; bottom: -120px; width: 220px; border-radius: 28px; box-shadow: 0 0 0 7px #1a1d21, 0 24px 60px #000c; } .own { position: absolute; left: 54px; bottom: 50px; display: flex; align-items: center; gap: 14px; padding: 13px 26px 13px 18px; border-radius: 12px; background: #fff; color: #1a1d21; font-size: 28px; font-weight: 700; } .own img { height: 40px; } .own span { color: #855600; font-weight: 600; }
+</style>
+<div class="poster"><h1></h1><ul></ul><img class="shot" src="/sys/garments-1-1440.webp" /><img class="phone" src="/sys/garments-m3-840.webp" /><div class="own"><img src="/mark.webp" />EzyDream <span></span></div></div>
+<script type="module">
+  import "/src/font.css"; import "/src/styles.css";
+  const en = new URLSearchParams(location.search).get("lang") === "en"; document.documentElement.lang = en ? "en" : "bn";
+  document.querySelector("h1").innerHTML = en ? "Garments ERP <mark>from order to shipment</mark>" : "গার্মেন্টস ERP <mark>অর্ডার থেকে শিপমেন্ট</mark>";
+  document.querySelector("ul").innerHTML = (en ? ["Costing, TNA and samples", "LC and back-to-back", "Cutting, sewing and AQL", "Profit of each order"] : ["কস্টিং, TNA ও স্যাম্পল", "LC ও ব্যাক-টু-ব্যাক", "কাটিং, সেলাই ও AQL", "প্রতি অর্ডারের লাভ"]).map((x) => `<li>✓ ${x}</li>`).join("");
+  document.querySelector(".own span").textContent = en ? "Ask for a free demo" : "ফ্রি ডেমোর সময় নিন";
+</script>
+</html>

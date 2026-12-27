@@ -21,7 +21,10 @@ The systems and the users of the demo are in `src/names.ts`. The buttons open `h
 ## Where things are
 
 - We are first a company that puts ERP into large companies, and also make small software. `src/company.tsx` has those parts (departments with real screens, projects, the five steps, what large companies ask), used on the first page and on `/erp-implementation`.
-- The look is the ERP's own: `src/erp.css` (loaded last) has the header, the menus, the blue cover, tables and cards. `src/tiles.tsx` draws the software as cards and as the list with a page beside it. No yellow on the website; only the Facebook pictures in `tools/` keep it.
+- The look is the ERP's own: `src/erp.css` has the header, the menus, the yellow cover, tables and cards. `src/tiles.tsx` draws the software as cards and as the list with a page beside it. Yellow (`--cover`) with black words and black buttons; blue only in the logo and in pictures of the software. `src/fresh.css` (loaded last) has the talk and the problems of a product page, the part about us on the first page, the garments ERP, the demo form and the window of the first visit.
+- `src/pages/garments.tsx` and `src/garments.tsx`: the page `/garments-erp`. Its screens (`public/sys/garments-*`) are of our own garments ERP with made-up orders. It has no open demo: we show it ourselves.
+- `src/meet.tsx`: the form in which a large company asks for a demo (`#meet`). It opens WhatsApp.
+- `src/welcome.tsx`: the window of the first visit, for garments and large companies. The list `PAGES` there says where it opens; once a week for each visitor; a sheet at the bottom on a phone, because Google ranks pages lower that cover a whole phone screen.
 - `src/font.css`: Google Sans, one font for Bangla and English, only the three alphabets we need.
 - The top bar says "EzyDream" without "Limited". The full name stays in the footer and the legal pages.
 - Search engines: titles and descriptions in `src/routes.ts`, the data for Google (JSON-LD) in `dataOf` of `src/server.tsx` and in `index.html`, the sitemap in `pages.mjs`. A title has at most 65 letters, a description 70 to 165. Skills for it: `.claude/skills/seo-*` and `openseo-*` (the last need the OpenSEO service for live numbers).
@@ -70,6 +73,6 @@ In `src/content.ts`, `CHAT` has two settings, both are set:
 
 ## New pictures
 
-While `npm run dev` runs, open `/tools/studio.html?key=pos` for the 3D picture, `/tools/poster.html?key=pos&lang=bn` for the picture of a link (1200 x 630) and `/tools/poster.html?key=pos&tall=1` for a post. After changing a headline, take the pictures again. `/tools/warning.html?lang=bn` and `&tall=1` make the pictures of the page `/why`.
+While `npm run dev` runs, open `/tools/studio.html?key=pos` for the 3D picture, `/tools/poster.html?key=pos&lang=bn` for the picture of a link (1200 x 630) and `/tools/poster.html?key=pos&tall=1` for a post. After changing a headline, take the pictures again. `/tools/warning.html?lang=bn` and `&tall=1` make the pictures of the page `/why`. `/tools/garments.html?lang=bn` makes the one of `/garments-erp`. All pictures of links are yellow since 27 December 2026; those in `social/` are still blue.
 
 The contact form has no server. It opens WhatsApp or the email program with the message filled in.
