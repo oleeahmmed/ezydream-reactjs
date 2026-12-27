@@ -16,8 +16,8 @@ export function globe(canvas: HTMLCanvasElement, places: readonly { lat: number;
   const land = new T.InstancedMesh(new T.CircleGeometry(0.0095, 8), new T.MeshBasicMaterial({ color: "#6f9fe8" }), spots.length), D = new T.Object3D();
   spots.forEach((v, i) => { D.position.copy(v); D.lookAt(v.x * 2, v.y * 2, v.z * 2); D.updateMatrix(); land.setMatrixAt(i, D.matrix); }); ball.add(land);
 
-  const home = places[0]!, blue = new T.MeshBasicMaterial({ color: "#1d5fd0" }), pin = new T.SphereGeometry(0.022, 16, 12), ring = new T.RingGeometry(0.03, 0.036, 40);
-  const pins = places.map((p, i) => { const v = on(p.lat, p.lon), m = new T.Mesh(pin, blue), r = new T.Mesh(ring, new T.MeshBasicMaterial({ color: "#1d5fd0", transparent: true, side: T.DoubleSide })); m.position.copy(v); if (!i) m.scale.setScalar(1.5); r.position.copy(v).multiplyScalar(1.004); r.lookAt(v.clone().multiplyScalar(2)); ball.add(m, r); return { v, r }; });
+  const home = places[0]!, blue = new T.MeshBasicMaterial({ color: "#1a1d21" }), pin = new T.SphereGeometry(0.022, 16, 12), ring = new T.RingGeometry(0.03, 0.036, 40);
+  const pins = places.map((p, i) => { const v = on(p.lat, p.lon), m = new T.Mesh(pin, blue), r = new T.Mesh(ring, new T.MeshBasicMaterial({ color: "#1a1d21", transparent: true, side: T.DoubleSide })); m.position.copy(v); if (!i) m.scale.setScalar(1.5); r.position.copy(v).multiplyScalar(1.004); r.lookAt(v.clone().multiplyScalar(2)); ball.add(m, r); return { v, r }; });
   const trips = places.slice(1).map((p, i) => {
     const a = on(home.lat, home.lon), b = on(p.lat, p.lon), far = a.angleTo(b), pts = Array.from({ length: 41 }, (_, k) => { const t = k / 40; return a.clone().multiplyScalar(Math.sin((1 - t) * far)).add(b.clone().multiplyScalar(Math.sin(t * far))).divideScalar(Math.sin(far)).multiplyScalar(1 + Math.sin(t * Math.PI) * far * 0.22); });
     const path = new T.CatmullRomCurve3(pts), line = new T.Mesh(new T.TubeGeometry(path, 60, 0.0052, 6), new T.MeshBasicMaterial({ color: "#5b92e6" })), dot = new T.Mesh(new T.SphereGeometry(0.017, 12, 10), blue); ball.add(line, dot); return { path, dot, line, start: i * 0.9, all: line.geometry.index!.count };
